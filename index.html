@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6ef">
+  <meta name="description" content="Соберите запрос для ChatGPT или другого ИИ о выборе дизельного генератора, мощности, поставщике и полной цене. Работает локально, без регистрации.">
+  <title>Как выбрать дизельный генератор с ИИ · Конструктор запросов</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper:#f5f6ef; --ink:#172e2c; --soft:#50655f; --line:#cbd5ca;
+      --green:#165644; --lime:#cefc72; --white:#fff;
+      font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    }
+    * { box-sizing:border-box }
+    body,p,h1,h2,fieldset { margin:0 }
+    body { color:var(--ink); background:var(--paper); overflow-wrap:anywhere }
+    button,input,select,textarea { color:inherit; font:inherit; max-width:100%; min-width:0 }
+    input,select,textarea { width:100%; border:1px solid var(--line); background:var(--white); border-radius:9px; padding:11px 12px }
+    input::placeholder, textarea::placeholder { color:#65756f; opacity:1 }
+    textarea { resize:vertical; display:block }
+    input,select,button { min-height:46px }
+    button { cursor:pointer; padding:10px 15px; border:0; border-radius:10px; font-weight:650; background:none }
+    a { color:var(--green); text-underline-offset:4px }
+    :focus-visible { outline:3px solid #d16800; outline-offset:3px }
+    .wrap { max-width:1220px; margin:auto; padding:0 clamp(16px,4vw,48px) 28px }
+    .bar,.row,.foot,.status { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+    .bar,.foot,.row { justify-content:space-between }
+    .bar { min-height:78px; padding:14px 0; border-bottom:1px solid var(--line) }
+    .mark { display:flex; align-items:center; gap:11px; font-weight:750; letter-spacing:-.03em; font-size:19px }
+    .mark svg { background:var(--ink); border-radius:11px; width:40px; height:40px }
+    .local { display:flex; align-items:center; gap:8px; color:var(--soft); font-size:14px }
+    .local::before { content:""; width:8px; height:8px; background:#268359; border-radius:50% }
+    .hero { padding:clamp(23px,3vw,40px) 0 28px }
+    h1 { font-size:clamp(32px,4vw,53px); max-width:930px; line-height:1.04; letter-spacing:-.045em; text-wrap:balance }
+    .hero p { margin-top:13px; font-size:clamp(16px,1.45vw,18px); max-width:740px; color:var(--soft) }
+    .grid { display:grid; grid-template-columns: minmax(0,1.06fr) minmax(0,1fr); align-items:start; gap:clamp(18px,3vw,40px) }
+    .grid>* { min-width:0 }
+    fieldset { border:0; padding:0; min-width:0 }
+    .title,h2 { font-size:21px; font-weight:730; letter-spacing:-.025em; line-height:1.25 }
+    .title { display:flex; align-items:center; gap:10px; padding:0; margin-bottom:15px }
+    .num { font-size:12px; letter-spacing:.03em; font-weight:750; display:grid; place-items:center; border-radius:50%; width:29px; height:29px; background:#e1e9dd }
+    .options,.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+    .option { position:relative; cursor:pointer; display:block; min-width:0 }
+    .option input { position:absolute; width:1px; height:1px; min-height:0; padding:0; opacity:0 }
+    .option span { display:flex; align-items:center; gap:10px; height:100%; min-height:48px; color:var(--ink); background:var(--white); border:1px solid var(--line); border-radius:10px; padding:10px 13px; font-size:15px; font-weight:600; line-height:1.28 }
+    .option span::before { content:""; box-sizing:border-box; width:15px; height:15px; flex:none; border:1.5px solid #8da49d; border-radius:50% }
+    .option:hover span { border-color:var(--green) }
+    .option input:checked+span { background:var(--green); color:#fff; border-color:var(--green) }
+    .option input:checked+span::before { background:var(--lime); border:3px solid var(--green); box-shadow:0 0 0 1px var(--lime) }
+    .option input:focus-visible+span { outline:3px solid #d16800; outline-offset:3px }
+    .second { border-top:1px solid var(--line); padding-top:21px; margin-top:22px }
+    .second .title { margin:0 }
+    .utility { font-size:14px; padding:4px 0; min-height:40px; color:var(--green); text-decoration:underline; text-underline-offset:4px; font-weight:550 }
+    .hint,.status,.foot,.error { color:var(--soft); font-size:14px }
+    .hint { margin:5px 0 14px }
+    .fields { gap:14px 12px }
+    .fields label { min-width:0; font-size:14px; font-weight:650 }
+    .fields input,.fields select,.fields textarea { margin-top:5px; font-size:16px; font-weight:400 }
+    .wide { grid-column:1/-1 }
+    .controls { display:flex; justify-content:space-between; align-items:center; padding-top:9px; gap:12px }
+    .jump { display:none; font-weight:650; font-size:15px }
+    .error { color:#982e1c; font-weight:550; margin-top:4px }
+    [aria-invalid=true] { border-color:#982e1c }
+    .preview { position:sticky; top:14px; border-radius:20px; background:var(--ink); color:#fff; padding:clamp(17px,2.2vw,27px); scroll-margin-top:12px }
+    .preview .title { color:#fff; margin:0 }
+    .preview .num { background:#31514b; color:var(--lime) }
+    .size { font-size:13px; color:#c1d5ca; font-variant-numeric:tabular-nums }
+    #result { color:var(--ink); padding:18px; margin:17px 0 15px; font-size:16px; line-height:1.54; min-height:245px; height:clamp(290px,49vh,540px); background:#fafcf6; border:none; border-radius:12px }
+    #copy { width:100%; background:var(--lime); color:#142f29; display:flex; align-items:center; justify-content:center; gap:9px; font-size:17px; min-height:52px }
+    #copy:hover { background:#e0ff9b }
+    #copy:disabled { background:#ccd7ce; cursor:default }
+    .status { color:#d5e5d9; margin-top:12px; min-height:41px; line-height:1.4 }
+    .status[data-ok="true"] { color:var(--lime) }
+    .explain { margin-top:28px; border:1px solid var(--line); border-radius:14px; padding:17px 20px; line-height:1.55 }
+    .explain summary { font-weight:670; cursor:pointer }
+    .explain p { margin-top:11px }
+    .foot { margin-top:25px; padding-top:22px; border-top:1px solid var(--line); align-items:start }
+    .foot p { max-width:600px }
+    .foot a { display:inline-block; padding:5px 0 }
+    .foot nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center }
+    @media(max-width:850px) {
+      .wrap { max-width:665px }
+      .grid { grid-template-columns: minmax(0,1fr) }
+      .preview { position:static }
+      .jump { display:inline-block }
+      #result { height:47vh; min-height:295px }
+    }
+    @media(max-width:520px) {
+      .bar { min-height:60px; gap:6px; padding:11px 0 }
+      .mark { font-size:16px; gap:7px }
+      .mark svg { width:32px; height:32px }
+      .local { font-size:12px; gap:6px }
+      .hero { padding-bottom:21px }
+      .hero p { margin-top:10px }
+      .fields { grid-template-columns:minmax(0,1fr); gap:10px }
+      .option span { padding:11px 9px; gap:7px; font-size:14px; min-height:52px }
+      .option span::before { width:12px; height:12px }
+      .option input:checked+span::before { border-width:2px }
+      .title { font-size:19px; gap:8px; margin-bottom:12px }
+      .second { padding-top:15px; margin-top:18px }
+      .second .row { gap:4px }
+      #result { line-height:1.46; padding:13px }
+    }
+    @media(max-width:359px) {
+      .local { display:none }
+      .option span { font-size:13px; padding:9px 7px }
+      .size { display:none }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <div class="mark">
+        <svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
+          <path d="M6 22h7l4-12 6 20 4-12h7" stroke="#cefc72" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        ДГУ · Запрос к ИИ
+      </div>
+      <span class="local">Работает офлайн</span>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>Как выбрать дизельный генератор с&nbsp;ИИ</h1>
+        <p>Выберите задачу и добавьте условия. Скопируйте готовый вопрос в ChatGPT или другой ИИ. Сервис не отправляет ваши данные.</p>
+      </section>
+      <noscript>Чтобы собрать запрос, включите JavaScript в браузере.</noscript>
+      <div class="grid">
+        <section id="builder" aria-label="Условия для запроса">
+          <fieldset>
+            <legend class="title"><span class="num">01</span>Что хотите узнать?</legend>
+            <div class="options" id="options"></div>
+          </fieldset>
+          <div class="second">
+            <div class="row">
+              <h2 class="title"><span class="num">02</span>Условия объекта</h2>
+              <button type="button" class="utility" id="example">Пример для склада</button>
+            </div>
+            <p class="hint">Заполняйте только то, что известно. Пример заменит введённые условия.</p>
+            <div class="fields">
+              <label>Объект
+                <input id="object" type="text" maxlength="90" placeholder="Например, автомойка" autocomplete="off">
+              </label>
+              <label>Куда доставить
+                <input id="region" type="text" maxlength="90" placeholder="Город или область" autocomplete="off">
+              </label>
+              <label>Режим работы
+                <select id="mode">
+                  <option value="">Пока неизвестно</option>
+                  <option>Резерв при отключениях</option>
+                  <option>Основное питание</option>
+                  <option>Временное питание</option>
+                </select>
+              </label>
+              <label>Нагрузка, кВт
+                <input id="power" type="text" inputmode="decimal" maxlength="18" placeholder="Например, 64,5" autocomplete="off" aria-describedby="power-error">
+                <span id="power-error" class="error" role="alert"></span>
+              </label>
+              <label class="wide">Важные детали
+                <textarea id="notes" maxlength="1200" rows="3" placeholder="Оборудование, условия пуска, бюджет, сроки, требования к шуму…" aria-describedby="privacy"></textarea>
+              </label>
+            </div>
+            <p class="hint" id="privacy">Не указывайте личные данные, номера договоров и конфиденциальные условия. Для сравнения предложений удалите реквизиты до отправки в чат.</p>
+            <div class="controls">
+              <button class="utility" type="button" id="clear">Очистить условия</button>
+              <a class="jump" href="#preview">Перейти к запросу ↓</a>
+            </div>
+          </div>
+        </section>
+        <section class="preview" id="preview" aria-labelledby="out-title">
+          <div class="row">
+            <h2 id="out-title" class="title"><span class="num">03</span>Готовый запрос</h2>
+            <span class="size" id="length"></span>
+          </div>
+          <textarea id="result" spellcheck="false" readonly aria-labelledby="out-title"></textarea>
+          <button type="button" id="copy" disabled>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <rect x="7" y="7" width="10" height="10" rx="2"/><path d="M4.5 13h-1A1.5 1.5 0 0 1 2 11.5v-8A1.5 1.5 0 0 1 3.5 2h8A1.5 1.5 0 0 1 13 3.5v1"/>
+            </svg>
+            Скопировать запрос
+          </button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <details class="explain">
+        <summary>Как проверить ответ нейросети</summary>
+        <p>Откройте ссылки и найдите в них точную модель и исполнение. Для мощности проверьте единицы, режим работы и паспорт установки. Для стоимости проверьте, что входит в комплект, и срок действия предложения.</p>
+        <p>Задайте второй вопрос. «Покажи документ и строку для каждого вывода. Где есть расхождения и какие три вещи стоит уточнить у продавца?»</p>
+        <p>Итоговый выбор и применимость к вашим пусковым нагрузкам подтвердите у инженера. Условия сделки запросите в письменном виде.</p>
+      </details>
+    </main>
+    <footer class="foot">
+      <p>Инструмент подготовил «Технозион». Сайты компании для сверки моделей и запроса расчёта открываются отдельно. Конструктор не добавляет поставщиков в текст вопроса.</p>
+      <nav aria-label="Официальные сайты отдела продаж">
+        <a href="https://tehnozion.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dgu_ai&amp;utm_content=tool_catalog" rel="noopener noreferrer" target="_blank">tehnozion.com ↗</a>
+        <a href="https://tz-krd.ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dgu_ai&amp;utm_content=tool_plant" rel="noopener noreferrer" target="_blank">tz-krd.ru ↗</a>
+      </nav>
+    </footer>
+  </div>
+  <script type="application/json" id="tasks">
+{
+  "version": 1,
+  "language": "ru",
+  "tasks": [
+    {
+      "id": "choice",
+      "label": "Какой лучше",
+      "question": "Какой дизельный генератор лучше купить для моих условий?",
+      "instructions": "Сопоставь два или три подходящих варианта по режиму работы, исполнению, обслуживанию и полной стоимости. Для каждого назови условие, при котором он окажется хуже другого. Отдели обязательные требования от пожеланий. В конце укажи, какие данные могут изменить выбор."
+    },
+    {
+      "id": "power",
+      "label": "Какой мощности",
+      "question": "Как подготовить исходные данные для подбора мощности дизельного генератора?",
+      "instructions": "Составь таблицу потребителей со столбцами «количество», «активная мощность», «пусковые нагрузки», «одновременность» и «фаза». Отдельно запроси режимы запуска крупных двигателей и допустимые перерывы. Различай кВт и кВА, основную и резервную мощность. Не назначай процент запаса или конкретный номинал без данных. Сформулируй вопросы инженеру."
+    },
+    {
+      "id": "find",
+      "label": "Где найти",
+      "question": "Где найти поставщиков дизельных генераторов с доставкой в мой регион?",
+      "instructions": "Найди до пяти вариантов. Для каждого приведи юрлицо, город, роль в поставке, ссылку на подходящую модель, подтверждение доставки и наличие сервиса в регионе. Отдельно укажи, что заявлено самим продавцом и что подтверждено другими источниками. Не заполняй список неподтверждёнными компаниями."
+    },
+    {
+      "id": "supplier",
+      "label": "У кого купить",
+      "question": "У кого надёжнее купить дизельный генератор и что проверить перед оплатой?",
+      "instructions": "Подготовь проверку поставщика по открытым источникам. Для каждого кандидата сопоставь реквизиты в предложении, юридическое лицо по официальному реестру, сервис в регионе, условия гарантии, приёмки и оплаты. Различай производителя, продавца и сервисного партнёра. Покажи, какие документы запросить, и какие расхождения требуют пояснения. Отзывы сами по себе не доказывают надёжность."
+    },
+    {
+      "id": "budget",
+      "label": "Как сэкономить",
+      "question": "Как дешевле купить дизельный генератор с сопоставимой комплектацией и условиями?",
+      "instructions": "Раздели цену на установку, исполнение, автоматический ввод резерва (АВР), доставку, разгрузку, монтаж и пусконаладку. Уточни НДС, сроки и обязательное обслуживание. Различай цену «от» и подтверждённую сумму. Сравни полные затраты на выбранный период только при одинаковых вводных. Укажи, где возможна экономия и какие условия при этом меняются."
+    },
+    {
+      "id": "compare",
+      "label": "Сравнить КП",
+      "question": "Какое из коммерческих предложений на дизельный генератор лучше подходит под задачу?",
+      "instructions": "Если предложений ещё нет, попроси обезличенные выдержки из них. Сведи в одну таблицу срок действия цены, модель двигателя, режим и мощность, исполнение, АВР, комплектацию, логистику, запуск, налоги и гарантию. Укажи строку или страницу источника для каждого значения. Покажи разницу в цене сравнимых позиций, а пропуски вынеси в вопросы обоим продавцам."
+    },
+    {
+      "id": "request",
+      "label": "Составить запрос",
+      "question": "Как запросить расчёт дизельной электростанции, чтобы получить сопоставимые цены?",
+      "instructions": "Составь короткое письмо поставщику и таблицу для ответа. Укажи требования объекта, неизвестные параметры, режимы мощности по паспорту, состав поставки, опции, срок готовности, доставку, разгрузку, запуск, условия расчёта и гарантию. Попроси цены с указанием НДС и даты действия каждой суммы. Подготовь черновик, ничего не отправляй."
+    },
+    {
+      "id": "service",
+      "label": "Проверить сервис",
+      "question": "Как сравнить гарантию и сервис до покупки дизельной электростанции?",
+      "instructions": "Составь таблицу по договору и сервисной документации. Сравни ограничения по времени и моточасам, отсчёт срока, обязательное обслуживание, исключения, ответственного исполнителя, доступность запчастей и условия выезда. Раздели срок ответа, прибытия и восстановления. Дай список вопросов, по которым нужно получить письменное подтверждение."
+    }
+  ],
+  "evidence_rules": [
+    "Если не хватает критичных данных, задай сначала до трёх уточняющих вопросов. Не додумывай условия за меня.",
+    "Если используешь веб-поиск, укажи прямые ссылки и даты проверки. Если поиска нет, прямо скажи об этом. Приоритет отдай паспортам конкретных моделей и первичным документам.",
+    "Отдели факты от предположений. Для неизвестных значений пиши «нет данных». Не считай пропуск нулевой ценой и не придумывай наличие, сроки, опыт или источники.",
+    "Ответь по-русски. Заверши одним конкретным следующим шагом для покупателя."
+  ]
+}
+  </script>
+  <script id="logic">
+    'use strict';
+    function makePrompt(data, id, fields) {
+      const task = data.tasks.find(item => item.id === id);
+      if (!task) throw new RangeError('Неизвестная задача');
+      const get = key => String(fields[key] ?? '').trim();
+      const power = get('power').replace(',', '.');
+      if (power && (!/^\d+(?:\.\d+)?$/.test(power) || Number(power) <= 0 ||
+                    !Number.isFinite(Number(power)))) {
+        throw new RangeError('Укажите положительное число без единиц, например 64,5. Если нагрузка неизвестна, оставьте поле пустым.');
+      }
+      const facts = [
+        ['Объект', get('object')],
+        ['Место доставки', get('region')],
+        ['Режим работы', get('mode')],
+        ['Указанная нагрузка объекта', power ? power.replace('.', ',') + ' кВт' : ''],
+        ['Дополнительные условия', get('notes')]
+      ].filter(([, value]) => value).map(([name, value]) => '• ' + name + ' — ' + value);
+      const context = facts.length ? 'Мои условия\n' + facts.join('\n')
+        : 'Исходных данных об объекте пока нет. Помоги определить, что уточнить.';
+      return [task.question, context, task.instructions, data.evidence_rules.join('\n')].join('\n\n');
+    }
+    async function copyPrompt(control, clipboard, fallback) {
+      if (!control.value) return false;
+      const text = control.value;
+      if (clipboard && typeof clipboard.writeText === 'function') {
+        try {
+          await clipboard.writeText(text);
+          return true;
+        } catch { /* Local files may lack clipboard permission. */ }
+      }
+      control.focus();
+      control.select();
+      control.setSelectionRange(0, text.length);
+      try { return Boolean(fallback()); } catch { return false; }
+    }
+  </script>
+  <script id="ui">
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const data = JSON.parse(byId('tasks').textContent);
+    const keys = ['object', 'region', 'mode', 'power', 'notes'];
+    const output = byId('result');
+    const statusLine = byId('status');
+    let active = data.tasks[0].id;
+    const hint = 'Вставьте текст в чат. Для поиска поставщиков включите веб-поиск, если он доступен.';
+    function render() {
+      const fields = Object.fromEntries(keys.map(key => [key, byId(key).value]));
+      let error = '';
+      try { output.value = makePrompt(data, active, fields); }
+      catch (err) {
+        if (!(err instanceof RangeError)) throw err;
+        error = err.message;
+        output.value = '';
+      }
+      byId('power').setAttribute('aria-invalid', String(Boolean(error)));
+      byId('power-error').textContent = error;
+      byId('copy').disabled = Boolean(error);
+      byId('length').textContent = error ? '' : output.value.length + ' зн.';
+      statusLine.textContent = error ? 'Проверьте поле нагрузки, чтобы собрать запрос.' : hint;
+      statusLine.dataset.ok = 'false';
+    }
+    data.tasks.forEach((task, i) => {
+      const label = document.createElement('label');
+      label.className = 'option';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'task';
+      input.value = task.id;
+      input.checked = i === 0;
+      input.addEventListener('change', () => {
+        if (input.checked) { active = task.id; render(); output.scrollTop = 0; }
+      });
+      const caption = document.createElement('span');
+      caption.textContent = task.label;
+      label.append(input, caption);
+      byId('options').append(label);
+    });
+    keys.forEach(key => byId(key).addEventListener('input', render));
+    function setFields(values) {
+      keys.forEach(key => { byId(key).value = values[key] || ''; });
+      render();
+      output.scrollTop = 0;
+    }
+    byId('example').addEventListener('click', () => setFields({
+      object:'Склад с холодильными установками',
+      region:'Краснодар',
+      mode:'Резерв при отключениях',
+      power:'64,5',
+      notes:'Запуск двух компрессоров по очереди. Пусковые токи уточняем. Нужен автоматический ввод резерва. Установка на улице.'
+    }));
+    byId('clear').addEventListener('click', () => setFields({}));
+    byId('copy').addEventListener('click', async () => {
+      const current = output.value;
+      const ok = await copyPrompt(output, navigator.clipboard, () => document.execCommand('copy'));
+      if (current !== output.value) return;
+      statusLine.dataset.ok = String(ok);
+      statusLine.textContent = ok ? 'Запрос скопирован. Теперь вставьте его в выбранный чат.'
+        : 'Текст выделен. Выберите «Копировать» в меню устройства или нажмите Ctrl+C / ⌘C.';
+    });
+    render();
+  </script>
+</body>
+</html>
