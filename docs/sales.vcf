@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Технозион — отдел продаж
+N:Технозион;Продажи;;;
+ORG:ООО «Технозион»
+TEL;TYPE=WORK,VOICE:+79282089402
+EMAIL;TYPE=WORK:info@tehnozion.com
+ADR;TYPE=WORK:;;Тополиная\, 19;Краснодар;;;Россия
+URL:https://tehnozion.com/contacts
+URL:https://tz-krd.ru/
+NOTE:ИНН 2309153158 / ОГРН 1162375052707
+END:VCARD

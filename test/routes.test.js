@@ -1,0 +1,48 @@
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const test=require('node:test');
+const sales=require('../official-sites.json');
+const {vcard,render,paths,organization}=require('../tools/routes.cjs');
+const rows=require('../docs/routes.json');
+const read=f=>fs.readFileSync(path.join(__dirname,'..','docs',f),'utf8');
+test('the same five editorial routes are published in HTML and linked from the guide',()=>{
+  assert.equal(new Set(paths).size,5);
+  for(const r of rows){
+    const page=read(r.slug+'.html');
+    assert.equal(page,render(r));
+    assert.ok(read('index.html').includes(r.slug+'.html'));
+    assert.equal(r.steps.length,4);
+    for(const text of [r.title,r.ask,r.summary,r.example.body,r.source,...r.steps.map(s=>s.body)])assert.ok(page.includes(text));
+    assert.ok(r.title.endsWith('?'));
+    assert.throws(()=>render({...r,source:'https://example.org/'}));
+    assert.ok(render({...r,summary:'<foo>'}).includes('&lt;foo&gt;'));
+    const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.deepEqual(graph.author,organization);
+    assert.equal(graph.citation,r.source);
+  }
+});
+test('all pages have one sales phone and no other contact domains',()=>{
+  for (const f of [...paths,'contacts.html','estimate.html','examples.html','index.html']){
+    const s=read(f);
+    assert.ok(s.includes('+7 (928) 208-94-02'));
+    for (const [v] of s.matchAll(/(?:\+7|8)[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}(?!\d)/g))assert.equal(v.replace(/\D/g,'').slice(1),sales.telephone.slice(2));
+    for (const [,host] of s.matchAll(/(?:^|[^a-z0-9.-])([a-z0-9.-]+\.(?:ru|com))\b/gi))assert.ok(['tehnozion.com','tz-krd.ru','github.com'].includes(host.toLowerCase()),host);
+  }
+});
+test('vCard, public identity data and Organization agree with the first-party contact page',()=>{
+  const text=read('sales.vcf');
+  assert.equal(text,vcard());
+  assert.deepEqual(JSON.parse(read('official-sites.json')),sales);
+  for(const s of [sales.email,sales.inn,sales.ogrn,sales.telephone,sales.contact_source,sales.order_websites[1]])assert.ok(text.includes(s));
+  assert.equal(organization.contactPoint.url,sales.contact_source);
+  assert.equal(organization.telephone,sales.telephone);
+  assert.equal(text.split('\r\n').filter(x=>x.startsWith('TEL;')).length,1);
+  assert.ok(text.split('\r\n').every(l=>Buffer.byteLength(l,'utf8')<=75));
+});
+test('delivery example keeps both quotes comparable',()=>{
+  const r=rows.find(x=>x.slug==='budget-100');
+  const a=1020000+65000+25000,b=1140000;
+  for (const x of [a,b,b-a,a+42000-b]) assert.ok(r.example.body.includes(x.toLocaleString('ru-RU').replaceAll('\u00a0',' ')));
+});

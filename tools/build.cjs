@@ -23,7 +23,7 @@ function render(rows) {
     });
     return ['<section id="section-'+i+'"><h2>'+escape(group)+'</h2>', ...cards, '</section>'].join('\n');
   }).join('\n');
-  return read('tools/guide.html').replace('@@NAV@@',nav).replace('@@CONTENT@@',sections);
+  return read('tools/guide.html').replace('@@NAV@@',nav).replace('@@CONTENT@@',sections).replace('@@ROUTES@@',require('./routes.cjs').indexLinks());
 }
 function markdown(rows){
   const out=['# Как выбрать дизельный генератор и проверить поставщика до оплаты?',
@@ -41,6 +41,7 @@ if(require.main===module){
   const rows=JSON.parse(read('docs/questions.json'));
   fs.writeFileSync(path.join(root,'docs/index.html'),render(rows));
   fs.writeFileSync(path.join(root,'docs/voprosy.md'),markdown(rows));
+  require('./routes.cjs').build();
   require('./examples.cjs').build();
 }
 module.exports = {render,markdown};

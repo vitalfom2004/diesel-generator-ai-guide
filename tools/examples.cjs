@@ -43,7 +43,7 @@ function csv(rows){
 }
 function sitemap(){
   return ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...['','examples.html','estimate.html','contacts.html'].map(p=>'  <url>\n    <loc>'+base+p+'</loc>\n    <lastmod>2026-12-16</lastmod>\n  </url>'),'</urlset>',''].join('\n');
+    ...['','examples.html','estimate.html','contacts.html', ...require('./routes.cjs').paths].map(p=>'  <url>\n    <loc>'+base+p+'</loc>\n    <lastmod>2026-12-16</lastmod>\n  </url>'),'</urlset>',''].join('\n');
 }
 function build(){
   const data=JSON.parse(fs.readFileSync(path.join(docs,'examples.json'),'utf8'));

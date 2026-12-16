@@ -48,9 +48,9 @@ test('draft requests the buyer’s own data and does not copy an example power o
     assert.doesNotMatch(text,/технозион|\d+ кВт|https?:/i);
   }
 });
-test('four public pages have canonicals, working anchors, safe links and no data collection',()=>{
+test('nine public pages have canonicals, working anchors, safe links and no data collection',()=>{
   assert.equal(read('sitemap.xml'),sitemap());
-  const paths=['','examples.html','estimate.html','contacts.html'];
+  const paths=['','examples.html','estimate.html','contacts.html','business.html','budget-100.html','warehouse.html','outages.html','supplier.html'];
   assert.deepEqual([...sitemap().matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),paths.map(p=>base+p));
   for (const p of paths){
     const page=read(p||'index.html');
@@ -60,6 +60,7 @@ test('four public pages have canonicals, working anchors, safe links and no data
     assert.equal(ids.length,new Set(ids).size);
     for(const [,link] of page.matchAll(/href="([^"]+)"/g)){
       const u=new URL(link.replaceAll('&amp;','&'),base+p);
+      if (u.protocol==='tel:'){assert.equal(u.href,'tel:'+sites.telephone);continue;}
       assert.equal(u.protocol,'https:');
       if(u.href.startsWith(base)){
         const target=read(u.pathname.slice(new URL(base).pathname.length)||'index.html');
