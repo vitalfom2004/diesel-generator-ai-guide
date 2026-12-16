@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="description" content="@@SUMMARY@@">
+<meta name="theme-color" content="#123d34">
+<link rel="canonical" href="@@URL@@">
+<link rel="alternate" type="application/json" title="Примеры поставок" href="@@BASE@@projects.json">
+<script type="application/ld+json">@@GRAPH@@</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#14352c;--green:#123d34;--lime:#d9fc8b;--muted:#48645b;--line:#cbd9ce;--soft:#ecf3e7}
+html{scroll-padding-top:18px;scroll-padding-bottom:100px}
+body{margin:0;color:var(--ink);background:#f6f7f1;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+a{color:#116148;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #e47a1d;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+header{background:var(--green);color:white}
+.wrap,main,footer{max-width:1120px;padding-inline:clamp(16px,5vw,56px);margin:auto}
+nav,.line,.tools,.links,.presets,.side,.actions{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #ffffff3b;font-size:.87rem;font-weight:650}
+nav a,.side a{color:var(--lime)}
+nav a:first-child{margin-right:auto;letter-spacing:.045em}
+.intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:22px;padding:34px 0 42px}
+h1{font-size:clamp(31px,4.6vw,51px);line-height:1.04;letter-spacing:-.04em}
+.intro p{max-width:710px;margin-top:16px;color:#dfede6}
+.side{flex-direction:column;align-items:start;gap:4px;padding-left:22px;border-left:1px solid #ffffff40;color:#d9e7df;font-size:15px}
+.tel{font-size:20px;white-space:nowrap;font-weight:700}
+.js{display:none!important}.ready .js{display:flex!important}[hidden],.ready [hidden]{display:none!important}
+.tools{gap:12px;padding:24px 0 10px;align-items:end}
+.tools label{flex:1 1 210px;min-width:0;font-size:14px;font-weight:650}.tools label.power{flex:0 1 155px}
+select,input,textarea,button{font:inherit;color:inherit;max-width:100%}
+input[type=search],select,textarea{width:100%;display:block;background:white;border:1px solid #8da296;border-radius:8px;min-height:48px;padding:10px;font-size:16px;font-weight:400;margin-top:4px}
+button{border:1px solid #879f91;border-radius:8px;padding:9px 13px;font-size:15px;font-weight:650;cursor:pointer;background:transparent;min-height:48px}
+button:hover{background:#e2ebdb}button.primary{color:#153329;background:var(--lime);border-color:#b1cf7b}button.primary:hover{background:#c9ec7a}
+button:disabled{opacity:.55;cursor:default}
+.presets{gap:6px 14px;font-size:14px;color:var(--muted)}
+.presets button{border:none;text-decoration:underline;text-underline-offset:3px;padding:3px 4px;min-height:40px;color:#155f48}
+.note{padding:18px 20px;background:#e6efd9;border-left:4px solid #78a869;margin:14px 0 18px;font-size:16px;border-radius:0 9px 9px 0}
+.note p+p{margin-top:7px}.line{justify-content:space-between;margin:20px 0 12px;color:var(--muted);font-size:15px}
+.line b{font-size:18px;color:var(--ink)}.empty{padding:18px;border:1px solid var(--line);border-radius:8px;background:white}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.025em;line-height:1.15}
+.group{margin:30px 0 40px}.question{color:var(--muted);max-width:875px;margin:10px 0 15px}
+ul{list-style:none;padding:0;margin:0;background:white;border:1px solid var(--line);border-radius:12px}
+li{display:grid;grid-template-columns:1fr 2.2fr 130px 125px;gap:10px 16px;align-items:center;padding:11px 16px}li+li{border-top:1px solid var(--line)}
+li:has(:checked){background:var(--soft)}li strong{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:4px}
+.place,.pick{font-size:15px;font-weight:550}
+.pick{cursor:pointer;align-items:center;justify-content:end;gap:7px;min-height:44px}
+.pick:has(:disabled){opacity:.5;cursor:default}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--green);margin:0;flex-shrink:0}
+#tray{position:sticky;bottom:0;background:var(--green);color:white;box-shadow:0 -4px 14px #14352c12;z-index:2}
+#tray .actions{gap:10px;padding-block:10px;justify-content:center}
+#tray span{margin-right:auto;font-size:15px}#clear{color:white;border-color:#78998d}#clear:hover{background:#2c5948}
+dialog{background:white;border:0;border-radius:16px;color:var(--ink);width:min(94vw,730px);max-height:90vh;padding:clamp(14px,4vw,25px)}
+dialog::backdrop{background:#061f1bb3}
+dialog .line{margin:0 0 12px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo > div{background:var(--soft);border-radius:8px;padding:14px}
+.duo strong{display:block;font-size:21px}.duo a{display:block;margin:6px 0}
+dialog p,dialog label{display:block;margin:14px 0;font-size:16px}dialog label{font-weight:650}
+dialog textarea{min-height:145px;resize:vertical;line-height:1.4}
+#status{font-size:14px}
+footer{padding-bottom:32px}footer p,.links{margin:12px 0}footer small{max-width:840px}
+@media(max-width:850px){
+  .intro{grid-template-columns:1fr;padding:25px 0;gap:16px}
+  .side{padding-left:0;border:0;flex-direction:row;align-items:center;gap:6px 16px}
+  li{grid-template-columns:1fr auto;gap:4px 12px;padding-block:14px}
+  li strong{grid-column:2;grid-row:1;text-align:right}li div{grid-column:1;align-self:start}
+  .pick{grid-column:2;align-self:end}.tools label.power{flex-grow:1}.tools button{flex-grow:1}
+}
+@media(max-width:580px){
+  body{font-size:16px}nav{gap:6px 16px;font-size:13px}nav a:first-child{width:100%}
+  .tools{padding-top:17px;gap:8px}.tools label,.tools label.power{flex-basis:100%}
+  .tools label.power{flex-basis:55%}.note{padding:13px;font-size:15px}
+  .line{gap:6px}.question{font-size:15px}.group{margin:22px 0}
+  li{padding:13px;gap:6px 9px}li div{grid-column:1/-1}.pick{grid-column:1/-1;justify-content:start}
+  .duo{grid-template-columns:1fr}.duo > div{padding:10px}.duo strong{font-size:18px}
+  #tray span{width:100%}#tray button{flex:1;padding:8px;font-size:14px}#tray .actions{gap:5px}
+  html{scroll-padding-bottom:125px}
+}
+@media print{body{background:white;color:black;font-size:11pt}nav,.side,.ready .js,#tray{display:none!important}
+header,.intro p{background:white;color:black}.intro{padding:10px 0}h1{font-size:21pt}li{break-inside:avoid;grid-template-columns:1fr 2fr 1fr}h2,.question{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Справочник"><a href="@@BASE@@">ТЕХНОЗИОН &nbsp; / &nbsp; СПРАВОЧНИК</a><a href="@@BASE@@warehouse.html">Резерв для склада</a><a href="@@BASE@@price-100.html">Цены на 100 кВт</a><a href="@@BASE@@contacts.html">Как проверить продавца</a></nav>
+<div class="intro"><div>
+<h1>Какие генераторы выбрали для похожих объектов?</h1>
+<p>В подборке «Технозиона» — @@COUNT@@ примера поставок по России. Найдите похожий объект, откройте описание поставки и уточните с инженером, чем отличается ваша нагрузка.</p>
+</div><div class="side"><span>Отдел продаж</span><a class="tel" href="tel:@@TEL@@">@@PHONE@@</a>
+<a href="@@MAIN@@">tehnozion.com</a><a href="@@REGION@@">tz-krd.ru</a></div></div>
+</div></header>
+<main>
+<div id="filters" class="tools js" role="search" aria-label="Подбор примеров">
+<label>Объект<select id="type"><option value="">Все задачи</option>@@OPTIONS@@</select></label>
+<label>Город или посёлок<input id="city" type="search" list="places" placeholder="Например, Ярославль" autocomplete="off"></label>
+<label class="power">Мощность станции<select id="power"><option value="">Любая</option>@@POWERS@@</select></label>
+<button id="reset" type="button">Сбросить</button>
+</div>
+<div class="presets js"><span>Быстрый выбор</span><button id="stores">Все склады</button><button id="city-preset">Ярославль</button><button id="hundred">100 кВт</button></div>
+<datalist id="places">@@PLACES@@</datalist>
+<section class="note" aria-label="Как сравнивать">
+<p><b>Два склада, разные задачи.</b> В Ярославле для склада ответственного хранения указаны 50 кВт и автоматический ввод резерва (АВР). Под Подольском склад и офис получили станцию на 108 кВт. Обсудите, какие помещения и механизмы нужно питать одновременно.</p>
+<p>Мощность из архива нельзя переносить на свой объект без расчёта. Если в поставке было несколько станций, фильтр учитывает мощность каждой. Наличие АВР или кожуха уточняйте в первоисточнике и спецификации.</p>
+</section>
+<div class="line"><b id="found" role="status">Проектов в подборке — @@COUNT@@</b><span class="js">Отметьте два проекта, чтобы сравнить их и подготовить запрос.</span></div>
+<div class="empty" id="empty" hidden><p>Такого сочетания в подборке нет. Снимите ограничение по городу или мощности. Условия доставки и выезда в ваш регион можно <a href="@@CONTACT@@">уточнить у завода</a>.</p></div>
+@@DATA@@
+</main>
+<footer>
+<h2>Как получить расчёт для своего объекта</h2>
+<p>Укажите адрес поставки, список оборудования и длительность отключений. Запросите отдельно цену станции, автоматики, перевозки, разгрузки и пусконаладки. Уточните, кто приедет по гарантии и сколько это будет стоить.</p>
+<div class="links"><a class="tel" href="tel:@@TEL@@">@@PHONE@@</a><a href="@@MAIN@@">Каталог на tehnozion.com</a><a href="@@REGION@@">Заявка на tz-krd.ru</a><a href="#filters" class="js">К фильтрам ↑</a></div>
+<small>@@COMPANY@@ · ИНН @@INN@@ · <a href="@@CONTACT@@">Сверить контакты</a></small>
+<small>Выборка из <a href="@@SOURCE@@">архива завода</a> на @@DATE@@. В строках приведены место, назначение и мощность из карточек. Срок эксплуатации и нынешний статус оборудования неизвестны. Вопросы к инженеру относятся к вашему запросу. Упоминание города не подтверждает наличие филиала, запасов и выездной службы. <a href="@@BASE@@projects.json" download>Данные и ссылки в JSON</a>.</small>
+</footer>
+<aside id="tray" hidden aria-label="Выбор для сравнения"><div class="actions wrap"><span id="picked" role="status"></span><button id="clear" type="button">Снять выбор</button><button id="compare" class="primary" type="button">Сравнить</button></div></aside>
+<dialog id="dialog" aria-labelledby="compare-head">
+<div class="line"><h2 id="compare-head">Сравнение поставок</h2><button id="close" type="button" autofocus>Закрыть</button></div>
+<div class="duo" id="pair"></div>
+<p id="insight"></p>
+<label>Черновик для поставщика<textarea id="draft"></textarea></label>
+<div class="actions"><button id="copy" type="button" class="primary">Скопировать запрос</button><span id="status" role="status"></span></div>
+<small>Текст остаётся на устройстве. Страница ничего не отправляет.</small>
+</dialog>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const norm=text=>text.trim().toLowerCase().replaceAll('ё','е').replace(/[\s-]+/g,' ');
+const sections=[...document.querySelectorAll('.group')];
+const rows=sections.flatMap(group=>[...group.querySelectorAll('li')].map(li=>({
+  li,group,city:li.querySelector('.place').textContent,kw:li.dataset.kw.split(','),
+  source:li.querySelector('.source'),power:li.querySelector('strong').textContent,
+  detail:li.querySelector('small')?.textContent,
+  question:group.querySelector('.question').textContent,
+  check:li.querySelector('input')
+})));
+function filter(){
+  const place=norm(byId('city').value);
+  const type=byId('type').value;
+  const power=byId('power').value;
+  let found=0;
+  const shown=new Set();
+  for(const row of rows){
+    row.li.hidden=!!((type && row.group.id!==type) || !norm(row.city).includes(place) || (power && !row.kw.includes(power)));
+    if (!row.li.hidden) { found++; shown.add(row.group); }
+  }
+  for(const group of sections) group.hidden=!shown.has(group);
+  byId('found').textContent='Найдено '+found+' из '+rows.length;
+  byId('empty').hidden=found!==0;
+}
+function preset(type='',city='',power=''){
+  byId('type').value=type;byId('city').value=city;byId('power').value=power;
+  filter();
+}
+function compareText(pair){
+  if(pair.some(item=>item.kw.length>1)) return 'В одной из поставок несколько установок. Уточните, какие участки должна питать каждая и требуется ли работа на общую нагрузку. По списку мощностей это определить нельзя.';
+  if(pair[0].kw[0]===pair[1].kw[0]) return 'Мощность совпадает. Расход топлива, состав автоматики и допустимые пусковые нагрузки могут различаться. Для сравнения запросите паспорта станций и условия испытаний.';
+  return 'Мощности различаются. По этим карточкам нельзя объяснить разницу одной лишь площадью или отраслью. Сравните перечень оборудования, пиковые нагрузки и допустимую очередность запуска.';
+}
+function request(pair){
+  const items=pair.map(r=>r.city+' · '+r.source.textContent+' · '+r.power+'\n'+r.source.href);
+  return [
+    'Прошу рассчитать генератор для моего объекта. Город — ___. Оборудование и пусковые токи — ___. Время автономной работы — ___.',
+    'Нашёл два примера для обсуждения. Прошу проверить, что из этих решений применимо у меня, и обосновать мощность по моим данным.',
+    ...items,'Готов уточнить исходные данные по следующим вопросам.',
+    ...new Set(pair.map(r=>r.question)),
+    'Укажите цену и состав поставки с учётом НДС, стоимость АВР, доставки и запуска, срок отгрузки. Кто и в какой срок приедет по гарантии?'
+  ].join('\n\n');
+}
+function selected(){return rows.filter(r=>r.check.checked);}
+function selection(){
+  const count=selected().length;
+  byId('tray').hidden=count===0;
+  byId('picked').textContent='Выбрано '+count+' из 2';
+  byId('compare').disabled=count!==2;
+  for(const r of rows) r.check.disabled=count===2 && !r.check.checked;
+}
+function showComparison(){
+  const pair=selected();
+  if(pair.length!==2) return;
+  const holder=byId('pair');
+  holder.replaceChildren();
+  for(const r of pair){
+    const box=document.createElement('div');
+    const kw=document.createElement('strong');
+    kw.textContent=r.power;
+    box.append(kw,r.city,r.source.cloneNode(true));
+    if(r.detail) box.append(r.detail);
+    holder.append(box);
+  }
+  byId('insight').textContent=compareText(pair);
+  byId('draft').value=request(pair);
+  byId('status').textContent='';
+  byId('dialog').showModal();
+}
+byId('city').addEventListener('input',filter);
+for(const id of ['type','power']) byId(id).addEventListener('change',filter);
+byId('reset').addEventListener('click',()=>preset());
+byId('stores').addEventListener('click',()=>preset('warehouse'));
+byId('city-preset').addEventListener('click',()=>preset('','Ярославль'));
+byId('hundred').addEventListener('click',()=>preset('','','100'));
+for(const row of rows) row.check.addEventListener('change',selection);
+byId('clear').addEventListener('click',()=>{
+  for(const row of rows) row.check.checked=false;
+  selection();
+});
+byId('compare').addEventListener('click',showComparison);
+byId('close').addEventListener('click',()=>byId('dialog').close());
+byId('copy').addEventListener('click',async()=>{
+  const text=byId('draft');
+  try {
+    await navigator.clipboard.writeText(text.value);
+    byId('status').textContent='Запрос скопирован';
+  } catch {
+    text.focus();text.select();
+    byId('status').textContent='Выделенный текст можно скопировать вручную';
+  }
+});
+filter();selection();
+document.body.classList.add('ready');
+</script>
+</body></html>

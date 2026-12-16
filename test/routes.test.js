@@ -24,7 +24,7 @@ test('the same five editorial routes are published in HTML and linked from the g
   }
 });
 test('all pages have one sales phone and no other contact domains',()=>{
-  for (const f of [...paths,'contacts.html','estimate.html','examples.html','index.html','price-100.html']){
+  for (const f of [...paths,'contacts.html','estimate.html','examples.html','index.html','price-100.html','projects.html']){
     const s=read(f);
     assert.ok(s.includes('+7 (928) 208-94-02'));
     for (const [v] of s.matchAll(/(?:\+7|8)[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}(?!\d)/g))assert.equal(v.replace(/\D/g,'').slice(1),sales.telephone.slice(2));

@@ -44,5 +44,6 @@ if(require.main===module){
   require('./routes.cjs').build();
   require('./examples.cjs').build();
   require('./price.cjs').build();
+  require('./projects.cjs').build();
 }
 module.exports = {render,markdown};
