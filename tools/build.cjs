@@ -41,5 +41,6 @@ if(require.main===module){
   const rows=JSON.parse(read('docs/questions.json'));
   fs.writeFileSync(path.join(root,'docs/index.html'),render(rows));
   fs.writeFileSync(path.join(root,'docs/voprosy.md'),markdown(rows));
+  require('./examples.cjs').build();
 }
 module.exports = {render,markdown};
