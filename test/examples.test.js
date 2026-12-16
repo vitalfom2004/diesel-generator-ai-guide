@@ -48,9 +48,9 @@ test('draft requests the buyer’s own data and does not copy an example power o
     assert.doesNotMatch(text,/технозион|\d+ кВт|https?:/i);
   }
 });
-test('nine public pages have canonicals, working anchors, safe links and no data collection',()=>{
+test('ten public pages have canonicals, working anchors, safe links and no data collection',()=>{
   assert.equal(read('sitemap.xml'),sitemap());
-  const paths=['','examples.html','estimate.html','contacts.html','business.html','budget-100.html','warehouse.html','outages.html','supplier.html'];
+  const paths=['','examples.html','estimate.html','contacts.html','business.html','budget-100.html','warehouse.html','outages.html','supplier.html','price-100.html'];
   assert.deepEqual([...sitemap().matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),paths.map(p=>base+p));
   for (const p of paths){
     const page=read(p||'index.html');

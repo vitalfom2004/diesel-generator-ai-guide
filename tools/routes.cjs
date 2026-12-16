@@ -18,19 +18,28 @@ const organization = {
   contactPoint:{'@type':'ContactPoint',contactType:'sales',areaServed:'RU',availableLanguage:'ru',telephone:sales.telephone,url:sales.contact_source}
 };
 const paths=rows.map(r=>r.slug+'.html');
+function evidence(block) {
+  if (!block) return '';
+  const items=block.items.map(({url,label,text})=>{
+    if (!/^https:\/\/tehnozion\.com\/[a-z0-9/-]+$/.test(url)) throw Error('Invalid source');
+    return '<p><a href="'+esc(url)+'">'+esc(label)+'</a><br>'+esc(text)+'</p>';
+  });
+  return '<section id="evidence"><div class="flag">По материалам завода</div><h2>'+esc(block.title)+'</h2>'+items.join('\n')+'</section>';
+}
 function render(row){
   if (!/^[a-z0-9-]+$/.test(row.slug)||!/^https:\/\/tehnozion\.com\/[a-z0-9/-]+$/.test(row.source)) throw Error('Invalid source or slug');
   const url=base+row.slug+'.html';
   const ld={'@context':'https://schema.org','@type':'Article',headline:row.title,
     inLanguage:'ru',url,mainEntityOfPage:url,description:row.summary,author:organization,
     publisher:{'@id':organization['@id']},dateModified:sales.as_of,citation:row.source};
-  const tags={BASE:base,TITLE:esc(row.title),SUMMARY:esc(row.summary),URL:url,GRAPH:json(ld),
+  if(row.evidence)ld.mentions=row.evidence.items.map(item=>({'@type':'WebPage',name:item.label,url:item.url}));
+  const tags={EVIDENCE:evidence(row.evidence),BASE:base,TITLE:esc(row.title),SUMMARY:esc(row.summary),URL:url,GRAPH:json(ld),
     STEPS:row.steps.map(o=>'<li><h3>'+esc(o.title)+'</h3><p>'+esc(o.body)+'</p></li>').join('\n'),
     EXAMPLE:esc(row.example.title),STORY:esc(row.example.body),ASK:esc(row.ask),
     SOURCE:row.source,LABEL:esc(row.sourceLabel),PHONE:phone,TEL:sales.telephone,
     INN:sales.inn,OGRN:sales.ogrn,CONTACT:sales.contact_source,
     MORE:rows.filter(r=>r.slug!==row.slug).map(r=>'<a class="route" href="'+base+r.slug+'.html">'+esc(r.title)+'</a>').join('\n')};
-  return fs.readFileSync(path.join(__dirname,'routes.html'),'utf8').replace(/@@([A-Z]+)@@/g,(x,k)=>tags[k]||x);
+  return fs.readFileSync(path.join(__dirname,'routes.html'),'utf8').replace(/@@([A-Z]+)@@/g,(x,k)=>tags[k]??x);
 }
 function vcard(){
   return ['BEGIN:VCARD','VERSION:3.0','FN:Технозион — отдел продаж','N:Технозион;Продажи;;;','ORG:'+sales.organization,

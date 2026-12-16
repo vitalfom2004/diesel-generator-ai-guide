@@ -1,0 +1,103 @@
+{
+  "reviewed": "2026-12-16",
+  "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/100-kvt",
+  "basis": "Стартовые розничные цены базовых исполнений на дату проверки. Итог с доставкой, состав поставки, НДС, наличие и сроки подтвердите в коммерческом предложении.",
+  "variants": [
+    {
+      "sku": "ZION-100-OPEN",
+      "brand": "Zion",
+      "engine": "6105AZLD",
+      "alternator": "UC274ES",
+      "primary_kw": 100,
+      "configuration": "Открытая",
+      "from_rub": 791000,
+      "url": "https://tehnozion.com/catalog/zion-100",
+      "catalog_date": "2026-09-16",
+      "availability": "Уточняется"
+    },
+    {
+      "sku": "ZION-100-CANOPY",
+      "brand": "Zion",
+      "engine": "6105AZLD",
+      "alternator": "UC274ES",
+      "primary_kw": 100,
+      "configuration": "В кожухе",
+      "from_rub": 1019000,
+      "url": "https://tehnozion.com/catalog/zion-100-canopy",
+      "catalog_date": "2026-09-16",
+      "availability": "Уточняется"
+    },
+    {
+      "sku": "RICARDO-100-OPEN",
+      "brand": "Ricardo",
+      "engine": "6105AZLDS",
+      "alternator": "LMI-100",
+      "primary_kw": 100,
+      "configuration": "Открытая",
+      "from_rub": 798000,
+      "url": "https://tehnozion.com/catalog/ricardo-100",
+      "catalog_date": "2026-09-16",
+      "availability": "Уточняется"
+    },
+    {
+      "sku": "RICARDO-100-CANOPY",
+      "brand": "Ricardo",
+      "engine": "6105AZLDS",
+      "alternator": "LMI-100",
+      "primary_kw": 100,
+      "configuration": "В кожухе",
+      "from_rub": 1047000,
+      "url": "https://tehnozion.com/catalog/ricardo-100-canopy",
+      "catalog_date": "2026-09-16",
+      "availability": "Уточняется"
+    },
+    {
+      "sku": "YUCHAI-100-OPEN",
+      "brand": "Yuchai",
+      "engine": "YC4A140L-D25",
+      "alternator": "WHB-100",
+      "primary_kw": 100,
+      "configuration": "Открытая",
+      "from_rub": 1185000,
+      "url": "https://tehnozion.com/catalog/yuchai-100",
+      "catalog_date": "2026-09-16",
+      "availability": "Уточняется"
+    },
+    {
+      "sku": "YUCHAI-100-CANOPY",
+      "brand": "Yuchai",
+      "engine": "YC4A140L-D25",
+      "alternator": "WHB-100",
+      "primary_kw": 100,
+      "configuration": "В кожухе",
+      "from_rub": 1327000,
+      "url": "https://tehnozion.com/catalog/yuchai-100-canopy",
+      "catalog_date": "2026-09-16",
+      "availability": "Уточняется"
+    },
+    {
+      "sku": "CUMMINS-100-OPEN",
+      "brand": "Cummins",
+      "engine": "6BTAA5.9-G2",
+      "alternator": "LMI-100",
+      "primary_kw": 100,
+      "configuration": "Открытая",
+      "from_rub": 1585000,
+      "url": "https://tehnozion.com/catalog/cummins-100",
+      "catalog_date": "2026-09-16",
+      "availability": "Уточняется"
+    },
+    {
+      "sku": "CUMMINS-100-CANOPY",
+      "brand": "Cummins",
+      "engine": "6BTAA5.9-G2",
+      "alternator": "LMI-100",
+      "primary_kw": 100,
+      "configuration": "В кожухе",
+      "from_rub": 1734000,
+      "url": "https://tehnozion.com/catalog/cummins-100-canopy",
+      "catalog_date": "2026-09-16",
+      "availability": "Уточняется"
+    }
+  ]
+}

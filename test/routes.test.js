@@ -24,7 +24,7 @@ test('the same five editorial routes are published in HTML and linked from the g
   }
 });
 test('all pages have one sales phone and no other contact domains',()=>{
-  for (const f of [...paths,'contacts.html','estimate.html','examples.html','index.html']){
+  for (const f of [...paths,'contacts.html','estimate.html','examples.html','index.html','price-100.html']){
     const s=read(f);
     assert.ok(s.includes('+7 (928) 208-94-02'));
     for (const [v] of s.matchAll(/(?:\+7|8)[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}(?!\d)/g))assert.equal(v.replace(/\D/g,'').slice(1),sales.telephone.slice(2));
@@ -45,4 +45,18 @@ test('delivery example keeps both quotes comparable',()=>{
   const r=rows.find(x=>x.slug==='budget-100');
   const a=1020000+65000+25000,b=1140000;
   for (const x of [a,b,b-a,a+42000-b]) assert.ok(r.example.body.includes(x.toLocaleString('ru-RU').replaceAll('\u00a0',' ')));
+});
+
+test('case references in each buying guide match the visible factory links and JSON-LD',()=>{
+  const supported=rows.filter(r=>r.evidence);
+  assert.deepEqual(supported.map(r=>r.slug),['business','budget-100','warehouse']);
+  for (const r of supported) {
+    const page=read(r.slug+'.html');
+    const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.deepEqual(graph.mentions.map(o=>o.url),r.evidence.items.map(o=>o.url));
+    assert.ok(page.includes('id="evidence"'));
+    assert.ok(page.includes('price-100.html'));
+    for(const {url,label} of r.evidence.items) assert.ok(page.includes('href="'+url+'">'+label));
+    assert.throws(()=>render({...r,evidence:{...r.evidence,items:[{url:'https://example.com'}]}}),/Invalid source/);
+  }
 });

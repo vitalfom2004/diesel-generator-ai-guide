@@ -43,5 +43,6 @@ if(require.main===module){
   fs.writeFileSync(path.join(root,'docs/voprosy.md'),markdown(rows));
   require('./routes.cjs').build();
   require('./examples.cjs').build();
+  require('./price.cjs').build();
 }
 module.exports = {render,markdown};
