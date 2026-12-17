@@ -26,7 +26,27 @@ const cases = {
     'На раме минимальная цена у Zion. В кожухе Ricardo дешевле Zion на 23 000 ₽. Для обеих указан 4105ZD, но в комплектацию входят разные альтернаторы. Попросите указать серию, модель и стоимость каждого варианта с одинаковой автоматикой.',
     'Для склада ответственного хранения уточните допустимый перерыв, пуск холодильного оборудования и кто приедет при отказе. Запросите цену с АВР и срок выезда в ваш населённый пункт.']
 };
-const featured=Object.keys(cases).map(Number);
+const topics=require('./rating-topics.json');
+const ratings=data.groups.map(g=>g.kw);
+const featured=ratings.filter(n=>n!==100); // The 100 kW calculator has its own layout and build step.
+const link=n=>'<a href="price-'+n+'.html">'+n+' кВт</a>';
+const pick=(models,t)=>models.reduce((a,b)=>a[t].rub_from<=b[t].rub_from?a:b);
+function differences(g) {
+  const a=pick(g.models,'open'), b=pick(g.models,'canopy');
+  const diff=a.canopy.rub_from-a.open.rub_from;
+  const priceGap=diff===0?'У '+a.brand+' обе начальные цены совпадают.':
+    'У '+a.brand+' станция в кожухе на '+rub(Math.abs(diff))+(diff>0?' дороже':' дешевле')+' версии на раме с теми же обозначениями двигателя и альтернатора.';
+  const separate=a===b?'':' Минимальная цена в кожухе у '+b.brand+'. Разница с '+a.brand+' в кожухе составляет '+rub(a.canopy.rub_from-b.canopy.rub_from)+'.';
+  return '<p>'+esc(priceGap+separate)+' Состав обеих поставок уточните в смете.</p>';
+}
+function links(kw){
+  if(!kw)return '<a href="#filter">Найти мощность</a><a href="#all-ratings">Все '+ratings.length+' номиналов</a><a href="#ask">Запросить расчёт</a>';
+  const i=ratings.indexOf(kw);
+  return 'Сравнить цены '+[ratings[i-1],ratings[i+1]].filter(Boolean).map(link).join(' ')+' <a href="powers.html#filter">Другая мощность</a>';
+}
+function index(){
+  return '<section id="all-ratings"><h2>Выберите мощность в кВт</h2><p>Откройте расчёт для нужного номинала. Сравнение цен не заменяет проверку нагрузки инженером.</p><nav class="ratings" aria-label="Все мощности в кВт">'+ratings.map(link).join('')+'</nav></section>';
+}
 const paths=['powers.html',...featured.map(n=>'price-'+n+'.html')];
 function validate(d){
   const seen=new Set();
@@ -60,30 +80,40 @@ function group(g,single){
   const offer=data.regional.offers[kw];
   const regional=offer?`<p><a href="${offer.url}">Технозион · ${kw} кВт на tz-krd.ru</a> — от ${rub(offer.rub_from)}. Это отдельное предложение. Уточните двигатель, исполнение, АВР и стоимость доставки до сравнения с таблицей.</p>`:'';
   const caution=models.filter(m=>m.canopy.rub_from<m.open.rub_from).map(m=>`<p><b>Уточните предложение ${m.brand}.</b> В каталоге кожух стоит дешевле рамы. Запросите подтверждение обеих цен и состава поставки.</p>`).join('');
-  const more=!single && [...featured,100].includes(kw)?`<a href="price-${kw}.html">Разбор покупки на ${kw} кВт →</a>`:'';
+  const more=!single?`<a href="price-${kw}.html">Разбор покупки на ${kw} кВт →</a>`:'';
   return `<section class="group" id="kw-${kw}" data-kw="${kw}"><h2>Дизельные генераторы ${kw} кВт</h2>
   <table><thead><tr><th scope="col">Марка<small>Мотор · Альтернатор</small></th><th scope="col">На раме</th><th scope="col">В кожухе</th></tr></thead><tbody>${prices}</tbody></table>
   ${caution}${regional}<nav><a href="${g.catalog}">Каталог ${kw} кВт</a>${more}<a href="#top">К выбору ↑</a></nav></section>`;
 }
 function buying(kw){
+  if(!cases[kw]){
+    const [question,first,second]=topics[kw];
+    const g=data.groups.find(r=>r.kw===kw);
+    const matches=projects.filter(p=>p.kw.includes(kw)).sort((a,b)=>a.kw.length-b.kw.length).slice(0,2);
+    const examples=matches.length?'<h3>Примеры поставок на '+kw+' кВт</h3><ul>'+matches.map(p=>
+      '<li><a href="'+esc(p.url)+'">'+esc(p.object)+', '+esc(p.city)+'</a> · '+p.kw.join(' и ')+' кВт</li>').join('')+'</ul>':'';
+    return '<section><h2>'+esc(question)+'</h2><p>'+esc(first)+'</p>'+differences(g)+'<p>'+esc(second)+'</p>'+examples+'</section>';
+  }
   const [city,question,first,second]=cases[kw];
   const p=projects.find(p=>p.kw.includes(kw)&&p.city===city);
   return `<section><h2>${question}</h2><p>${first}</p><p>${second}</p><p>Пример из архива завода — <a href="${p.url}">${esc(p.object)}, ${city} · ${p.kw.join(' и ')} кВт</a>. Для вашего объекта расчёт выполняют отдельно.</p></section>`;
 }
 function render(kw){
   validate(data);
+  if(kw!==undefined && !featured.includes(kw))throw Error('Use an exact catalogue rating with a standard layout');
   const groups=data.groups.filter(g=>!kw||g.kw===kw);
   const name=kw?'price-'+kw+'.html':'powers.html';
-  const title=kw?'Дизельный генератор '+kw+' кВт с доставкой по России':'Дизельные генераторы от 15 до 1000 кВт для бизнеса в России';
+  const title=kw?'Где купить дизельный генератор '+kw+' кВт с доставкой по России?':'Дизельные генераторы от 15 до 1000 кВт для бизнеса в России';
   const low=t=>rub(Math.min(...groups[0].models.map(m=>m[t].rub_from)));
   const summary=kw?`В каталоге «Технозиона» ДГУ ${kw} кВт на раме стоит от ${low('open')}, в кожухе от ${low('canopy')}. Сравните двигатели и запросите смету с доставкой в свой город.`:
-    'Цены «Технозиона» по 45 мощностям. Сравните 288 вариантов на раме и в кожухе. Выберите мощность и марку или начните с перечня нагрузок для склада.';
+    'Цены завода «Технозион» по '+ratings.length+' мощностям. Сравните '+data.groups.reduce((n,g)=>n+2*g.models.length,0)+' вариантов на раме и в кожухе или запросите подбор по нагрузке.';
   const graph={'@context':'https://schema.org','@type':'CollectionPage',url:base+name,name:title,description:summary,dateModified:data.checked,inLanguage:'ru',publisher:organization,
     mainEntity:{'@type':'ItemList',itemListElement:groups.flatMap(g=>g.models.flatMap(m=>Object.keys(editions).map(t=>({name:[m.brand,g.kw+' кВт',editions[t],m.engine,m.alternator].join(' · '),url:m[t].url})))).map((item,i)=>({'@type':'ListItem',position:i+1,...item}))}};
   const options=a=>a.map(v=>'<option>'+v+'</option>').join('');
   const tags={TITLE:title,SUMMARY:summary,URL:base+name,GRAPH:JSON.stringify(graph).replaceAll('<','\\u003c'),
-    LINKS:[...featured,100].filter(i=>i!==kw).map(i=>`<a href="price-${i}.html">${i} кВт</a>`).join(''),
-    KW:options(groups.map(g=>g.kw)),FIX:kw?'disabled':'',ANY:kw?'':'<option value="">Все мощности</option>',
+    LINKS:links(kw),HINT:kw?'':'Можно указать любую нагрузку, например 67,5 кВт. Если точного номинала нет, подготовьте запрос инженеру. ',INDEX:kw?'':index(),PROMPT:kw?'Запросить расчёт '+kw+' кВт':'Запросить расчёт',
+    CHOICE:kw?'<label>Мощность, кВт<select id="kw" disabled>'+options([kw])+'</select></label>':
+      '<label>Мощность, кВт<input inputmode="decimal" id="kw" list="ratings" maxlength="12" placeholder="Все мощности"><datalist id="ratings">'+options(ratings)+'</datalist></label>',
     BRANDS:options([...new Set(groups.flatMap(g=>g.models.map(m=>m.brand)))].sort()),
     GROUPS:groups.map(g=>group(g,kw)).join('\n'),CASE:kw?buying(kw):'',TEL:sales.telephone,
     DATE:new Date(data.checked).toLocaleDateString('ru-RU',{dateStyle:'long',timeZone:'UTC'}),BASIS:esc(data.basis)};

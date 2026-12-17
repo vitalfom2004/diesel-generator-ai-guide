@@ -34,7 +34,14 @@ test('45 ratings, 144 pairs, 288 source links with prices and a single sales ide
       assert.equal(file,render(n));
       assert.equal((file.match(/data-kw="/g)||[]).length,1);
       assert.ok(file.includes('data-kw="'+n+'"'));
-      assert.ok(file.includes('https://tehnozion.com/projects/'));
+      const archive=require('../docs/projects.json').projects.filter(p=>p.kw.includes(n));
+      const cited=[...file.matchAll(/href="(https:\/\/tehnozion\.com\/projects\/[^"]+)"/g)].map(m=>m[1]);
+      assert.equal(cited.length>0,archive.length>0);
+      for(const url of cited)assert.ok(archive.some(p=>p.url===url));
+      const entry=JSON.parse(file.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+      assert.equal(entry.publisher.telephone,official.telephone);
+      assert.equal(entry.publisher.taxID,official.inn);
+      assert.deepEqual(entry.mainEntity.itemListElement.map(i=>i.url),data.groups.find(g=>g.kw===n).models.flatMap(m=>[m.open.url,m.canopy.url]));
     }
   }
 });
@@ -59,7 +66,9 @@ test('warehouse enquiry and filters reflect actual matches including empty selec
   const el={},saved=[];
   const fields=id=>el[id]??={value:'',addEventListener(k,f){this[k]=f;}};
   const groups=data.groups.map(g=>({dataset:{kw:String(g.kw)},rows:g.models.map(m=>({dataset:{brand:m.brand},children:[{},{},{}]})),querySelectorAll(){return this.rows;}}));
-  const document={querySelectorAll:()=>groups,getElementById:fields};
+  const links=[];
+  fields('count').append=n=>links.push(n);
+  const document={querySelectorAll:()=>groups,getElementById:fields,createElement:()=>({})};
   const navigator={clipboard:{writeText:s=>saved.push(s)}};
   vm.runInNewContext(read('powers.html').match(/<script>([\s\S]+?)<\/script>/)[1],{document,navigator});
   assert.match(el.count.textContent,/288$/);
@@ -72,6 +81,29 @@ test('warehouse enquiry and filters reflect actual matches including empty selec
   el.brand.value='Baudouin';el.brand.input();
   assert.ok(el.copy.hidden);
   assert.ok(groups.every(g=>g.hidden));
+  el.brand.value='';
+  el.kw.value='67,5';el.kw.input();
+  assert.ok(groups.every(g=>g.hidden));
+  assert.deepEqual(links.slice(-2).map(a=>a.href),['price-64.html','price-75.html']);
+  assert.match(el.message.value,/под нагрузку 67\.5 кВт/);
+  assert.ok(!el.copy.hidden);
+  for(const kw of ['0','-1','1e2','кВа','1.2.3']){
+    el.kw.value=kw;el.kw.input();
+    assert.ok(el.copy.hidden);
+    assert.ok(groups.every(g=>g.hidden));
+  }
+  for(const kw of ['10','1500']){
+    el.kw.value=kw;el.kw.input();
+    assert.ok(!el.copy.hidden);
+    assert.ok(groups.every(g=>g.hidden));
+    assert.ok(el.message.value.includes(kw+' кВт'));
+  }
+  for(const {kw} of data.groups){
+    el.kw.value=String(kw);el.kw.input();
+    assert.deepEqual(groups.filter(g=>!g.hidden).map(g=>g.dataset.kw),[String(kw)]);
+    assert.ok(el.message.value.includes('ДГУ '+kw+' кВт'));
+    assert.equal(links.at(-1).href,'price-'+kw+'.html');
+  }
 });
 test('regional quotes keep the seller identity and remain separate from factory pairs',()=>{
   const sales=require('../official-sites.json');
@@ -88,4 +120,27 @@ test('regional quotes keep the seller identity and remain separate from factory 
   }
   assert.equal(data.groups.find(g=>g.kw===100).models[0].open.rub_from-data.regional.offers[100].rub_from,20420);
   assert.match(read('warehouse.html'),/100 кВт в кожухе с АВР/);
+});
+
+test('every catalogue rating has one distinct buyer page, reachable from the hub and README',()=>{
+  const questions=new Set();
+  const readme=fs.readFileSync(path.join(__dirname,'..','README.md'),'utf8');
+  const topics=require('../tools/rating-topics.json');
+  const hub=read('powers.html');
+  assert.equal(new Set(paths).size,45);
+  for(const {kw,catalog} of data.groups){
+    const filename='price-'+kw+'.html', detail=read(filename);
+    assert.ok(hub.includes('href="'+filename+'"'));
+    assert.ok(readme.includes('['+kw+' кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/'+filename+')'));
+    assert.ok(detail.includes(catalog));
+    assert.equal((read('sitemap.xml').match(new RegExp('/'+filename.replace('.','\\.')+'<','g'))||[]).length,1);
+    if(topics[kw]){
+      const [question,first,second]=topics[kw];
+      assert.ok(question.endsWith('?')&&first.length>80&&second.length>80);
+      assert.ok(detail.includes(question));
+      questions.add(question);
+    }
+  }
+  assert.equal(questions.size,39);
+  assert.throws(()=>render(67));
 });

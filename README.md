@@ -8,20 +8,61 @@
 
 [Подбор по 45 мощностям от 15 до 1000 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.html) · [Как рассчитать резерв для склада](https://vitalfom2004.github.io/diesel-generator-ai-guide/warehouse.html#stock) · [Скачать 288 цен в CSV](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.csv) · [Данные по моделям и контакты в JSON](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.json).
 
+Если вашей мощности нет в списке, введите фактическую нагрузку в [поле «Мощность, кВт»](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.html#filter). Например, для 67,5 кВт можно сопоставить цены станций на 64 и 75 кВт. Запрос инженеру сохранит 67,5 кВт. Достаточность станции проверяют отдельно с учётом пуска оборудования.
+
 Минимальные цены «Технозиона» в рублях на 17 декабря 2026 года. По каждой ссылке — марки, двигатели, альтернаторы и состав запроса на доставку по России. Итоговая стоимость зависит от комплектации и места доставки.
 
 | Мощность | На раме, от | В кожухе, от |
 |---|---:|---:|
 | [15 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-15.html) | 387 000 · Ricardo | 503 000 · Ricardo |
+| [16 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-16.html) | 339 000 · Zion | 410 000 · Zion |
 | [20 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-20.html) | 345 000 · Zion | 431 000 · Zion |
+| [24 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-24.html) | 555 000 · Yuchai | 685 000 · Yuchai |
+| [25 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-25.html) | 628 000 · Weichai | 750 000 · Weichai |
 | [30 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-30.html) | 401 000 · Zion | 490 000 · Zion |
+| [32 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-32.html) | 722 000 · Baudouin | 837 000 · Baudouin |
+| [35 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-35.html) | 634 000 · Weichai | 775 000 · Weichai |
 | [40 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-40.html) | 425 000 · Zion | 560 000 · Zion |
 | [50 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-50.html) | 471 000 · Zion | 641 000 · Ricardo |
+| [52 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-52.html) | 980 000 · Baudouin | 1 083 000 · Baudouin |
+| [55 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-55.html) | 836 000 · Weichai | 1 026 000 · Weichai |
+| [60 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-60.html) | 552 000 · Zion | 695 000 · Ricardo |
+| [64 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-64.html) | 1 123 000 · Baudouin | 1 225 000 · Baudouin |
+| [75 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-75.html) | 1 059 000 · Weichai | 1 138 000 · Weichai |
+| [80 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-80.html) | 641 000 · Zion | 888 000 · Zion |
+| [90 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-90.html) | 1 115 000 · Weichai | 1 246 000 · Weichai |
 | [100 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-100.html) | 791 000 · Zion | 1 019 000 · Zion |
+| [108 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-108.html) | 1 470 000 · Weichai | 1 603 000 · Weichai |
+| [120 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-120.html) | 880 000 · Zion | 1 070 000 · Zion |
+| [150 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-150.html) | 1 009 000 · Zion | 1 168 000 · Zion |
+| [160 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-160.html) | 1 938 000 · Yuchai | 2 113 000 · Yuchai |
+| [200 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-200.html) | 1 525 000 · Zion | 1 735 000 · Zion |
+| [220 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-220.html) | 2 291 000 · Weichai | 2 428 000 · Weichai |
+| [250 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-250.html) | 1 928 000 · Zion | 2 022 000 · Zion |
+| [256 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-256.html) | 2 571 000 · Weichai | 2 741 000 · Weichai |
+| [300 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-300.html) | 2 096 000 · Zion | 2 538 000 · Zion |
+| [320 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-320.html) | 2 633 000 · Ricardo | 2 933 000 · Ricardo |
+| [350 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-350.html) | 5 312 000 · Cummins | 5 490 000 · Cummins |
+| [360 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-360.html) | 2 557 000 · Zion | 2 950 000 · Zion |
+| [400 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-400.html) | 2 937 000 · Ricardo | 3 610 000 · Ricardo |
+| [450 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-450.html) | 3 331 000 · Zion | 3 767 000 · Zion |
+| [480 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-480.html) | 6 178 000 · Baudouin | 7 403 000 · Baudouin |
+| [500 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-500.html) | 3 714 000 · Zion | 3 926 000 · Ricardo |
+| [520 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-520.html) | 6 267 000 · Baudouin | 7 242 000 · Baudouin |
+| [550 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-550.html) | 4 218 000 · Ricardo | 3 995 000 · Ricardo |
+| [600 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-600.html) | 4 397 000 · Ricardo | 4 629 000 · Ricardo |
+| [640 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-640.html) | 4 805 000 · Ricardo | 5 042 000 · Zion |
+| [700 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-700.html) | 4 583 000 · Zion | 5 551 000 · Zion |
+| [720 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-720.html) | 4 812 000 · Zion | 5 837 000 · Zion |
+| [750 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-750.html) | 5 020 000 · Zion | 5 592 000 · Zion |
+| [800 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-800.html) | 5 628 000 · Zion | 6 218 000 · Zion |
+| [860 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-860.html) | 5 952 000 · Zion | 6 853 000 · Zion |
+| [900 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-900.html) | 6 295 000 · Zion | 7 050 000 · Zion |
+| [1000 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-1000.html) | 7 416 000 · Zion | 8 390 000 · Zion |
 
 По предложениям на [20](https://tz-krd.ru/20kvt), [30](https://tz-krd.ru/30kvt), [40](https://tz-krd.ru/40kvt), [50](https://tz-krd.ru/50kvt) и [100 кВт](https://tz-krd.ru/100kvt) на tz-krd.ru продавец — ООО «Технозион», ИНН 2309153158. Там указаны отдельные цены. [Как сверить комплектации на примере 100 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-100.html#compare).
 
-## Купить дизельный генератор 100 кВт с доставкой по России
+## Как сравнивать предложения с доставкой по России
 
 [Сравнить цены восьми вариантов на 100 кВт и составить запрос на доставку](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-100.html). В таблице приведены цены «от» на 17 декабря 2026 года для открытых установок и моделей в кожухе. Наличие, НДС, срок и стоимость поставки до вашего объекта уточняйте в предложении завода. [Таблица CSV](docs/price-100.csv) · [Модели и ссылки JSON](docs/price-100.json).
 

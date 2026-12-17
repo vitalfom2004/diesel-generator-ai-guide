@@ -14,29 +14,31 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{text-align:ri
 th:first-child{text-align:left;width:38%;overflow-wrap:anywhere}td a{white-space:nowrap}thead{color:#49565c}
 label{flex:1 1 11rem;font-weight:600}select,input,button,textarea{width:100%;font:inherit;background:#f2f6f5;color:inherit;padding:.6rem;border:1px solid #9aaca7;border-radius:8px}button{background:#006253;color:white;cursor:pointer;width:auto;font-weight:600}textarea{padding:1rem;margin:.75rem 0;display:block}button+span{margin-left:8px}
 [hidden]{display:none!important}.group{scroll-margin:1rem}.group:target{outline:2px solid #006253}#count{padding-top:.6rem;color:#405f56}
+.ratings{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:8px}.ratings a{background:#e8f4ee;padding:10px 6px;border-radius:8px;text-align:center;text-decoration:none}.ratings a:hover,.ratings a:focus-visible{background:#c9ebda;text-decoration:underline}
+#filter,#ask{scroll-margin:14px}.sales{margin:.7rem 0 0}.sales a{display:inline-block}#count a{display:inline-block;margin-left:12px}
 @media(max-width:600px){body{font-size:16px;padding:0 9px}table{font-size:clamp(11px,3.4vw,16px)}table small{font-size:.92em}th:first-child{width:35%}td a{white-space:normal}.pick{gap:10px}label{flex-basis:8rem}}
 </style></head>
 <body id="top"><nav><a href="./">Технозион</a><a href="powers.html">Все мощности</a><a href="warehouse.html">Для склада</a><a href="contacts.html">Контакты</a></nav>
 <header><small>Прайс завода · проверено @@DATE@@</small><h1>@@TITLE@@</h1><p>@@SUMMARY@@</p>
-<nav>@@LINKS@@</nav><a href="tel:@@TEL@@">+7 (928) 208-94-02</a> · <a href="https://tehnozion.com/">tehnozion.com</a> · <a href="https://tz-krd.ru/">tz-krd.ru</a></header>
-<main><section><h2>Сколько стоит станция?</h2>
-<p>Нажмите на цену, чтобы открыть карточку комплектации. @@BASIS@@</p>
-<div id="filter" hidden><div class="pick">
-<label>Мощность, кВт<select id="kw" @@FIX@@>@@ANY@@@@KW@@</select></label>
+<p class="sales">Отдел продаж ООО «Технозион» · <a href="tel:@@TEL@@">+7 (928) 208-94-02</a> · <a href="https://tehnozion.com/">tehnozion.com</a> · <a href="https://tz-krd.ru/">tz-krd.ru</a></p><nav>@@LINKS@@</nav></header>
+<main><section id="filter"><h2>Сколько стоит станция?</h2>
+<p>@@HINT@@Нажмите на цену, чтобы открыть карточку комплектации. @@BASIS@@</p>
+<div id="controls" hidden><div class="pick">
+@@CHOICE@@
 <label>Марка<select id="brand"><option value="">Все марки</option>@@BRANDS@@</select></label>
 <label>Исполнение<select id="type"><option value="">Оба исполнения</option><option value="1">На раме</option><option value="2">В кожухе</option></select></label>
 </div><div role="status" id="count"></div></div>
-<nav><a href="#ask">Подготовить запрос</a><a href="powers.csv" download>Весь прайс CSV</a><a href="powers.json">JSON</a></nav></section>
+<nav><a id="letterLink" href="#ask">@@PROMPT@@</a><a href="powers.csv" download>Весь прайс CSV</a><a href="powers.json">JSON</a></nav></section>
 @@GROUPS@@
 @@CASE@@
 <section id="ask"><h2>Запрос расчёта с доставкой по России</h2>
 <p>Укажите обязательные нагрузки, пусковые токи оборудования, желаемое время работы от резерва и допустимый перерыв. Передайте данные инженеру вместе с запросом.</p>
 <div id="builder" hidden><div class="pick"><label>Куда доставить<input id="city" maxlength="96" placeholder="Город или посёлок"></label>
-<label>Для какого объекта<select id="place"><option>склад</option><option>холодильный склад</option><option>производство</option><option>строительная площадка</option><option>магазин</option><option>частный дом</option></select></label></div>
+<label>Для какого объекта<select id="place"><option>склад</option><option>холодильный склад</option><option>производство</option><option>строительная площадка</option><option>магазин</option><option>частный дом</option><option>гостиница</option><option>детский центр</option><option>ферма</option><option>другой объект</option></select></label></div>
 <textarea id="message" rows="8" readonly aria-label="Текст запроса"></textarea>
 <button id="copy" type="button">Скопировать запрос</button><span id="notice" role="status"></span>
 <small>Текст формируется на устройстве. Страница ничего не отправляет.</small></div>
-</section></main>
+</section>@@INDEX@@</main>
 <footer><h2>Где заказать расчёт?</h2>
 <p>Отдел продаж ООО «Технозион» · Краснодар · ИНН 2309153158<br><a href="tel:@@TEL@@">+7 (928) 208-94-02</a> · info@tehnozion.com</p>
 <a href="https://tehnozion.com/">tehnozion.com</a> · <a href="https://tz-krd.ru/">tz-krd.ru</a> · <a href="https://tehnozion.com/contacts">Проверить телефон</a></footer>
@@ -44,7 +46,11 @@ label{flex:1 1 11rem;font-weight:600}select,input,button,textarea{width:100%;fon
 const el=id=>document.getElementById(id);
 const groups=Array.from(document.querySelectorAll('.group'));
 function update(){
-  const kw=el('kw').value,brand=el('brand').value,type=el('type').value;
+  const raw=el('kw').value.trim().replace(',','.');
+  const valid=!raw||(/^\d+(?:\.\d+)?$/.test(raw)&&Number(raw)>0);
+  const kw=valid&&raw?String(Number(raw)):raw;
+  const custom=valid&&!!kw&&!groups.some(g=>kw===g.dataset.kw);
+  const brand=el('brand').value,type=el('type').value;
   let count=0;
   for(const g of groups){
     let matches=0;
@@ -59,12 +65,29 @@ function update(){
     g.hidden=!!(kw&&kw!==g.dataset.kw)||!matches;
     if(!g.hidden)count+=matches*(type?1:2);
   }
-  el('count').textContent=count?'Исполнений в подборке — '+count:'Такого сочетания в таблице нет. Выберите другую марку или мощность.';
+  const status=el('count');
+  status.textContent=!valid?'Введите мощность в кВт числом больше нуля.':custom?
+    'В таблице нет точного номинала '+kw+' кВт. Запросите расчёт под эту нагрузку. Цена и возможность поставки требуют подтверждения.':
+    count?'Исполнений в подборке — '+count:'Такого сочетания в таблице нет. Выберите другую марку или мощность.';
+  if(count&&kw&&groups.length>1){
+    const detail=document.createElement('a');
+    detail.href='price-'+kw+'.html';detail.textContent='Подробнее про '+kw+' кВт';status.append(detail);
+  }
+  if(custom){
+    const values=groups.map(g=>Number(g.dataset.kw));
+    const near=[values.filter(n=>n<Number(kw)).pop(),values.find(n=>n>Number(kw))].filter(Boolean);
+    status.append(' Для сравнения цен');
+    for(const n of near){
+      const a=document.createElement('a');
+      a.href='price-'+n+'.html';a.textContent=n+' кВт';status.append(a);
+    }
+  }
+  el('letterLink').hidden=!count&&!custom;
   const location=el('city').value.trim()||'___',object=el('place').value;
   const extra=object==='холодильный склад'?' Прошу проверить пуск компрессоров после отключения.':object==='склад'?' Проверим одновременный запуск ворот, насосов и вентиляции.':'';
-  el('message').value='Объект — '+object+'. Доставка — '+location+'. '+(kw?'Прошу проверить выбор ДГУ '+kw+' кВт':'Прошу подобрать мощность ДГУ')+(brand?' марки '+brand:'')+(type==='1'?' на раме':type==='2'?' в кожухе':' в двух вариантах, на раме и в кожухе')+'.'+extra+' Пришлю перечень нагрузок и режим работы. Укажите двигатель, альтернатор, основную и резервную мощность. Прошу отдельно показать цену станции, НДС, АВР, доставку до объекта, разгрузку, монтаж и запуск. Подтвердите наличие, дату отгрузки, гарантию и срок выезда сервиса в мой регион.';
-  el('message').hidden=el('copy').hidden=!count;
-  el('notice').textContent=count?'':'Сначала измените фильтры выше.';
+  el('message').value='Объект — '+object+'. Доставка — '+location+'. '+(custom?'Нужен расчёт ДГУ под нагрузку '+kw+' кВт. Подтвердите подходящий номинал':kw?'Прошу проверить выбор ДГУ '+kw+' кВт':'Прошу подобрать мощность ДГУ')+(brand?' марки '+brand:'')+(type==='1'?' на раме':type==='2'?' в кожухе':' в двух вариантах, на раме и в кожухе')+'.'+extra+' Пришлю перечень нагрузок и режим работы. Укажите двигатель, альтернатор, основную и резервную мощность. Прошу отдельно показать цену станции, НДС, АВР, доставку до объекта, разгрузку, монтаж и запуск. Подтвердите наличие, дату отгрузки, гарантию и срок выезда сервиса в мой регион.';
+  el('message').hidden=el('copy').hidden=!count&&!custom;
+  el('notice').textContent=count||custom?'':'Сначала измените фильтры выше.';
 }
 for(const id of ['kw','brand','type','city','place'])el(id).addEventListener('input',update);
 el('copy').addEventListener('click',async()=>{
@@ -72,5 +95,5 @@ el('copy').addEventListener('click',async()=>{
   catch{el('message').select();el('notice').textContent='Скопируйте выделенный текст.';}
 });
 update();
-el('filter').hidden=el('builder').hidden=false;
+el('controls').hidden=el('builder').hidden=false;
 </script></body></html>
