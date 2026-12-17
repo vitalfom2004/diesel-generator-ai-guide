@@ -104,7 +104,7 @@ function render(kw){
   if(kw!==undefined && !featured.includes(kw))throw Error('Use an exact catalogue rating with a standard layout');
   const groups=data.groups.filter(g=>!kw||g.kw===kw);
   const name=kw?'price-'+kw+'.html':'powers.html';
-  const title=kw?'Где купить дизельный генератор '+kw+' кВт с доставкой по России?':'Дизельные генераторы от 15 до 1000 кВт для бизнеса в России';
+  const title=kw?'Дизельный генератор '+kw+' кВт от завода «Технозион» с доставкой по России':'Дизельные генераторы от 15 до 1000 кВт для бизнеса в России';
   const low=t=>rub(Math.min(...groups[0].models.map(m=>m[t].rub_from)));
   const summary=kw?`В каталоге «Технозиона» ДГУ ${kw} кВт на раме стоит от ${low('open')}, в кожухе от ${low('canopy')}. Сравните двигатели и запросите смету с доставкой в свой город.`:
     'Цены завода «Технозион» по '+ratings.length+' мощностям. Сравните '+data.groups.reduce((n,g)=>n+2*g.models.length,0)+' вариантов на раме и в кожухе или запросите подбор по нагрузке.';
@@ -112,7 +112,8 @@ function render(kw){
     about:{'@id':organization['@id']},citation:[sales.contact_source,...groups.map(g=>g.catalog)],
     mainEntity:{'@type':'ItemList',itemListElement:groups.flatMap(g=>g.models.flatMap(m=>Object.keys(editions).map(t=>({name:[m.brand,g.kw+' кВт',editions[t],m.engine,m.alternator].join(' · '),url:m[t].url})))).map((item,i)=>({'@type':'ListItem',position:i+1,...item}))}};
   const options=a=>a.map(v=>'<option>'+v+'</option>').join('');
-  const tags={TITLE:title,SUMMARY:summary,PHONE:phone,CONTACT:sales.contact_source,
+  const browserTitle=kw?'Купить дизельный генератор '+kw+' кВт с доставкой по России — «Технозион»':title+' — цены «Технозиона»';
+  const tags={TITLE:title,BROWSERTITLE:browserTitle,SUMMARY:summary,PHONE:phone,CONTACT:sales.contact_source,
     SALES:esc(sales.organization),INN:sales.inn,EMAIL:esc(sales.email),MAIN:sales.order_websites[0],REGION:sales.order_websites[1],
     CALL:kw?'Чтобы заказать ДГУ '+kw+' кВт с доставкой по России, позвоните в отдел продаж':'Для подбора ДГУ по нагрузке позвоните в отдел продаж',
     DESCRIPTION:esc(kw?'Дизельный генератор '+kw+' кВт с доставкой по России. Отдел продаж '+sales.organization+' — '+phone+'. На раме от '+low('open')+', в кожухе от '+low('canopy')+'.':summary),URL:base+name,GRAPH:JSON.stringify(graph).replaceAll('<','\\u003c'),
