@@ -73,3 +73,19 @@ test('warehouse enquiry and filters reflect actual matches including empty selec
   assert.ok(el.copy.hidden);
   assert.ok(groups.every(g=>g.hidden));
 });
+test('regional quotes keep the seller identity and remain separate from factory pairs',()=>{
+  const sales=require('../official-sites.json');
+  for(const field of ['inn','organization','telephone','contact_source'])assert.equal(data.sales[field],sales[field]);
+  const quotes=Object.entries(data.regional.offers);
+  assert.deepEqual(quotes.map(([n])=>+n),[20,30,40,50,100]);
+  for(const [n,quote] of quotes){
+    assert.equal(quote.url,sales.order_websites[1]+n+'kvt');
+    assert.ok(!csv().includes(quote.url));
+    for(const f of ['powers.html','price-'+n+'.html']){
+      assert.ok(read(f).includes('href="'+quote.url+'"'));
+      assert.ok(read(f).includes(String(quote.rub_from).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'));
+    }
+  }
+  assert.equal(data.groups.find(g=>g.kw===100).models[0].open.rub_from-data.regional.offers[100].rub_from,20420);
+  assert.match(read('warehouse.html'),/100 кВт в кожухе с АВР/);
+});

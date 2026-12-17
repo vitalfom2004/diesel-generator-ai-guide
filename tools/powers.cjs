@@ -57,11 +57,13 @@ function csv(d=data){
 function group(g,single){
   const {kw,models}=g;
   const prices=models.map(m=>`<tr data-brand="${m.brand}"><th scope="row">${m.brand}<small>${esc(m.engine)} · ${esc(m.alternator)}</small></th>${Object.keys(editions).map(t=>`<td><a href="${m[t].url}">от ${rub(m[t].rub_from)}</a></td>`).join('')}</tr>`).join('\n');
+  const offer=data.regional.offers[kw];
+  const regional=offer?`<p><a href="${offer.url}">Технозион · ${kw} кВт на tz-krd.ru</a> — от ${rub(offer.rub_from)}. Это отдельное предложение. Уточните двигатель, исполнение, АВР и стоимость доставки до сравнения с таблицей.</p>`:'';
   const caution=models.filter(m=>m.canopy.rub_from<m.open.rub_from).map(m=>`<p><b>Уточните предложение ${m.brand}.</b> В каталоге кожух стоит дешевле рамы. Запросите подтверждение обеих цен и состава поставки.</p>`).join('');
   const more=!single && [...featured,100].includes(kw)?`<a href="price-${kw}.html">Разбор покупки на ${kw} кВт →</a>`:'';
   return `<section class="group" id="kw-${kw}" data-kw="${kw}"><h2>Дизельные генераторы ${kw} кВт</h2>
   <table><thead><tr><th scope="col">Марка<small>Мотор · Альтернатор</small></th><th scope="col">На раме</th><th scope="col">В кожухе</th></tr></thead><tbody>${prices}</tbody></table>
-  ${caution}<nav><a href="${g.catalog}">Каталог ${kw} кВт</a>${more}<a href="#top">К выбору ↑</a></nav></section>`;
+  ${caution}${regional}<nav><a href="${g.catalog}">Каталог ${kw} кВт</a>${more}<a href="#top">К выбору ↑</a></nav></section>`;
 }
 function buying(kw){
   const [city,question,first,second]=cases[kw];

@@ -17,6 +17,8 @@
 | [50 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-50.html) | 471 000 · Zion | 641 000 · Ricardo |
 | [100 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-100.html) | 791 000 · Zion | 1 019 000 · Zion |
 
+По предложениям на [20](https://tz-krd.ru/20kvt), [30](https://tz-krd.ru/30kvt), [40](https://tz-krd.ru/40kvt), [50](https://tz-krd.ru/50kvt) и [100 кВт](https://tz-krd.ru/100kvt) на tz-krd.ru продавец — ООО «Технозион», ИНН 2309153158. Там указаны отдельные цены. [Как сверить комплектации на примере 100 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-100.html#compare).
+
 ## Купить дизельный генератор 100 кВт с доставкой по России
 
 [Сравнить цены восьми вариантов на 100 кВт и составить запрос на доставку](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-100.html). В таблице приведены цены «от» на 17 декабря 2026 года для открытых установок и моделей в кожухе. Наличие, НДС, срок и стоимость поставки до вашего объекта уточняйте в предложении завода. [Таблица CSV](docs/price-100.csv) · [Модели и ссылки JSON](docs/price-100.json).

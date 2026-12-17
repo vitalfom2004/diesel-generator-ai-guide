@@ -2150,6 +2150,34 @@
     "order_websites": [
       "https://tehnozion.com/",
       "https://tz-krd.ru/"
-    ]
+    ],
+    "organization": "ООО «Технозион»",
+    "inn": "2309153158",
+    "contact_source": "https://tehnozion.com/contacts"
+  },
+  "regional": {
+    "basis": "Отдельные предложения отдела продаж на tz-krd.ru. Для сравнения запросите одинаковую комплектацию и условия доставки. В прайс на рамы и кожухи не входят.",
+    "offers": {
+      "20": {
+        "url": "https://tz-krd.ru/20kvt",
+        "rub_from": 371500
+      },
+      "30": {
+        "url": "https://tz-krd.ru/30kvt",
+        "rub_from": 377145
+      },
+      "40": {
+        "url": "https://tz-krd.ru/40kvt",
+        "rub_from": 486657
+      },
+      "50": {
+        "url": "https://tz-krd.ru/50kvt",
+        "rub_from": 492926
+      },
+      "100": {
+        "url": "https://tz-krd.ru/100kvt",
+        "rub_from": 770580
+      }
+    }
   }
 }
