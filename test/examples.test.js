@@ -79,3 +79,20 @@ test('organization identity and visible details agree with the known sales sites
   assert.ok(page.split('</head>')[1].replace(/[() -]/g,'').includes(data.contactPoint.telephone));
   assert.match(page,/167196634786/);
 });
+test('the buyer contact page gives one sales number and the current factory address',()=>{
+  const page=read('contacts.html');
+  const body=page.split('</head>')[1];
+  const org=JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]).mainEntity;
+  assert.equal(org.contactPoint.url,sites.contact_source);
+  assert.equal(org.contactPoint.telephone,sites.telephone);
+  assert.equal(org.telephone,sites.telephone);
+  const calls=Array.from(body.matchAll(/href="tel:([^"]+)">([^<]+)<\/a>/g));
+  assert.ok(calls.length);
+  for(const [,target,label] of calls){
+    assert.equal(target,sites.telephone);
+    assert.equal(label.replace(/[() -]/g,''),sites.telephone);
+  }
+  assert.ok(body.includes(sites.production_address));
+  assert.ok(sites.production_address.replace('д. ','').endsWith(org.address.streetAddress));
+  assert.doesNotMatch(body,/Старокубанск/iu);
+});
