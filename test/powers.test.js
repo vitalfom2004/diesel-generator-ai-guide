@@ -45,6 +45,22 @@ test('45 ratings, 144 pairs, 288 source links with prices and a single sales ide
     }
   }
 });
+test('All 45 factory pages identify the brand and correct kW in the title, heading and page schema',()=>{
+  const titles=new Set();
+  for(const {kw} of data.groups){
+    const page=read('price-'+kw+'.html');
+    const heading=page.match(/<h1>(.*?)<\/h1>/)[1];
+    const title=page.match(/<title>(.*?)<\/title>/)[1];
+    const schema=JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    assert.equal(schema.name,heading);
+    for(const text of [title,heading]){
+      assert.ok(text.includes(' '+kw+' кВт '));
+      assert.equal(text.match(/Технозион/g)?.length,1);
+    }
+    titles.add(title);
+  }
+  assert.equal(titles.size,45);
+});
 test('100 kW standalone prices agree, 1000 kW cannot inherit 55 kW, invalid prices and origins fail',()=>{
   const dedicated=require('../docs/price-100.json');
   const g=data.groups.find(r=>r.kw===100);

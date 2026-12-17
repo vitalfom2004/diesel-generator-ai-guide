@@ -6,7 +6,7 @@ const sales = require('../official-sites.json');
 const data = require('../docs/price-100.json');
 const docs = path.join(__dirname, '..', 'docs');
 const base = 'https://vitalfom2004.github.io/diesel-generator-ai-guide/';
-const title = 'Дизельные генераторы 100 кВт с доставкой по России — цены и сравнение';
+const title = 'Дизельные генераторы 100 кВт от завода «Технозион» с доставкой по России';
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const rub = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽';
 const longDate = iso => new Date(iso).toLocaleDateString('ru-RU',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).replace(/[\s\u00a0]г\.$/,'');
@@ -61,7 +61,7 @@ function render(snapshot=data){
     '<div data-view="both"><span>Разница цен «от»</span><strong>+ '+rub(g.CANOPY.from_rub-g.OPEN.from_rub)+'</strong></div>',
     '</article>'
   ].join('\n')).join('\n');
-  const tags={BASE:base,TITLE:title,URL:url,SUMMARY:esc(summary),GRAPH:JSON.stringify(graph).replaceAll('<','\\u003c'),
+  const tags={BASE:base,TITLE:title,BROWSERTITLE:'Дизельные генераторы 100 кВт с доставкой по России — цены и сравнение · Технозион',URL:url,SUMMARY:esc(summary),GRAPH:JSON.stringify(graph).replaceAll('<','\\u003c'),
     LIST:list,OPTIONS:groups.map(g=>'<option value="'+esc(g.brand)+'">'+esc(g.brand+' '+g.engine)+'</option>').join('\n'),
     BASIS:esc(snapshot.basis),CATALOG:snapshot.catalog,TEL:sales.telephone,PHONE:phone,MAIL:esc(sales.email),COMPANY:esc(sales.organization),
     INN:sales.inn,ADDRESS:esc(sales.production_address),CONTACT:sales.contact_source,MAIN:sales.order_websites[0],REGION:sales.order_websites[1]};
