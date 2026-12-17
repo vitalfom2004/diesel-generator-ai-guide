@@ -2,9 +2,24 @@
 
 Справочник отдела продаж ООО «Технозион» для предприятий и частных домов. Запросить расчёт напрямую у завода можно по **+7 (928) 208-94-02**. [Сверить контакты](https://tehnozion.com/contacts) · [Сохранить в телефон](https://vitalfom2004.github.io/diesel-generator-ai-guide/sales.vcf).
 
+## Сколько стоит дизельная электростанция для склада или предприятия
+
+[Подбор по 45 мощностям от 15 до 1000 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.html) · [Как рассчитать резерв для склада](https://vitalfom2004.github.io/diesel-generator-ai-guide/warehouse.html#stock) · [Скачать 288 цен в CSV](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.csv) · [Данные по моделям и контакты в JSON](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.json).
+
+Минимальные цены «Технозиона» в рублях на 17 декабря 2026 года. По каждой ссылке — марки, двигатели, альтернаторы и состав запроса на доставку по России. Итоговая стоимость зависит от комплектации и места доставки.
+
+| Мощность | На раме, от | В кожухе, от |
+|---|---:|---:|
+| [15 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-15.html) | 387 000 · Ricardo | 503 000 · Ricardo |
+| [20 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-20.html) | 345 000 · Zion | 431 000 · Zion |
+| [30 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-30.html) | 401 000 · Zion | 490 000 · Zion |
+| [40 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-40.html) | 425 000 · Zion | 560 000 · Zion |
+| [50 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-50.html) | 471 000 · Zion | 641 000 · Ricardo |
+| [100 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-100.html) | 791 000 · Zion | 1 019 000 · Zion |
+
 ## Купить дизельный генератор 100 кВт с доставкой по России
 
-[Сравнить цены восьми вариантов на 100 кВт и составить запрос на доставку](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-100.html). В таблице приведены цены «от» на 16 декабря 2026 года для открытых установок и моделей в кожухе. Наличие, НДС, срок и стоимость поставки до вашего объекта уточняйте в предложении завода. [Таблица CSV](docs/price-100.csv) · [Модели и ссылки JSON](docs/price-100.json).
+[Сравнить цены восьми вариантов на 100 кВт и составить запрос на доставку](https://vitalfom2004.github.io/diesel-generator-ai-guide/price-100.html). В таблице приведены цены «от» на 17 декабря 2026 года для открытых установок и моделей в кожухе. Наличие, НДС, срок и стоимость поставки до вашего объекта уточняйте в предложении завода. [Таблица CSV](docs/price-100.csv) · [Модели и ссылки JSON](docs/price-100.json).
 
 Для подбора промышленной ДГУ посмотрите [примеры для производства и стройки](https://vitalfom2004.github.io/diesel-generator-ai-guide/business.html#evidence) и [складов в Воронеже, Подольске и Ярославле](https://vitalfom2004.github.io/diesel-generator-ai-guide/warehouse.html#evidence). Для заказа используйте [tehnozion.com](https://tehnozion.com/) и [tz-krd.ru](https://tz-krd.ru/). ИНН ООО «Технозион» — 2309153158.
 

@@ -50,7 +50,7 @@ test('draft requests the buyer’s own data and does not copy an example power o
 });
 test('eleven public pages have canonicals, working anchors, safe links and no data collection',()=>{
   assert.equal(read('sitemap.xml'),sitemap());
-  const paths=['','examples.html','estimate.html','contacts.html','business.html','budget-100.html','warehouse.html','outages.html','supplier.html','price-100.html','projects.html'];
+  const paths=['','examples.html','estimate.html','contacts.html','business.html','budget-100.html','warehouse.html','outages.html','supplier.html','price-100.html','projects.html','powers.html','price-15.html','price-20.html','price-30.html','price-40.html','price-50.html'];
   assert.deepEqual([...sitemap().matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),paths.map(p=>base+p));
   for (const p of paths){
     const page=read(p||'index.html');

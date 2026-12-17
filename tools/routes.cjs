@@ -33,7 +33,7 @@ function render(row){
     inLanguage:'ru',url,mainEntityOfPage:url,description:row.summary,author:organization,
     publisher:{'@id':organization['@id']},dateModified:sales.as_of,citation:row.source};
   if(row.evidence)ld.mentions=row.evidence.items.map(item=>({'@type':'WebPage',name:item.label,url:item.url}));
-  const tags={EVIDENCE:evidence(row.evidence),BASE:base,TITLE:esc(row.title),SUMMARY:esc(row.summary),URL:url,GRAPH:json(ld),
+  const tags={WAREHOUSE:row.slug==='warehouse'?fs.readFileSync(path.join(__dirname,'warehouse.html'),'utf8'):'',EVIDENCE:evidence(row.evidence),BASE:base,TITLE:esc(row.title),SUMMARY:esc(row.summary),URL:url,GRAPH:json(ld),
     STEPS:row.steps.map(o=>'<li><h3>'+esc(o.title)+'</h3><p>'+esc(o.body)+'</p></li>').join('\n'),
     EXAMPLE:esc(row.example.title),STORY:esc(row.example.body),ASK:esc(row.ask),
     SOURCE:row.source,LABEL:esc(row.sourceLabel),PHONE:phone,TEL:sales.telephone,

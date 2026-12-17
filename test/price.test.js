@@ -12,7 +12,7 @@ const page=read('price-100.html');
 const body=page.split('<body>')[1].split('<script>')[0];
 
 test('the 16 December price snapshot matches the eight primary 100 kW models',()=>{
-  assert.equal(data.reviewed,'2026-12-16');
+  assert.equal(data.reviewed,'2026-12-17');
   assert.deepEqual(pairs(data).map(p=>[p.brand,p.OPEN.from_rub,p.CANOPY.from_rub,p.CANOPY.from_rub-p.OPEN.from_rub]),[
     ['Zion',791000,1019000,228000],['Ricardo',798000,1047000,249000],
     ['Yuchai',1185000,1327000,142000],['Cummins',1585000,1734000,149000]
@@ -50,7 +50,7 @@ test('the static list and markup agree on source, contact and models without off
   assert.deepEqual(graph.publisher,organization);
   assert.equal(graph.isBasedOn,data.catalog);
   assert.doesNotMatch(JSON.stringify(graph),/Offer|InStock|availability/);
-  assert.match(body,/16 декабря 2026 года/);
+  assert.match(body,/17 декабря 2026 года/);
   for(const s of [organization.url,...organization.sameAs,organization.taxID,organization.email,
       organization.contactPoint.url,'tel:'+organization.telephone,'+7 (928) 208-94-02','Тополиная','НДС','АВР','наличие','нагрузку','доставки до объекта']){
     assert.ok(body.includes(s),s);

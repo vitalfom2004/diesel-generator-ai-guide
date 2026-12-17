@@ -1,0 +1,2155 @@
+{
+  "checked": "2026-12-17",
+  "basis": "Цены «от» в рублях по таблицам завода. Исполнение, наличие, НДС, автоматика, доставка, разгрузка, монтаж и запуск требуют подтверждения в предложении для вашего города.",
+  "groups": [
+    {
+      "kw": 15,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/15-kvt",
+      "models": [
+        {
+          "brand": "Ricardo",
+          "engine": "4100D",
+          "alternator": "LMI-15",
+          "open": {
+            "rub_from": 387000,
+            "url": "https://tehnozion.com/catalog/ricardo-15"
+          },
+          "canopy": {
+            "rub_from": 503000,
+            "url": "https://tehnozion.com/catalog/ricardo-15-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "4M06G20/5",
+          "alternator": "WHB-15",
+          "open": {
+            "rub_from": 616000,
+            "url": "https://tehnozion.com/catalog/baudouin-15"
+          },
+          "canopy": {
+            "rub_from": 704000,
+            "url": "https://tehnozion.com/catalog/baudouin-15-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 16,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/16-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "4100D",
+          "alternator": "BC184ES",
+          "open": {
+            "rub_from": 339000,
+            "url": "https://tehnozion.com/catalog/zion-16"
+          },
+          "canopy": {
+            "rub_from": 410000,
+            "url": "https://tehnozion.com/catalog/zion-16-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "WP2.3D25E200",
+          "alternator": "LMI-16",
+          "open": {
+            "rub_from": 545000,
+            "url": "https://tehnozion.com/catalog/weichai-16"
+          },
+          "canopy": {
+            "rub_from": 678000,
+            "url": "https://tehnozion.com/catalog/weichai-16-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4V35Z-D20",
+          "alternator": "WHB-16",
+          "open": {
+            "rub_from": 488000,
+            "url": "https://tehnozion.com/catalog/yuchai-16"
+          },
+          "canopy": {
+            "rub_from": 559000,
+            "url": "https://tehnozion.com/catalog/yuchai-16-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "4B3.9-G2",
+          "alternator": "LMI-16",
+          "open": {
+            "rub_from": 829000,
+            "url": "https://tehnozion.com/catalog/cummins-16"
+          },
+          "canopy": {
+            "rub_from": 988000,
+            "url": "https://tehnozion.com/catalog/cummins-16-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 20,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/20-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "4100D",
+          "alternator": "BC184FS",
+          "open": {
+            "rub_from": 345000,
+            "url": "https://tehnozion.com/catalog/zion-20"
+          },
+          "canopy": {
+            "rub_from": 431000,
+            "url": "https://tehnozion.com/catalog/zion-20-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "4100D",
+          "alternator": "LMI-20",
+          "open": {
+            "rub_from": 437000,
+            "url": "https://tehnozion.com/catalog/ricardo-20"
+          },
+          "canopy": {
+            "rub_from": 513000,
+            "url": "https://tehnozion.com/catalog/ricardo-20-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "4M06G25/5",
+          "alternator": "WHB-20",
+          "open": {
+            "rub_from": 632000,
+            "url": "https://tehnozion.com/catalog/baudouin-20"
+          },
+          "canopy": {
+            "rub_from": 717000,
+            "url": "https://tehnozion.com/catalog/baudouin-20-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "WP2.3D25E201",
+          "alternator": "LMI-20",
+          "open": {
+            "rub_from": 550000,
+            "url": "https://tehnozion.com/catalog/weichai-20"
+          },
+          "canopy": {
+            "rub_from": 688000,
+            "url": "https://tehnozion.com/catalog/weichai-20-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4V35Z-D20",
+          "alternator": "WHB-20",
+          "open": {
+            "rub_from": 495000,
+            "url": "https://tehnozion.com/catalog/yuchai-20"
+          },
+          "canopy": {
+            "rub_from": 603000,
+            "url": "https://tehnozion.com/catalog/yuchai-20-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "4B3.9-G2",
+          "alternator": "LMI-20",
+          "open": {
+            "rub_from": 853000,
+            "url": "https://tehnozion.com/catalog/cummins-20"
+          },
+          "canopy": {
+            "rub_from": 1015000,
+            "url": "https://tehnozion.com/catalog/cummins-20-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 24,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/24-kvt",
+      "models": [
+        {
+          "brand": "Baudouin",
+          "engine": "4M06G35/5",
+          "alternator": "WHB-24",
+          "open": {
+            "rub_from": 701000,
+            "url": "https://tehnozion.com/catalog/baudouin-24"
+          },
+          "canopy": {
+            "rub_from": 820000,
+            "url": "https://tehnozion.com/catalog/baudouin-24-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4V45Z-D20",
+          "alternator": "WHB-24",
+          "open": {
+            "rub_from": 555000,
+            "url": "https://tehnozion.com/catalog/yuchai-24"
+          },
+          "canopy": {
+            "rub_from": 685000,
+            "url": "https://tehnozion.com/catalog/yuchai-24-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "4BTA3.9-G2",
+          "alternator": "LMI-24",
+          "open": {
+            "rub_from": 930000,
+            "url": "https://tehnozion.com/catalog/cummins-24"
+          },
+          "canopy": {
+            "rub_from": 1101000,
+            "url": "https://tehnozion.com/catalog/cummins-24-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 25,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/25-kvt",
+      "models": [
+        {
+          "brand": "Weichai",
+          "engine": "WP2.3D33E200",
+          "alternator": "LMI-25",
+          "open": {
+            "rub_from": 628000,
+            "url": "https://tehnozion.com/catalog/weichai-25"
+          },
+          "canopy": {
+            "rub_from": 750000,
+            "url": "https://tehnozion.com/catalog/weichai-25-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 30,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/30-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "4100ZD",
+          "alternator": "BC184H",
+          "open": {
+            "rub_from": 401000,
+            "url": "https://tehnozion.com/catalog/zion-30"
+          },
+          "canopy": {
+            "rub_from": 490000,
+            "url": "https://tehnozion.com/catalog/zion-30-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "4100ZD",
+          "alternator": "LMI-30",
+          "open": {
+            "rub_from": 469000,
+            "url": "https://tehnozion.com/catalog/ricardo-30"
+          },
+          "canopy": {
+            "rub_from": 582000,
+            "url": "https://tehnozion.com/catalog/ricardo-30-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4V55Z-D20",
+          "alternator": "WHB-30",
+          "open": {
+            "rub_from": 581000,
+            "url": "https://tehnozion.com/catalog/yuchai-30"
+          },
+          "canopy": {
+            "rub_from": 760000,
+            "url": "https://tehnozion.com/catalog/yuchai-30-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "4BTA3.9-G3",
+          "alternator": "LMI-30",
+          "open": {
+            "rub_from": 950000,
+            "url": "https://tehnozion.com/catalog/cummins-30"
+          },
+          "canopy": {
+            "rub_from": 1125000,
+            "url": "https://tehnozion.com/catalog/cummins-30-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 32,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/32-kvt",
+      "models": [
+        {
+          "brand": "Baudouin",
+          "engine": "4M06G44/5",
+          "alternator": "WHB-32",
+          "open": {
+            "rub_from": 722000,
+            "url": "https://tehnozion.com/catalog/baudouin-32"
+          },
+          "canopy": {
+            "rub_from": 837000,
+            "url": "https://tehnozion.com/catalog/baudouin-32-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 35,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/35-kvt",
+      "models": [
+        {
+          "brand": "Weichai",
+          "engine": "WP2.3D40E200",
+          "alternator": "LMI-35",
+          "open": {
+            "rub_from": 634000,
+            "url": "https://tehnozion.com/catalog/weichai-35"
+          },
+          "canopy": {
+            "rub_from": 775000,
+            "url": "https://tehnozion.com/catalog/weichai-35-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 40,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/40-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "4105ZD",
+          "alternator": "UC224D",
+          "open": {
+            "rub_from": 425000,
+            "url": "https://tehnozion.com/catalog/zion-40"
+          },
+          "canopy": {
+            "rub_from": 560000,
+            "url": "https://tehnozion.com/catalog/zion-40-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "4105ZD",
+          "alternator": "LMI-40",
+          "open": {
+            "rub_from": 564000,
+            "url": "https://tehnozion.com/catalog/ricardo-40"
+          },
+          "canopy": {
+            "rub_from": 623000,
+            "url": "https://tehnozion.com/catalog/ricardo-40-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "4M06G50/5",
+          "alternator": "WHB-40",
+          "open": {
+            "rub_from": 962000,
+            "url": "https://tehnozion.com/catalog/baudouin-40"
+          },
+          "canopy": {
+            "rub_from": 1080000,
+            "url": "https://tehnozion.com/catalog/baudouin-40-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "WP2.3D48E200",
+          "alternator": "LMI-40",
+          "open": {
+            "rub_from": 731000,
+            "url": "https://tehnozion.com/catalog/weichai-40"
+          },
+          "canopy": {
+            "rub_from": 912000,
+            "url": "https://tehnozion.com/catalog/weichai-40-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4D90Z-D25",
+          "alternator": "WHB-40",
+          "open": {
+            "rub_from": 717000,
+            "url": "https://tehnozion.com/catalog/yuchai-40"
+          },
+          "canopy": {
+            "rub_from": 879000,
+            "url": "https://tehnozion.com/catalog/yuchai-40-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "4BTA3.9-G2",
+          "alternator": "LMI-40",
+          "open": {
+            "rub_from": 1055000,
+            "url": "https://tehnozion.com/catalog/cummins-40"
+          },
+          "canopy": {
+            "rub_from": 1223000,
+            "url": "https://tehnozion.com/catalog/cummins-40-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 50,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/50-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "4105ZD",
+          "alternator": "UC224E",
+          "open": {
+            "rub_from": 471000,
+            "url": "https://tehnozion.com/catalog/zion-50"
+          },
+          "canopy": {
+            "rub_from": 664000,
+            "url": "https://tehnozion.com/catalog/zion-50-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "4105ZD",
+          "alternator": "LMI-50",
+          "open": {
+            "rub_from": 524000,
+            "url": "https://tehnozion.com/catalog/ricardo-50"
+          },
+          "canopy": {
+            "rub_from": 641000,
+            "url": "https://tehnozion.com/catalog/ricardo-50-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4D90Z-D25",
+          "alternator": "WHB-50",
+          "open": {
+            "rub_from": 765000,
+            "url": "https://tehnozion.com/catalog/yuchai-50"
+          },
+          "canopy": {
+            "rub_from": 956000,
+            "url": "https://tehnozion.com/catalog/yuchai-50-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "4BTA3.9-G11",
+          "alternator": "LMI-50",
+          "open": {
+            "rub_from": 1077000,
+            "url": "https://tehnozion.com/catalog/cummins-50"
+          },
+          "canopy": {
+            "rub_from": 1251000,
+            "url": "https://tehnozion.com/catalog/cummins-50-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 52,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/52-kvt",
+      "models": [
+        {
+          "brand": "Baudouin",
+          "engine": "4M10G70/5",
+          "alternator": "WHB-52",
+          "open": {
+            "rub_from": 980000,
+            "url": "https://tehnozion.com/catalog/baudouin-52"
+          },
+          "canopy": {
+            "rub_from": 1083000,
+            "url": "https://tehnozion.com/catalog/baudouin-52-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 55,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/55-kvt",
+      "models": [
+        {
+          "brand": "Weichai",
+          "engine": "WP4.1D66E200",
+          "alternator": "LMI-55",
+          "open": {
+            "rub_from": 836000,
+            "url": "https://tehnozion.com/catalog/weichai-55"
+          },
+          "canopy": {
+            "rub_from": 1026000,
+            "url": "https://tehnozion.com/catalog/weichai-55-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 60,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/60-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "4105ZLD",
+          "alternator": "UC224F",
+          "open": {
+            "rub_from": 552000,
+            "url": "https://tehnozion.com/catalog/zion-60"
+          },
+          "canopy": {
+            "rub_from": 752000,
+            "url": "https://tehnozion.com/catalog/zion-60-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "4105ZLD",
+          "alternator": "LMI-60",
+          "open": {
+            "rub_from": 556000,
+            "url": "https://tehnozion.com/catalog/ricardo-60"
+          },
+          "canopy": {
+            "rub_from": 695000,
+            "url": "https://tehnozion.com/catalog/ricardo-60-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4A100Z-D25",
+          "alternator": "WHB-60",
+          "open": {
+            "rub_from": 896000,
+            "url": "https://tehnozion.com/catalog/yuchai-60"
+          },
+          "canopy": {
+            "rub_from": 1094000,
+            "url": "https://tehnozion.com/catalog/yuchai-60-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "4BTA3.9-G11",
+          "alternator": "LMI-60",
+          "open": {
+            "rub_from": 1105000,
+            "url": "https://tehnozion.com/catalog/cummins-60"
+          },
+          "canopy": {
+            "rub_from": 1272000,
+            "url": "https://tehnozion.com/catalog/cummins-60-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 64,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/64-kvt",
+      "models": [
+        {
+          "brand": "Baudouin",
+          "engine": "4M10G88/5",
+          "alternator": "WHB-64",
+          "open": {
+            "rub_from": 1123000,
+            "url": "https://tehnozion.com/catalog/baudouin-64"
+          },
+          "canopy": {
+            "rub_from": 1225000,
+            "url": "https://tehnozion.com/catalog/baudouin-64-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 75,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/75-kvt",
+      "models": [
+        {
+          "brand": "Weichai",
+          "engine": "WP4.1D80E200",
+          "alternator": "LMI-75",
+          "open": {
+            "rub_from": 1059000,
+            "url": "https://tehnozion.com/catalog/weichai-75"
+          },
+          "canopy": {
+            "rub_from": 1138000,
+            "url": "https://tehnozion.com/catalog/weichai-75-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 80,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/80-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "6105ZLD",
+          "alternator": "UC274C",
+          "open": {
+            "rub_from": 641000,
+            "url": "https://tehnozion.com/catalog/zion-80"
+          },
+          "canopy": {
+            "rub_from": 888000,
+            "url": "https://tehnozion.com/catalog/zion-80-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "6105ZLDS",
+          "alternator": "LMI-80",
+          "open": {
+            "rub_from": 833000,
+            "url": "https://tehnozion.com/catalog/ricardo-80"
+          },
+          "canopy": {
+            "rub_from": 1028000,
+            "url": "https://tehnozion.com/catalog/ricardo-80-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "4M10G110/5",
+          "alternator": "WHB-80",
+          "open": {
+            "rub_from": 1370000,
+            "url": "https://tehnozion.com/catalog/baudouin-80"
+          },
+          "canopy": {
+            "rub_from": 1543000,
+            "url": "https://tehnozion.com/catalog/baudouin-80-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "WP4.1D100E200",
+          "alternator": "LMI-80",
+          "open": {
+            "rub_from": 1080000,
+            "url": "https://tehnozion.com/catalog/weichai-80"
+          },
+          "canopy": {
+            "rub_from": 1188000,
+            "url": "https://tehnozion.com/catalog/weichai-80-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4A140L-D25",
+          "alternator": "WHB-80",
+          "open": {
+            "rub_from": 1047000,
+            "url": "https://tehnozion.com/catalog/yuchai-80"
+          },
+          "canopy": {
+            "rub_from": 1235000,
+            "url": "https://tehnozion.com/catalog/yuchai-80-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "4BTA3.9-G13",
+          "alternator": "LMI-80",
+          "open": {
+            "rub_from": 1558000,
+            "url": "https://tehnozion.com/catalog/cummins-80"
+          },
+          "canopy": {
+            "rub_from": 1708000,
+            "url": "https://tehnozion.com/catalog/cummins-80-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 90,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/90-kvt",
+      "models": [
+        {
+          "brand": "Weichai",
+          "engine": "WP4.1D113E200",
+          "alternator": "LMI-90",
+          "open": {
+            "rub_from": 1115000,
+            "url": "https://tehnozion.com/catalog/weichai-90"
+          },
+          "canopy": {
+            "rub_from": 1246000,
+            "url": "https://tehnozion.com/catalog/weichai-90-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 100,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/100-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "6105AZLD",
+          "alternator": "UC274ES",
+          "open": {
+            "rub_from": 791000,
+            "url": "https://tehnozion.com/catalog/zion-100"
+          },
+          "canopy": {
+            "rub_from": 1019000,
+            "url": "https://tehnozion.com/catalog/zion-100-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "6105AZLDS",
+          "alternator": "LMI-100",
+          "open": {
+            "rub_from": 798000,
+            "url": "https://tehnozion.com/catalog/ricardo-100"
+          },
+          "canopy": {
+            "rub_from": 1047000,
+            "url": "https://tehnozion.com/catalog/ricardo-100-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4A140L-D25",
+          "alternator": "WHB-100",
+          "open": {
+            "rub_from": 1185000,
+            "url": "https://tehnozion.com/catalog/yuchai-100"
+          },
+          "canopy": {
+            "rub_from": 1327000,
+            "url": "https://tehnozion.com/catalog/yuchai-100-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "6BTAA5.9-G2",
+          "alternator": "LMI-100",
+          "open": {
+            "rub_from": 1585000,
+            "url": "https://tehnozion.com/catalog/cummins-100"
+          },
+          "canopy": {
+            "rub_from": 1734000,
+            "url": "https://tehnozion.com/catalog/cummins-100-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 108,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/108-kvt",
+      "models": [
+        {
+          "brand": "Baudouin",
+          "engine": "6M11G150/5",
+          "alternator": "WHB-108",
+          "open": {
+            "rub_from": 1612000,
+            "url": "https://tehnozion.com/catalog/baudouin-108"
+          },
+          "canopy": {
+            "rub_from": 1738000,
+            "url": "https://tehnozion.com/catalog/baudouin-108-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "WP6D132E200",
+          "alternator": "LMI-108",
+          "open": {
+            "rub_from": 1470000,
+            "url": "https://tehnozion.com/catalog/weichai-108"
+          },
+          "canopy": {
+            "rub_from": 1603000,
+            "url": "https://tehnozion.com/catalog/weichai-108-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 120,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/120-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "6105BZLDS",
+          "alternator": "UC274FS",
+          "open": {
+            "rub_from": 880000,
+            "url": "https://tehnozion.com/catalog/zion-120"
+          },
+          "canopy": {
+            "rub_from": 1070000,
+            "url": "https://tehnozion.com/catalog/zion-120-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "6105BZLDS",
+          "alternator": "LMI-120",
+          "open": {
+            "rub_from": 961000,
+            "url": "https://tehnozion.com/catalog/ricardo-120"
+          },
+          "canopy": {
+            "rub_from": 1181000,
+            "url": "https://tehnozion.com/catalog/ricardo-120-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "6M11G165/5",
+          "alternator": "WHB-120",
+          "open": {
+            "rub_from": 1693000,
+            "url": "https://tehnozion.com/catalog/baudouin-120"
+          },
+          "canopy": {
+            "rub_from": 2047000,
+            "url": "https://tehnozion.com/catalog/baudouin-120-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "WP6D152E200",
+          "alternator": "LMI-120",
+          "open": {
+            "rub_from": 1572000,
+            "url": "https://tehnozion.com/catalog/weichai-120"
+          },
+          "canopy": {
+            "rub_from": 1631000,
+            "url": "https://tehnozion.com/catalog/weichai-120-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC4A180L-D20",
+          "alternator": "WHB-120",
+          "open": {
+            "rub_from": 1339000,
+            "url": "https://tehnozion.com/catalog/yuchai-120"
+          },
+          "canopy": {
+            "rub_from": 1506000,
+            "url": "https://tehnozion.com/catalog/yuchai-120-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "6BTAA5.9-G12",
+          "alternator": "LMI-120",
+          "open": {
+            "rub_from": 1903000,
+            "url": "https://tehnozion.com/catalog/cummins-120"
+          },
+          "canopy": {
+            "rub_from": 2077000,
+            "url": "https://tehnozion.com/catalog/cummins-120-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 150,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/150-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "6108ZLDS",
+          "alternator": "UC274G",
+          "open": {
+            "rub_from": 1009000,
+            "url": "https://tehnozion.com/catalog/zion-150"
+          },
+          "canopy": {
+            "rub_from": 1168000,
+            "url": "https://tehnozion.com/catalog/zion-150-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "6108ZLDS",
+          "alternator": "LMI-150",
+          "open": {
+            "rub_from": 1098000,
+            "url": "https://tehnozion.com/catalog/ricardo-150"
+          },
+          "canopy": {
+            "rub_from": 1383000,
+            "url": "https://tehnozion.com/catalog/ricardo-150-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "WP6D167E200",
+          "alternator": "LMI-150",
+          "open": {
+            "rub_from": 1652000,
+            "url": "https://tehnozion.com/catalog/weichai-150"
+          },
+          "canopy": {
+            "rub_from": 1812000,
+            "url": "https://tehnozion.com/catalog/weichai-150-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6B205L-D20",
+          "alternator": "WHB-150",
+          "open": {
+            "rub_from": 1629000,
+            "url": "https://tehnozion.com/catalog/yuchai-150"
+          },
+          "canopy": {
+            "rub_from": 1798000,
+            "url": "https://tehnozion.com/catalog/yuchai-150-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "6CTA8.3-G2",
+          "alternator": "LMI-150",
+          "open": {
+            "rub_from": 2029000,
+            "url": "https://tehnozion.com/catalog/cummins-150"
+          },
+          "canopy": {
+            "rub_from": 2208000,
+            "url": "https://tehnozion.com/catalog/cummins-150-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 160,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/160-kvt",
+      "models": [
+        {
+          "brand": "Baudouin",
+          "engine": "6M16G220/5",
+          "alternator": "WHB-160",
+          "open": {
+            "rub_from": 2040000,
+            "url": "https://tehnozion.com/catalog/baudouin-160"
+          },
+          "canopy": {
+            "rub_from": 2700000,
+            "url": "https://tehnozion.com/catalog/baudouin-160-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6A245L-D21",
+          "alternator": "WHB-160",
+          "open": {
+            "rub_from": 1938000,
+            "url": "https://tehnozion.com/catalog/yuchai-160"
+          },
+          "canopy": {
+            "rub_from": 2113000,
+            "url": "https://tehnozion.com/catalog/yuchai-160-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "6LTAA8.9-G2",
+          "alternator": "LMI-160",
+          "open": {
+            "rub_from": 2877000,
+            "url": "https://tehnozion.com/catalog/cummins-160"
+          },
+          "canopy": {
+            "rub_from": 3057000,
+            "url": "https://tehnozion.com/catalog/cummins-160-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 200,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/200-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "6126DE",
+          "alternator": "UC274K",
+          "open": {
+            "rub_from": 1525000,
+            "url": "https://tehnozion.com/catalog/zion-200"
+          },
+          "canopy": {
+            "rub_from": 1735000,
+            "url": "https://tehnozion.com/catalog/zion-200-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "6126DE/ZLD",
+          "alternator": "LMI-200",
+          "open": {
+            "rub_from": 1689000,
+            "url": "https://tehnozion.com/catalog/ricardo-200"
+          },
+          "canopy": {
+            "rub_from": 2018000,
+            "url": "https://tehnozion.com/catalog/ricardo-200-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "6M16G250/5",
+          "alternator": "WHB-200",
+          "open": {
+            "rub_from": 2142000,
+            "url": "https://tehnozion.com/catalog/baudouin-200"
+          },
+          "canopy": {
+            "rub_from": 2859000,
+            "url": "https://tehnozion.com/catalog/baudouin-200-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6MK350L-D20",
+          "alternator": "WHB-200",
+          "open": {
+            "rub_from": 2274000,
+            "url": "https://tehnozion.com/catalog/yuchai-200"
+          },
+          "canopy": {
+            "rub_from": 2390000,
+            "url": "https://tehnozion.com/catalog/yuchai-200-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "6LTAA8.9-G2",
+          "alternator": "LMI-200",
+          "open": {
+            "rub_from": 2918000,
+            "url": "https://tehnozion.com/catalog/cummins-200"
+          },
+          "canopy": {
+            "rub_from": 3092000,
+            "url": "https://tehnozion.com/catalog/cummins-200-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 220,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/220-kvt",
+      "models": [
+        {
+          "brand": "Weichai",
+          "engine": "WP10D264E200",
+          "alternator": "LMI-220",
+          "open": {
+            "rub_from": 2291000,
+            "url": "https://tehnozion.com/catalog/weichai-220"
+          },
+          "canopy": {
+            "rub_from": 2428000,
+            "url": "https://tehnozion.com/catalog/weichai-220-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 250,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/250-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLG375",
+          "alternator": "HC434DH",
+          "open": {
+            "rub_from": 1928000,
+            "url": "https://tehnozion.com/catalog/zion-250"
+          },
+          "canopy": {
+            "rub_from": 2022000,
+            "url": "https://tehnozion.com/catalog/zion-250-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "618ZLD",
+          "alternator": "LMI-250",
+          "open": {
+            "rub_from": 2302000,
+            "url": "https://tehnozion.com/catalog/ricardo-250"
+          },
+          "canopy": {
+            "rub_from": 2522000,
+            "url": "https://tehnozion.com/catalog/ricardo-250-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "6M16G350/5",
+          "alternator": "WHB-250",
+          "open": {
+            "rub_from": 2648000,
+            "url": "https://tehnozion.com/catalog/baudouin-250"
+          },
+          "canopy": {
+            "rub_from": 2939000,
+            "url": "https://tehnozion.com/catalog/baudouin-250-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6MK350L-D20",
+          "alternator": "WHB-250",
+          "open": {
+            "rub_from": 2584000,
+            "url": "https://tehnozion.com/catalog/yuchai-250"
+          },
+          "canopy": {
+            "rub_from": 3057000,
+            "url": "https://tehnozion.com/catalog/yuchai-250-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "6LTAA9.5-G1",
+          "alternator": "LMI-250",
+          "open": {
+            "rub_from": 3027000,
+            "url": "https://tehnozion.com/catalog/cummins-250"
+          },
+          "canopy": {
+            "rub_from": 3203000,
+            "url": "https://tehnozion.com/catalog/cummins-250-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 256,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/256-kvt",
+      "models": [
+        {
+          "brand": "Weichai",
+          "engine": "WP6D320E200",
+          "alternator": "LMI-256",
+          "open": {
+            "rub_from": 2571000,
+            "url": "https://tehnozion.com/catalog/weichai-256"
+          },
+          "canopy": {
+            "rub_from": 2741000,
+            "url": "https://tehnozion.com/catalog/weichai-256-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 300,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/300-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLG450",
+          "alternator": "HC434FS",
+          "open": {
+            "rub_from": 2096000,
+            "url": "https://tehnozion.com/catalog/zion-300"
+          },
+          "canopy": {
+            "rub_from": 2538000,
+            "url": "https://tehnozion.com/catalog/zion-300-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "12ZLD",
+          "alternator": "LMI-300",
+          "open": {
+            "rub_from": 2453000,
+            "url": "https://tehnozion.com/catalog/ricardo-300"
+          },
+          "canopy": {
+            "rub_from": 2760000,
+            "url": "https://tehnozion.com/catalog/ricardo-300-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "6M21G400/5",
+          "alternator": "WHB-300",
+          "open": {
+            "rub_from": 3615000,
+            "url": "https://tehnozion.com/catalog/baudouin-300"
+          },
+          "canopy": {
+            "rub_from": 3833000,
+            "url": "https://tehnozion.com/catalog/baudouin-300-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "WP12D353E200",
+          "alternator": "LMI-300",
+          "open": {
+            "rub_from": 2711000,
+            "url": "https://tehnozion.com/catalog/weichai-300"
+          },
+          "canopy": {
+            "rub_from": 2948000,
+            "url": "https://tehnozion.com/catalog/weichai-300-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6MK420L-D20",
+          "alternator": "WHB-300",
+          "open": {
+            "rub_from": 2625000,
+            "url": "https://tehnozion.com/catalog/yuchai-300"
+          },
+          "canopy": {
+            "rub_from": 3112000,
+            "url": "https://tehnozion.com/catalog/yuchai-300-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "6ZTAA13-G3",
+          "alternator": "LMI-300",
+          "open": {
+            "rub_from": 4537000,
+            "url": "https://tehnozion.com/catalog/cummins-300"
+          },
+          "canopy": {
+            "rub_from": 4715000,
+            "url": "https://tehnozion.com/catalog/cummins-300-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 320,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/320-kvt",
+      "models": [
+        {
+          "brand": "Ricardo",
+          "engine": "WLG450",
+          "alternator": "LMI-320",
+          "open": {
+            "rub_from": 2633000,
+            "url": "https://tehnozion.com/catalog/ricardo-320"
+          },
+          "canopy": {
+            "rub_from": 2933000,
+            "url": "https://tehnozion.com/catalog/ricardo-320-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "6M21G440/5",
+          "alternator": "WHB-320",
+          "open": {
+            "rub_from": 3580000,
+            "url": "https://tehnozion.com/catalog/baudouin-320"
+          },
+          "canopy": {
+            "rub_from": 4205000,
+            "url": "https://tehnozion.com/catalog/baudouin-320-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6MJ500L-D21",
+          "alternator": "WHB-320",
+          "open": {
+            "rub_from": 3226000,
+            "url": "https://tehnozion.com/catalog/yuchai-320"
+          },
+          "canopy": {
+            "rub_from": 3786000,
+            "url": "https://tehnozion.com/catalog/yuchai-320-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "6ZTAA13-G3",
+          "alternator": "LMI-320",
+          "open": {
+            "rub_from": 4872000,
+            "url": "https://tehnozion.com/catalog/cummins-320"
+          },
+          "canopy": {
+            "rub_from": 5064000,
+            "url": "https://tehnozion.com/catalog/cummins-320-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 350,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/350-kvt",
+      "models": [
+        {
+          "brand": "Cummins",
+          "engine": "6ZTAA13-G2",
+          "alternator": "LMI-350",
+          "open": {
+            "rub_from": 5312000,
+            "url": "https://tehnozion.com/catalog/cummins-350"
+          },
+          "canopy": {
+            "rub_from": 5490000,
+            "url": "https://tehnozion.com/catalog/cummins-350-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 360,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/360-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLG450",
+          "alternator": "534C",
+          "open": {
+            "rub_from": 2557000,
+            "url": "https://tehnozion.com/catalog/zion-360"
+          },
+          "canopy": {
+            "rub_from": 2950000,
+            "url": "https://tehnozion.com/catalog/zion-360-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "610DV",
+          "alternator": "LMI-360",
+          "open": {
+            "rub_from": 2685000,
+            "url": "https://tehnozion.com/catalog/ricardo-360"
+          },
+          "canopy": {
+            "rub_from": 3449000,
+            "url": "https://tehnozion.com/catalog/ricardo-360-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "6M21G500/5",
+          "alternator": "WHB-360",
+          "open": {
+            "rub_from": 4132000,
+            "url": "https://tehnozion.com/catalog/baudouin-360"
+          },
+          "canopy": {
+            "rub_from": 4828000,
+            "url": "https://tehnozion.com/catalog/baudouin-360-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6MJ600-D30",
+          "alternator": "WHB-360",
+          "open": {
+            "rub_from": 3726000,
+            "url": "https://tehnozion.com/catalog/yuchai-360"
+          },
+          "canopy": {
+            "rub_from": 4327000,
+            "url": "https://tehnozion.com/catalog/yuchai-360-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 400,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/400-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLG510",
+          "alternator": "534D",
+          "open": {
+            "rub_from": 3137000,
+            "url": "https://tehnozion.com/catalog/zion-400"
+          },
+          "canopy": {
+            "rub_from": 3632000,
+            "url": "https://tehnozion.com/catalog/zion-400-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLV510/510DV",
+          "alternator": "LMI-400",
+          "open": {
+            "rub_from": 2937000,
+            "url": "https://tehnozion.com/catalog/ricardo-400"
+          },
+          "canopy": {
+            "rub_from": 3610000,
+            "url": "https://tehnozion.com/catalog/ricardo-400-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "6M21G550/5",
+          "alternator": "WHB-400",
+          "open": {
+            "rub_from": 4114000,
+            "url": "https://tehnozion.com/catalog/baudouin-400"
+          },
+          "canopy": {
+            "rub_from": 4574000,
+            "url": "https://tehnozion.com/catalog/baudouin-400-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "WP13D490E200",
+          "alternator": "LMI-400",
+          "open": {
+            "rub_from": 4177000,
+            "url": "https://tehnozion.com/catalog/weichai-400"
+          },
+          "canopy": {
+            "rub_from": 4372000,
+            "url": "https://tehnozion.com/catalog/weichai-400-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6MJ660-D30",
+          "alternator": "WHB-400",
+          "open": {
+            "rub_from": 3879000,
+            "url": "https://tehnozion.com/catalog/yuchai-400"
+          },
+          "canopy": {
+            "rub_from": 4238000,
+            "url": "https://tehnozion.com/catalog/yuchai-400-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "QSZ13-G10",
+          "alternator": "LMI-400",
+          "open": {
+            "rub_from": 5374000,
+            "url": "https://tehnozion.com/catalog/cummins-400"
+          },
+          "canopy": {
+            "rub_from": 5730000,
+            "url": "https://tehnozion.com/catalog/cummins-400-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 450,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/450-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLV565",
+          "alternator": "534E",
+          "open": {
+            "rub_from": 3331000,
+            "url": "https://tehnozion.com/catalog/zion-450"
+          },
+          "canopy": {
+            "rub_from": 3767000,
+            "url": "https://tehnozion.com/catalog/zion-450-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLV565",
+          "alternator": "LMI-450",
+          "open": {
+            "rub_from": 3492000,
+            "url": "https://tehnozion.com/catalog/ricardo-450"
+          },
+          "canopy": {
+            "rub_from": 3826000,
+            "url": "https://tehnozion.com/catalog/ricardo-450-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6MJ660-D30",
+          "alternator": "WHB-450",
+          "open": {
+            "rub_from": 5009000,
+            "url": "https://tehnozion.com/catalog/yuchai-450"
+          },
+          "canopy": {
+            "rub_from": 5509000,
+            "url": "https://tehnozion.com/catalog/yuchai-450-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "KTA19-G4",
+          "alternator": "LMI-450",
+          "open": {
+            "rub_from": 5948000,
+            "url": "https://tehnozion.com/catalog/cummins-450"
+          },
+          "canopy": {
+            "rub_from": 6322000,
+            "url": "https://tehnozion.com/catalog/cummins-450-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 480,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/480-kvt",
+      "models": [
+        {
+          "brand": "Baudouin",
+          "engine": "6M33D660/5",
+          "alternator": "WHB-480",
+          "open": {
+            "rub_from": 6178000,
+            "url": "https://tehnozion.com/catalog/baudouin-480"
+          },
+          "canopy": {
+            "rub_from": 7403000,
+            "url": "https://tehnozion.com/catalog/baudouin-480-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 500,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/500-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLV610",
+          "alternator": "534FS",
+          "open": {
+            "rub_from": 3714000,
+            "url": "https://tehnozion.com/catalog/zion-500"
+          },
+          "canopy": {
+            "rub_from": 4376000,
+            "url": "https://tehnozion.com/catalog/zion-500-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "610DV",
+          "alternator": "LMI-500",
+          "open": {
+            "rub_from": 3875000,
+            "url": "https://tehnozion.com/catalog/ricardo-500"
+          },
+          "canopy": {
+            "rub_from": 3926000,
+            "url": "https://tehnozion.com/catalog/ricardo-500-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "6M33D633E200",
+          "alternator": "LMI-500 PMG",
+          "open": {
+            "rub_from": 5574000,
+            "url": "https://tehnozion.com/catalog/weichai-500"
+          },
+          "canopy": {
+            "rub_from": 5836000,
+            "url": "https://tehnozion.com/catalog/weichai-500-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6TD780-D31",
+          "alternator": "WHB-500",
+          "open": {
+            "rub_from": 5138000,
+            "url": "https://tehnozion.com/catalog/yuchai-500"
+          },
+          "canopy": {
+            "rub_from": 5754000,
+            "url": "https://tehnozion.com/catalog/yuchai-500-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "KTA19-G8A",
+          "alternator": "LMI-500",
+          "open": {
+            "rub_from": 7995000,
+            "url": "https://tehnozion.com/catalog/cummins-500"
+          },
+          "canopy": {
+            "rub_from": 8331000,
+            "url": "https://tehnozion.com/catalog/cummins-500-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 520,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/520-kvt",
+      "models": [
+        {
+          "brand": "Baudouin",
+          "engine": "6M33G715/5",
+          "alternator": "WHB-520",
+          "open": {
+            "rub_from": 6267000,
+            "url": "https://tehnozion.com/catalog/baudouin-520"
+          },
+          "canopy": {
+            "rub_from": 7242000,
+            "url": "https://tehnozion.com/catalog/baudouin-520-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 550,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/550-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLV680",
+          "alternator": "634B",
+          "open": {
+            "rub_from": 4326000,
+            "url": "https://tehnozion.com/catalog/zion-550"
+          },
+          "canopy": {
+            "rub_from": 4787000,
+            "url": "https://tehnozion.com/catalog/zion-550-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "610DV",
+          "alternator": "LMI-550",
+          "open": {
+            "rub_from": 4218000,
+            "url": "https://tehnozion.com/catalog/ricardo-550"
+          },
+          "canopy": {
+            "rub_from": 3995000,
+            "url": "https://tehnozion.com/catalog/ricardo-550-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 600,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/600-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLV720",
+          "alternator": "634B",
+          "open": {
+            "rub_from": 4715000,
+            "url": "https://tehnozion.com/catalog/zion-600"
+          },
+          "canopy": {
+            "rub_from": 5007000,
+            "url": "https://tehnozion.com/catalog/zion-600-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "780DV",
+          "alternator": "LMI-600",
+          "open": {
+            "rub_from": 4397000,
+            "url": "https://tehnozion.com/catalog/ricardo-600"
+          },
+          "canopy": {
+            "rub_from": 4629000,
+            "url": "https://tehnozion.com/catalog/ricardo-600-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "6M33G825/5",
+          "alternator": "WHB-600",
+          "open": {
+            "rub_from": 7805000,
+            "url": "https://tehnozion.com/catalog/baudouin-600"
+          },
+          "canopy": {
+            "rub_from": 8408000,
+            "url": "https://tehnozion.com/catalog/baudouin-600-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "6M33D725E300",
+          "alternator": "LMI-600 PMG",
+          "open": {
+            "rub_from": 6624000,
+            "url": "https://tehnozion.com/catalog/weichai-600"
+          },
+          "canopy": {
+            "rub_from": 6982000,
+            "url": "https://tehnozion.com/catalog/weichai-600-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6TD900-D31",
+          "alternator": "WHB-600",
+          "open": {
+            "rub_from": 6048000,
+            "url": "https://tehnozion.com/catalog/yuchai-600"
+          },
+          "canopy": {
+            "rub_from": 6796000,
+            "url": "https://tehnozion.com/catalog/yuchai-600-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "KTA38-G2",
+          "alternator": "LMI-600",
+          "open": {
+            "rub_from": 11850000,
+            "url": "https://tehnozion.com/catalog/cummins-600"
+          },
+          "canopy": {
+            "rub_from": 12239000,
+            "url": "https://tehnozion.com/catalog/cummins-600-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 640,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/640-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLV780",
+          "alternator": "634C",
+          "open": {
+            "rub_from": 4918000,
+            "url": "https://tehnozion.com/catalog/zion-640"
+          },
+          "canopy": {
+            "rub_from": 5042000,
+            "url": "https://tehnozion.com/catalog/zion-640-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLV780",
+          "alternator": "LMI-640",
+          "open": {
+            "rub_from": 4805000,
+            "url": "https://tehnozion.com/catalog/ricardo-640"
+          },
+          "canopy": {
+            "rub_from": 5483000,
+            "url": "https://tehnozion.com/catalog/ricardo-640-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "12M26G900/5",
+          "alternator": "WHB-640",
+          "open": {
+            "rub_from": 10308000,
+            "url": "https://tehnozion.com/catalog/baudouin-640"
+          },
+          "canopy": {
+            "rub_from": 11598000,
+            "url": "https://tehnozion.com/catalog/baudouin-640-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6TH1070-D31",
+          "alternator": "WHB-640",
+          "open": {
+            "rub_from": 7766000,
+            "url": "https://tehnozion.com/catalog/yuchai-640"
+          },
+          "canopy": {
+            "rub_from": 8895000,
+            "url": "https://tehnozion.com/catalog/yuchai-640-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "KTA38-G2A",
+          "alternator": "LMI-640",
+          "open": {
+            "rub_from": 12220000,
+            "url": "https://tehnozion.com/catalog/cummins-640"
+          },
+          "canopy": {
+            "rub_from": 13016000,
+            "url": "https://tehnozion.com/catalog/cummins-640-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 700,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/700-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLGV840",
+          "alternator": "634D",
+          "open": {
+            "rub_from": 4583000,
+            "url": "https://tehnozion.com/catalog/zion-700"
+          },
+          "canopy": {
+            "rub_from": 5551000,
+            "url": "https://tehnozion.com/catalog/zion-700-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLGV840",
+          "alternator": "LMI-700",
+          "open": {
+            "rub_from": 5787000,
+            "url": "https://tehnozion.com/catalog/ricardo-700"
+          },
+          "canopy": {
+            "rub_from": 6464000,
+            "url": "https://tehnozion.com/catalog/ricardo-700-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "KTA38-G2A",
+          "alternator": "LMI-700",
+          "open": {
+            "rub_from": 13085000,
+            "url": "https://tehnozion.com/catalog/cummins-700"
+          },
+          "canopy": {
+            "rub_from": 13452000,
+            "url": "https://tehnozion.com/catalog/cummins-700-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 720,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/720-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLGV936",
+          "alternator": "634D",
+          "open": {
+            "rub_from": 4812000,
+            "url": "https://tehnozion.com/catalog/zion-720"
+          },
+          "canopy": {
+            "rub_from": 5837000,
+            "url": "https://tehnozion.com/catalog/zion-720-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLGV936",
+          "alternator": "LMI-720",
+          "open": {
+            "rub_from": 5865000,
+            "url": "https://tehnozion.com/catalog/ricardo-720"
+          },
+          "canopy": {
+            "rub_from": 6544000,
+            "url": "https://tehnozion.com/catalog/ricardo-720-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "12M26G1000/5",
+          "alternator": "WHB-720",
+          "open": {
+            "rub_from": 11271000,
+            "url": "https://tehnozion.com/catalog/baudouin-720"
+          },
+          "canopy": {
+            "rub_from": 13906000,
+            "url": "https://tehnozion.com/catalog/baudouin-720-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 750,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/750-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLGV840",
+          "alternator": "634E",
+          "open": {
+            "rub_from": 5020000,
+            "url": "https://tehnozion.com/catalog/zion-750"
+          },
+          "canopy": {
+            "rub_from": 5592000,
+            "url": "https://tehnozion.com/catalog/zion-750-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLGV936",
+          "alternator": "LMI-750",
+          "open": {
+            "rub_from": 5966000,
+            "url": "https://tehnozion.com/catalog/ricardo-750"
+          },
+          "canopy": {
+            "rub_from": 6643000,
+            "url": "https://tehnozion.com/catalog/ricardo-750-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 800,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/800-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLV966",
+          "alternator": "634E",
+          "open": {
+            "rub_from": 5628000,
+            "url": "https://tehnozion.com/catalog/zion-800"
+          },
+          "canopy": {
+            "rub_from": 6218000,
+            "url": "https://tehnozion.com/catalog/zion-800-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLV966",
+          "alternator": "LMI-800",
+          "open": {
+            "rub_from": 6471000,
+            "url": "https://tehnozion.com/catalog/ricardo-800"
+          },
+          "canopy": {
+            "rub_from": 7148000,
+            "url": "https://tehnozion.com/catalog/ricardo-800-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "12M26D968E200",
+          "alternator": "LMI-800 PMG",
+          "open": {
+            "rub_from": 11532000,
+            "url": "https://tehnozion.com/catalog/weichai-800"
+          },
+          "canopy": {
+            "rub_from": 12682000,
+            "url": "https://tehnozion.com/catalog/weichai-800-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "KTA38-G5",
+          "alternator": "LMI-800",
+          "open": {
+            "rub_from": 14241000,
+            "url": "https://tehnozion.com/catalog/cummins-800"
+          },
+          "canopy": {
+            "rub_from": 14638000,
+            "url": "https://tehnozion.com/catalog/cummins-800-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 860,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/860-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLV1020",
+          "alternator": "634E",
+          "open": {
+            "rub_from": 5952000,
+            "url": "https://tehnozion.com/catalog/zion-860"
+          },
+          "canopy": {
+            "rub_from": 6853000,
+            "url": "https://tehnozion.com/catalog/zion-860-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLV1020",
+          "alternator": "LMI-860",
+          "open": {
+            "rub_from": 7108000,
+            "url": "https://tehnozion.com/catalog/ricardo-860"
+          },
+          "canopy": {
+            "rub_from": 7834000,
+            "url": "https://tehnozion.com/catalog/ricardo-860-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 900,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/900-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLV1100",
+          "alternator": "634F",
+          "open": {
+            "rub_from": 6295000,
+            "url": "https://tehnozion.com/catalog/zion-900"
+          },
+          "canopy": {
+            "rub_from": 7050000,
+            "url": "https://tehnozion.com/catalog/zion-900-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLV1100",
+          "alternator": "LMI-900",
+          "open": {
+            "rub_from": 8069000,
+            "url": "https://tehnozion.com/catalog/ricardo-900"
+          },
+          "canopy": {
+            "rub_from": 8794000,
+            "url": "https://tehnozion.com/catalog/ricardo-900-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "KTA38-G9",
+          "alternator": "LMI-900",
+          "open": {
+            "rub_from": 16795000,
+            "url": "https://tehnozion.com/catalog/cummins-900"
+          },
+          "canopy": {
+            "rub_from": 17379000,
+            "url": "https://tehnozion.com/catalog/cummins-900-canopy"
+          }
+        }
+      ]
+    },
+    {
+      "kw": 1000,
+      "catalog": "https://tehnozion.com/catalog/dizelnye-generatory/1000-kvt",
+      "models": [
+        {
+          "brand": "Zion",
+          "engine": "WLV1480",
+          "alternator": "634Н",
+          "open": {
+            "rub_from": 7416000,
+            "url": "https://tehnozion.com/catalog/zion-1000"
+          },
+          "canopy": {
+            "rub_from": 8390000,
+            "url": "https://tehnozion.com/catalog/zion-1000-canopy"
+          }
+        },
+        {
+          "brand": "Ricardo",
+          "engine": "WLV1200",
+          "alternator": "LMI-1000",
+          "open": {
+            "rub_from": 8187000,
+            "url": "https://tehnozion.com/catalog/ricardo-1000"
+          },
+          "canopy": {
+            "rub_from": 8915000,
+            "url": "https://tehnozion.com/catalog/ricardo-1000-canopy"
+          }
+        },
+        {
+          "brand": "Weichai",
+          "engine": "12M33D1210E200",
+          "alternator": "LMI-1000 PMG",
+          "open": {
+            "rub_from": 15040000,
+            "url": "https://tehnozion.com/catalog/weichai-1000"
+          },
+          "canopy": {
+            "rub_from": 16402000,
+            "url": "https://tehnozion.com/catalog/weichai-1000-canopy"
+          }
+        }
+      ]
+    }
+  ],
+  "sales": {
+    "telephone": "+79282089402",
+    "order_websites": [
+      "https://tehnozion.com/",
+      "https://tz-krd.ru/"
+    ]
+  }
+}
