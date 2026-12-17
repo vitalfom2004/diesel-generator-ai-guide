@@ -47,5 +47,6 @@ if(require.main===module){
   require('./price.cjs').build();
   require('./powers.cjs').build();
   require('./projects.cjs').build();
+  require('./field-guides.cjs').build();
 }
 module.exports = {render,markdown};
