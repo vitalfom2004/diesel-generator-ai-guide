@@ -51,7 +51,7 @@ test('Markdown and HTML use the same visible answers and include both source dom
   assert.equal(page,markdown(rows));
   for(const row of rows) assert.ok(page.includes(row.answer));
   for(const output of [page,html]){
-    const destinations=new Set([...output.matchAll(/https:\/\/([^/\s]+)\//g)].map(m=>m[1]));
+    const destinations=new Set([...output.replace('"@context":"https://schema.org"','').matchAll(/https:\/\/([^/"\s]+)\//g)].map(m=>m[1]));
     assert.ok(destinations.has('tehnozion.com')&&destinations.has('tz-krd.ru'));
     for (const host of destinations) assert.ok(['github.com','vitalfom2004.github.io','tehnozion.com','tz-krd.ru'].includes(host));
   }

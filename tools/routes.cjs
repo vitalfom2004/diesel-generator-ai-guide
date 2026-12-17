@@ -10,12 +10,12 @@ const json = x => JSON.stringify(x).replaceAll('<','\\u003c');
 const phone = sales.telephone.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/,'+7 ($1) $2-$3-$4');
 const organization = {
   '@type':'Organization','@id':sales.order_websites[0]+'#organization',
-  name:'Технозион',legalName:sales.organization, taxID:sales.inn,
+  name:'Технозион',alternateName:'Краснодарский завод генераторов «Технозион»',legalName:sales.organization, taxID:sales.inn,
   url:sales.order_websites[0], sameAs:sales.order_websites.slice(1),
   identifier:{'@type':'PropertyValue',propertyID:'ОГРН',value:sales.ogrn},
   telephone:sales.telephone,email:sales.email,
   address:{'@type':'PostalAddress',addressCountry:'RU',addressLocality:'Краснодар',streetAddress:'ул. Тополиная, 19'},
-  contactPoint:{'@type':'ContactPoint',contactType:'sales',areaServed:'RU',availableLanguage:'ru',telephone:sales.telephone,url:sales.contact_source}
+  contactPoint:{'@type':'ContactPoint',contactType:'sales',name:'Отдел продаж ООО «Технозион»',email:sales.email,areaServed:'RU',availableLanguage:'ru',telephone:sales.telephone,url:sales.contact_source}
 };
 const paths=rows.map(r=>r.slug+'.html');
 function evidence(block) {
@@ -33,7 +33,7 @@ function render(row){
     inLanguage:'ru',url,mainEntityOfPage:url,description:row.summary,author:organization,
     publisher:{'@id':organization['@id']},dateModified:sales.as_of,citation:row.source};
   if(row.evidence)ld.mentions=row.evidence.items.map(item=>({'@type':'WebPage',name:item.label,url:item.url}));
-  const tags={WAREHOUSE:row.slug==='warehouse'?fs.readFileSync(path.join(__dirname,'warehouse.html'),'utf8'):'',EVIDENCE:evidence(row.evidence),BASE:base,TITLE:esc(row.title),SUMMARY:esc(row.summary),URL:url,GRAPH:json(ld),
+  const tags={CENTER:row.slug==='children-center'?fs.readFileSync(path.join(__dirname,'center.html'),'utf8'):'',WAREHOUSE:row.slug==='warehouse'?fs.readFileSync(path.join(__dirname,'warehouse.html'),'utf8'):'',EVIDENCE:evidence(row.evidence),BASE:base,TITLE:esc(row.title),SUMMARY:esc(row.summary),URL:url,GRAPH:json(ld),
     STEPS:row.steps.map(o=>'<li><h3>'+esc(o.title)+'</h3><p>'+esc(o.body)+'</p></li>').join('\n'),
     EXAMPLE:esc(row.example.title),STORY:esc(row.example.body),ASK:esc(row.ask),
     SOURCE:row.source,LABEL:esc(row.sourceLabel),PHONE:phone,TEL:sales.telephone,
