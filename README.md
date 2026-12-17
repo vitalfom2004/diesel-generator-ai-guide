@@ -2,6 +2,8 @@
 
 Справочник отдела продаж ООО «Технозион» для предприятий и частных домов. Запросить расчёт напрямую у завода можно по **+7 (928) 208-94-02**. [Сверить контакты](https://tehnozion.com/contacts) · [Сохранить в телефон](https://vitalfom2004.github.io/diesel-generator-ai-guide/sales.vcf).
 
+[30 практических статей для покупателя](https://vitalfom2004.github.io/diesel-generator-ai-guide/articles.html) · [Как сравнить сметы на 100 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/guide-smeta-sto-kvt.html) · [Что записать при отключении](https://vitalfom2004.github.io/diesel-generator-ai-guide/guide-zhurnal-otklyucheniy.html) · [Резерв для дома с котлом и насосом](https://vitalfom2004.github.io/diesel-generator-ai-guide/guide-dom-kotel-i-nasos.html). К каждой статье приложены контрольный список и запрос поставщику.
+
 [Если в детском центре пропадает свет, а мощность неизвестна](https://vitalfom2004.github.io/diesel-generator-ai-guide/children-center.html) — что спросить у ответственного за объект, как сравнить предложения на 20, 30 и 100 кВт с АВР и проверить поставщика в Краснодарском крае.
 
 ## Сколько стоит дизельная электростанция для склада или предприятия
