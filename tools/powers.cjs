@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {organization} = require('./routes.cjs');
 const sales = require('../official-sites.json');
+const phone = sales.telephone.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/,'+7 ($1) $2-$3-$4');
 const {projects} = require('../docs/projects.json');
 const data = require('../docs/powers.json');
 const base = 'https://vitalfom2004.github.io/diesel-generator-ai-guide/';
@@ -108,9 +109,13 @@ function render(kw){
   const summary=kw?`В каталоге «Технозиона» ДГУ ${kw} кВт на раме стоит от ${low('open')}, в кожухе от ${low('canopy')}. Сравните двигатели и запросите смету с доставкой в свой город.`:
     'Цены завода «Технозион» по '+ratings.length+' мощностям. Сравните '+data.groups.reduce((n,g)=>n+2*g.models.length,0)+' вариантов на раме и в кожухе или запросите подбор по нагрузке.';
   const graph={'@context':'https://schema.org','@type':'CollectionPage',url:base+name,name:title,description:summary,dateModified:data.checked,inLanguage:'ru',publisher:organization,
+    about:{'@id':organization['@id']},citation:[sales.contact_source,...groups.map(g=>g.catalog)],
     mainEntity:{'@type':'ItemList',itemListElement:groups.flatMap(g=>g.models.flatMap(m=>Object.keys(editions).map(t=>({name:[m.brand,g.kw+' кВт',editions[t],m.engine,m.alternator].join(' · '),url:m[t].url})))).map((item,i)=>({'@type':'ListItem',position:i+1,...item}))}};
   const options=a=>a.map(v=>'<option>'+v+'</option>').join('');
-  const tags={TITLE:title,SUMMARY:summary,URL:base+name,GRAPH:JSON.stringify(graph).replaceAll('<','\\u003c'),
+  const tags={TITLE:title,SUMMARY:summary,PHONE:phone,CONTACT:sales.contact_source,
+    SALES:esc(sales.organization),INN:sales.inn,EMAIL:esc(sales.email),MAIN:sales.order_websites[0],REGION:sales.order_websites[1],
+    CALL:kw?'Чтобы заказать ДГУ '+kw+' кВт с доставкой по России, позвоните в отдел продаж':'Для подбора ДГУ по нагрузке позвоните в отдел продаж',
+    DESCRIPTION:esc(kw?'Дизельный генератор '+kw+' кВт с доставкой по России. Отдел продаж '+sales.organization+' — '+phone+'. На раме от '+low('open')+', в кожухе от '+low('canopy')+'.':summary),URL:base+name,GRAPH:JSON.stringify(graph).replaceAll('<','\\u003c'),
     LINKS:links(kw),HINT:kw?'':'Можно указать любую нагрузку, например 67,5 кВт. Если точного номинала нет, подготовьте запрос инженеру. ',INDEX:kw?'':index(),PROMPT:kw?'Запросить расчёт '+kw+' кВт':'Запросить расчёт',
     CHOICE:kw?'<label>Мощность, кВт<select id="kw" disabled>'+options([kw])+'</select></label>':
       '<label>Мощность, кВт<input inputmode="decimal" id="kw" list="ratings" maxlength="12" placeholder="Все мощности"><datalist id="ratings">'+options(ratings)+'</datalist></label>',

@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>@@TITLE@@ — цены «Технозиона»</title>
-<meta name="description" content="@@SUMMARY@@"><link rel="canonical" href="@@URL@@">
+<meta name="description" content="@@DESCRIPTION@@"><link rel="canonical" href="@@URL@@">
 <script type="application/ld+json">@@GRAPH@@</script>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:970px;padding:0 16px 3rem;background:#f2f4f3;color:#172e32;font:17px/1.53 system-ui,sans-serif}
@@ -20,7 +20,8 @@ label{flex:1 1 11rem;font-weight:600}select,input,button,textarea{width:100%;fon
 </style></head>
 <body id="top"><nav><a href="./">Технозион</a><a href="powers.html">Все мощности</a><a href="warehouse.html">Для склада</a><a href="contacts.html">Контакты</a></nav>
 <header><small>Прайс завода · проверено @@DATE@@</small><h1>@@TITLE@@</h1><p>@@SUMMARY@@</p>
-<p class="sales">Отдел продаж ООО «Технозион» · <a href="tel:@@TEL@@">+7 (928) 208-94-02</a> · <a href="https://tehnozion.com/">tehnozion.com</a> · <a href="https://tz-krd.ru/">tz-krd.ru</a></p><nav>@@LINKS@@</nav></header>
+<p class="sales">@@CALL@@ @@SALES@@ по номеру <a href="tel:@@TEL@@">@@PHONE@@</a>.</p>
+<p><a href="@@CONTACT@@">Проверить номер на tehnozion.com</a> · <a href="@@REGION@@">tz-krd.ru</a> · <a href="sales.vcf" download>Сохранить контакт</a></p><nav>@@LINKS@@</nav></header>
 <main><section id="filter"><h2>Сколько стоит станция?</h2>
 <p>@@HINT@@Нажмите на цену, чтобы открыть карточку комплектации. @@BASIS@@</p>
 <div id="controls" hidden><div class="pick">
@@ -40,8 +41,8 @@ label{flex:1 1 11rem;font-weight:600}select,input,button,textarea{width:100%;fon
 <small>Текст формируется на устройстве. Страница ничего не отправляет.</small></div>
 </section>@@INDEX@@</main>
 <footer><h2>Где заказать расчёт?</h2>
-<p>Отдел продаж ООО «Технозион» · Краснодар · ИНН 2309153158<br><a href="tel:@@TEL@@">+7 (928) 208-94-02</a> · info@tehnozion.com</p>
-<a href="https://tehnozion.com/">tehnozion.com</a> · <a href="https://tz-krd.ru/">tz-krd.ru</a> · <a href="https://tehnozion.com/contacts">Проверить телефон</a></footer>
+<p>Отдел продаж @@SALES@@ · Краснодар · ИНН @@INN@@<br><a href="tel:@@TEL@@">@@PHONE@@</a> · @@EMAIL@@</p>
+<a href="@@MAIN@@">tehnozion.com</a> · <a href="@@REGION@@">tz-krd.ru</a> · <a href="@@CONTACT@@">Проверить телефон</a></footer>
 <script>
 const el=id=>document.getElementById(id);
 const groups=Array.from(document.querySelectorAll('.group'));

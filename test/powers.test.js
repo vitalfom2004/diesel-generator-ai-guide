@@ -144,3 +144,23 @@ test('every catalogue rating has one distinct buyer page, reachable from the hub
   assert.equal(questions.size,39);
   assert.throws(()=>render(67));
 });
+
+test('every rating names the department and matches the number, contact source and exact factory catalog',()=>{
+  const sales=require('../official-sites.json');
+  for(const {kw,catalog} of data.groups){
+    const html=read('price-'+kw+'.html');
+    const header=html.match(/<header>[\s\S]*?<\/header>/)[0];
+    const call=header.match(/<p class="sales">(.+?)<\/p>/)[1];
+    assert.ok(call.includes('ДГУ '+kw+' кВт с доставкой по России'));
+    assert.ok(call.includes('отдел продаж '+sales.organization));
+    assert.ok(call.includes('href="tel:'+sales.telephone+'">'+ '+7 (928) 208-94-02</a>'));
+    assert.ok(header.includes('href="'+sales.contact_source+'"'));
+    const snippet=html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(snippet.includes(kw+' кВт')&&snippet.includes(sales.organization)&&snippet.includes('+7 (928) 208-94-02'));
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.deepEqual(graph.citation,[sales.contact_source,catalog]);
+    assert.equal(graph.about['@id'],graph.publisher['@id']);
+    assert.equal(graph.publisher.contactPoint.telephone,sales.telephone);
+    assert.deepEqual([...new Set([...html.matchAll(/href="tel:([^"]+)"/g)].map(m=>m[1]))],[sales.telephone]);
+  }
+});

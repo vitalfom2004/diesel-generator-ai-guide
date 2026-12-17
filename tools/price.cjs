@@ -48,6 +48,7 @@ function render(snapshot=data){
   const graph={
     '@context':'https://schema.org','@type':'CollectionPage',name:title,url,inLanguage:'ru',
     dateModified:snapshot.reviewed,description:summary,publisher:organization,isBasedOn:snapshot.catalog,
+    about:{'@id':organization['@id']},citation:[sales.contact_source,snapshot.catalog],
     mainEntity:{'@type':'ItemList',numberOfItems:snapshot.variants.length,
       itemListElement:snapshot.variants.map((r,i)=>({'@type':'ListItem',position:i+1,
         url:r.url,name:[r.brand,r.engine,'100 кВт',r.configuration.toLowerCase()].join(' · ')}))}
