@@ -49,7 +49,7 @@ test('delivery example keeps both quotes comparable',()=>{
 
 test('case references in each buying guide match the visible factory links and JSON-LD',()=>{
   const supported=rows.filter(r=>r.evidence);
-  assert.deepEqual(supported.map(r=>r.slug),['business','budget-100','warehouse','children-center']);
+  assert.deepEqual(supported.map(r=>r.slug),['supplier','business','budget-100','warehouse','children-center']);
   for (const r of supported) {
     const page=read(r.slug+'.html');
     const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
