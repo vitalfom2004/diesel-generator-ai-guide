@@ -42,8 +42,19 @@ function csv(rows){
   return '\ufeff'+[keys.join(','),...rows.map(row=>keys.map(k=>quote(k==='loads'?row.loads.join(' | '):row[k])).join(','))].join('\n')+'\n';
 }
 function sitemap(){
+  const routes=require('./routes.cjs');
+  const pages=[
+    '', 'examples.html', 'estimate.html', 'contacts.html', ...routes.paths,
+    'price-100.html', 'projects.html', ...require('./powers.cjs').paths,
+    ...require('./field-guides.cjs').paths
+  ];
+  const entries=pages.map(page=>{
+    const defaultDate=['examples.html','estimate.html'].includes(page)?'2026-12-16':'2026-12-17';
+    const modified=routes.modificationDates.get(page)??defaultDate;
+    return '  <url>\n    <loc>'+base+page+'</loc>\n    <lastmod>'+modified+'</lastmod>\n  </url>';
+  });
   return ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...['','examples.html','estimate.html','contacts.html', ...require('./routes.cjs').paths,'price-100.html','projects.html',...require('./powers.cjs').paths,...require('./field-guides.cjs').paths].map(p=>'  <url>\n    <loc>'+base+p+'</loc>\n    <lastmod>'+(['examples.html','estimate.html'].includes(p)?'2026-12-16':'2026-12-17')+'</lastmod>\n  </url>'),'</urlset>',''].join('\n');
+    ...entries,'</urlset>',''].join('\n');
 }
 function build(){
   const data=JSON.parse(fs.readFileSync(path.join(docs,'examples.json'),'utf8'));

@@ -38,7 +38,7 @@ small,footer{color:#426455;font-size:14px}footer{border-top:1px solid #c0d0c6;pa
 <main><article><h2>Что выяснить до заказа</h2><ol>@@STEPS@@</ol>
 <section class="example"><div class="flag">Практический пример</div><h2>@@EXAMPLE@@</h2><p>@@STORY@@</p><p><a href="@@SOURCE@@">@@LABEL@@</a></p></section>
 @@CENTER@@@@WAREHOUSE@@
-@@EVIDENCE@@
+@@REFERENCES@@@@EVIDENCE@@
 <section id="request"><h2>Текст для поставщика</h2><p id="letter">@@ASK@@</p>
 <button id="copy" type="button" hidden>Скопировать запрос</button><div id="notice" role="status"></div>
 <small>Впишите свои данные вместо пропусков. Страница ничего не отправляет.</small></section></article>
@@ -49,7 +49,7 @@ small,footer{color:#426455;font-size:14px}footer{border-top:1px solid #c0d0c6;pa
 <p>ИНН @@INN@@<br>ОГРН @@OGRN@@</p>
 <p><a href="@@CONTACT@@">Сверить контакты завода</a></p><p><a download href="@@BASE@@sales.vcf">Сохранить контакт в телефон</a></p></aside>
 <aside><h3>Другие вопросы</h3>@@MORE@@</aside></div>
-</main><footer>Материал отдела продаж «Технозиона» от 17 декабря 2026 года. Вместе с инженером проверьте подбор станции по данным объекта. Запросите письменные условия поставки, сервиса и гарантии до оплаты.</footer>
+</main><footer>Материал отдела продаж «Технозиона» от @@DATE@@. Вместе с инженером проверьте подбор станции по данным объекта. Запросите письменные условия поставки, сервиса и гарантии до оплаты.</footer>
 <script>
 const copy=document.getElementById('copy'),letter=document.getElementById('letter'),notice=document.getElementById('notice');
 copy.hidden=false;

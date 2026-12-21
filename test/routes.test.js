@@ -20,7 +20,16 @@ test('the same six editorial routes are published in HTML and linked from the gu
     assert.ok(render({...r,summary:'<foo>'}).includes('&lt;foo&gt;'));
     const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     assert.deepEqual(graph.author,organization);
-    assert.equal(graph.citation,r.source);
+    const citations=r.references?.items.map(({url,label})=>{
+      assert.ok(page.includes('href="'+url+'">'+label));
+      return url;
+    });
+    assert.deepEqual(graph.citation,citations ? [r.source,...citations] : r.source);
+    assert.equal(graph.dateModified,r.updated??sales.as_of);
+    if(r.updated){
+      assert.ok(page.includes('<time datetime="'+r.updated+'">'));
+      assert.ok(read('sitemap.xml').includes('<loc>'+graph.url+'</loc>\n    <lastmod>'+r.updated+'</lastmod>'));
+    }
   }
 });
 test('all pages have one sales phone and no other contact domains',()=>{
