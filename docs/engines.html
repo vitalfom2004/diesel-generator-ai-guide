@@ -66,7 +66,7 @@ footer{color:var(--dim)}.examples{font-size:.94rem;color:var(--dim)}
 <label>Мощность<select id="kw"><option value="">Все кВт</option><option value="15">15 кВт</option><option value="16">16 кВт</option><option value="20">20 кВт</option><option value="24">24 кВт</option><option value="25">25 кВт</option><option value="30">30 кВт</option><option value="32">32 кВт</option><option value="35">35 кВт</option><option value="40">40 кВт</option><option value="50">50 кВт</option><option value="52">52 кВт</option><option value="55">55 кВт</option><option value="60">60 кВт</option><option value="64">64 кВт</option><option value="75">75 кВт</option><option value="80">80 кВт</option><option value="90">90 кВт</option><option value="100">100 кВт</option><option value="108">108 кВт</option><option value="120">120 кВт</option><option value="150">150 кВт</option><option value="160">160 кВт</option><option value="200">200 кВт</option><option value="220">220 кВт</option><option value="250">250 кВт</option><option value="256">256 кВт</option><option value="300">300 кВт</option><option value="320">320 кВт</option><option value="350">350 кВт</option><option value="360">360 кВт</option><option value="400">400 кВт</option><option value="450">450 кВт</option><option value="480">480 кВт</option><option value="500">500 кВт</option><option value="520">520 кВт</option><option value="550">550 кВт</option><option value="600">600 кВт</option><option value="640">640 кВт</option><option value="700">700 кВт</option><option value="720">720 кВт</option><option value="750">750 кВт</option><option value="800">800 кВт</option><option value="860">860 кВт</option><option value="900">900 кВт</option><option value="1000">1000 кВт</option></select></label>
 <label>Исполнение<select id="version"><option value="">Любое</option><option value="open">На раме</option><option value="canopy">В кожухе</option><option value="chassis">На шасси</option><option value="container">В контейнере</option></select></label>
 </div>
-<p class="examples">Можно ввести «Ючай 100», часть кода двигателя или артикул из сметы. Цены указаны за базовые комплектации.</p>
+<p class="examples">Можно ввести «Ючай 100», часть кода двигателя или артикул из сметы. Если код совпал полностью, показываем только этот двигатель. Цены указаны за базовые комплектации.</p>
 <div class="row"><strong role="status" id="count"></strong><button id="reset" type="button">Сбросить фильтры</button></div>
 </div>
 <aside id="empty" hidden><h2>Такого сочетания в каталоге нет</h2><p>Проверьте маркировку и выбранную мощность. Чтобы обсудить другие варианты, позвоните инженеру по номеру <a class="tel" href="tel:+79282089402">+7 (928) 208-94-02</a>.</p><a id="exact" href="powers.html">Сравнить другие марки</a></aside>
@@ -236,12 +236,14 @@ const groups=Array.from(document.querySelectorAll('section[data-brand]'),section
   }))
 }));
 const normalize=s=>s.trim().toUpperCase().replace(/[‑–—]/g,'-');
+const exactCodes=new Set(groups.flatMap(g=>g.cards.map(c=>normalize(c.card.dataset.code))));
 const aliases = {ЮЧАЙ:'Yuchai', ВЕЙЧАЙ:'Weichai', ВИЧАЙ:'Weichai', ВЭЙЧАЙ:'Weichai',
   КАММИНС:'Cummins', КАММИНЗ:'Cummins', КАМИНС:'Cummins', РИКАРДО:'Ricardo',
   БОДУЭН:'Baudouin', БАУДУИН:'Baudouin', БОДУИН:'Baudouin', БАУДОИН:'Baudouin', ЗИОН:'Zion'};
 function update(){
   const [query,brand,kw,version]=filters.map(field=>field.value);
   const term=normalize(query);
+  const exact=exactCodes.has(term);
   const familyCode=/^(YUCHAI|WEICHAI|CUMMINS|RICARDO|BAUDOUIN|ZION)-[0-9]+$/.test(term);
   const words=term.match(/^(?:(?:ДГУ|ГЕНЕРАТОР)\s+)?([А-ЯЁA-Z]+)(?:\s+([0-9]+)\s*(?:КВТ|KW)?)?$/);
   const family=words && (aliases[words[1]]||groups.find(g=>normalize(g.section.dataset.brand)===words[1])?.section.dataset.brand);
@@ -253,12 +255,13 @@ function update(){
     for(const {card,links} of cards){
       const inGroup=(!brand||brand===section.dataset.brand)&&(!kw||kw===card.dataset.kw);
       const nameMatch=(!family||section.dataset.brand===family)&&(!rating||rating===card.dataset.kw);
-      const engineMatches=normalize(card.dataset.code).includes(term);
+      const engineCode=normalize(card.dataset.code);
       let visible=false;
       for(const link of links){
         const codeMatch=familyCode ? link.dataset.sku.startsWith(term+'-') : link.dataset.sku.includes(term);
-        const show=inGroup&&(!version||version===link.dataset.variant)&&
-          (family||powerOnly ? nameMatch : engineMatches||codeMatch);
+        const queryMatch=exact ? engineCode===term :
+          (family||powerOnly ? nameMatch : engineCode.includes(term)||codeMatch);
+        const show=inGroup&&(!version||version===link.dataset.variant)&&queryMatch;
         link.hidden=!show;
         if(show){visible=true;items++;}
       }
