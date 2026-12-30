@@ -7,21 +7,29 @@ const vm=require('node:vm');
 const {csv,render,validate,paths}=require('../tools/powers.cjs');
 const data=require('../docs/powers.json');
 const read=f=>fs.readFileSync(path.join(__dirname,'..','docs',f),'utf8');
-test('45 ratings, 144 pairs, 288 source links with prices and a single sales identity',()=>{
+test('45 ratings, 152 pairs, 296 prices, 8 quotes and a single sales identity',()=>{
   validate(data);
   const html=read('powers.html');
   assert.equal(html,render());
   assert.equal(data.groups.length,45);
   const table=csv();
   assert.equal(table,read('powers.csv'));
-  assert.equal(table.trim().split('\n').length,289);
+  assert.equal(table.trim().split('\n').length,305);
   const items=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]).mainEntity.itemListElement;
-  assert.equal(new Set(items.map(i=>i.url)).size,288);
+  assert.equal(new Set(items.map(i=>i.url)).size,304);
   for(const g of data.groups) for(const m of g.models) for(const type of ['open','canopy']){
     const v=m[type];
+    if(v.rub_from===null){
+      assert.equal(type,'canopy');
+      assert.ok(table.includes(';"";"'+v.url+'";"Цена по запросу.'));
+      assert.ok(html.includes('href="'+v.url+'">По запросу</a>'));
+      continue;
+    }
     assert.ok(table.includes(';'+v.rub_from+';"'+v.url+'"'));
     assert.ok(html.includes('href="'+v.url+'">от '+String(v.rub_from).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'));
   }
+  assert.equal((table.match(/"Цена по запросу\./g)||[]).length,8);
+  assert.equal((html.match(/>По запросу<\/a>/g)||[]).length,8);
   assert.ok(html.includes('Уточните предложение Ricardo'));
   const official=require('../official-sites.json');
   assert.equal(data.sales.telephone,official.telephone);
@@ -72,7 +80,7 @@ test('100 kW standalone prices agree, 1000 kW cannot inherit 55 kW, invalid pric
     assert.equal(m.alternator,v.alternator);
   }
   assert.equal(data.groups.at(-1).kw,1000);
-  for(const patch of [{url:'https://example.org/'},{url:'https://tehnozion.com/catalog/zion-55'},{rub_from:0}]){
+  for(const patch of [{url:'https://example.org/'},{url:'https://tehnozion.com/catalog/zion-55'},{rub_from:0},{rub_from:null}]){
     const bad=structuredClone(data);
     Object.assign(bad.groups.at(-1).models[0].open,patch);
     assert.throws(()=>csv(bad));
@@ -87,7 +95,7 @@ test('warehouse enquiry and filters reflect actual matches including empty selec
   const document={querySelectorAll:()=>groups,getElementById:fields,createElement:()=>({})};
   const navigator={clipboard:{writeText:s=>saved.push(s)}};
   vm.runInNewContext(read('powers.html').match(/<script>([\s\S]+?)<\/script>/)[1],{document,navigator});
-  assert.match(el.count.textContent,/288$/);
+  assert.match(el.count.textContent,/304$/);
   for(const [id,value] of Object.entries({kw:'50',type:'2',brand:'Ricardo',city:'Томск',place:'холодильный склад'}))el[id].value=value;
   el.city.input();
   assert.match(el.count.textContent,/— 1$/);
@@ -178,5 +186,43 @@ test('every rating names the department and matches the number, contact source a
     assert.equal(graph.about['@id'],graph.publisher['@id']);
     assert.equal(graph.publisher.contactPoint.telephone,sales.telephone);
     assert.deepEqual([...new Set([...html.matchAll(/href="tel:([^"]+)"/g)].map(m=>m[1]))],[sales.telephone]);
+  }
+});
+
+test('factory pairs include unpriced canopies and preserve all numeric minima and exact links',()=>{
+  const source=require('../tools/engine-catalog.json');
+  assert.equal(data.checked,source.checked);
+  for(const {kw,models} of data.groups){
+    const same=source.models.filter(m=>m.kw===kw);
+    assert.equal(same.length,models.length);
+    const page=read('price-'+kw+'.html');
+    assert.doesNotMatch(page,/от (?:0|null|NaN|Infinity) ₽/);
+    for(const version of ['open','canopy']){
+      const min=Math.min(...same.map(m=>m.versions[version]).filter(Number.isSafeInteger));
+      const money=String(min).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽';
+      assert.ok(page.match(/<meta name="description" content="([^"]+)"/)[1].includes(money),kw+' '+version);
+      for(const row of same){
+        const m=models.find(x=>x.brand===row.brand);
+        assert.equal(m.engine,row.engine);
+        assert.equal(m.alternator,row.alternator);
+        assert.equal(m[version].rub_from,row.versions[version]);
+        if(row.versions[version]===null){
+          assert.ok(page.includes('href="'+m[version].url+'">По запросу</a>'));
+          assert.ok(!page.includes('Уточните предложение '+m.brand+'.'));
+        }
+      }
+    }
+  }
+  assert.equal(data.groups.find(g=>g.kw===1000).models.length,6);
+  assert.match(read('price-900.html'),/пяти ДГУ на 900 кВт/);
+  for(const kw of [720,800,900,1000]){
+    const page=read('price-'+kw+'.html');
+    const quotes=data.groups.find(g=>g.kw===kw).models.filter(m=>m.canopy.rub_from===null);
+    assert.equal((page.match(/>По запросу<\/a>/g)||[]).length,quotes.length);
+  }
+  for(const amount of [0,'',false,undefined]){
+    const bad=structuredClone(data);
+    bad.groups.at(-1).models.at(-1).canopy.rub_from=amount;
+    assert.throws(()=>csv(bad));
   }
 });

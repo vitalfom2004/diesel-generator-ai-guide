@@ -40,7 +40,7 @@ function render(d=data) {
       });
       const caution=m.versions.canopy!==null&&m.versions.canopy<m.versions.open?
         '<p class="caution">Кожух указан дешевле рамы. До заказа запросите подтверждение обеих цен и состава поставки.</p>':'';
-      return '<article data-kw="'+m.kw+'" data-code="'+esc(m.engine)+'"><h3>'+brand+' · '+m.kw+' кВт</h3>'+
+      return '<article data-kw="'+m.kw+'" data-code="'+esc(m.engine)+'" data-alt="'+esc(m.alternator)+'"><h3>'+brand+' · '+m.kw+' кВт</h3>'+
         '<p>Двигатель <b>'+esc(m.engine)+'</b> · Альтернатор <b>'+esc(m.alternator)+'</b></p>'+
         '<div class="offers">'+offers.join('')+'</div>'+caution+'</article>';
     });

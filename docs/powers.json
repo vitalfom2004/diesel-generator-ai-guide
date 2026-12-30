@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-17",
-  "basis": "Цены «от» в рублях по таблицам завода. Исполнение, наличие, НДС, автоматика, доставка, разгрузка, монтаж и запуск требуют подтверждения в предложении для вашего города.",
+  "checked": "2026-12-30",
+  "basis": "Цены «от» указаны в рублях. Если в карточке нет суммы, запросите цену у завода. Уточните наличие, НДС, автоматику, доставку, разгрузку, монтаж и запуск для вашего объекта.",
   "groups": [
     {
       "kw": 15,
@@ -1929,6 +1929,19 @@
             "rub_from": 13906000,
             "url": "https://tehnozion.com/catalog/baudouin-720-canopy"
           }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6TH1220-D31",
+          "alternator": "WHB-720",
+          "open": {
+            "rub_from": 9256000,
+            "url": "https://tehnozion.com/catalog/yuchai-720"
+          },
+          "canopy": {
+            "rub_from": null,
+            "url": "https://tehnozion.com/catalog/yuchai-720-canopy"
+          }
         }
       ]
     },
@@ -2019,6 +2032,32 @@
             "rub_from": 14638000,
             "url": "https://tehnozion.com/catalog/cummins-800-canopy"
           }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "12M26G1100/5",
+          "alternator": "WHB-800",
+          "open": {
+            "rub_from": 12571000,
+            "url": "https://tehnozion.com/catalog/baudouin-800"
+          },
+          "canopy": {
+            "rub_from": null,
+            "url": "https://tehnozion.com/catalog/baudouin-800-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6TH1220-D31",
+          "alternator": "WHB-800",
+          "open": {
+            "rub_from": 9277000,
+            "url": "https://tehnozion.com/catalog/yuchai-800"
+          },
+          "canopy": {
+            "rub_from": null,
+            "url": "https://tehnozion.com/catalog/yuchai-800-canopy"
+          }
         }
       ]
     },
@@ -2096,6 +2135,32 @@
             "rub_from": 17379000,
             "url": "https://tehnozion.com/catalog/cummins-900-canopy"
           }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "12M33G1250/5",
+          "alternator": "WHB-900",
+          "open": {
+            "rub_from": 17046000,
+            "url": "https://tehnozion.com/catalog/baudouin-900"
+          },
+          "canopy": {
+            "rub_from": null,
+            "url": "https://tehnozion.com/catalog/baudouin-900-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6TH1320-D31",
+          "alternator": "WHB-900",
+          "open": {
+            "rub_from": 11671000,
+            "url": "https://tehnozion.com/catalog/yuchai-900"
+          },
+          "canopy": {
+            "rub_from": null,
+            "url": "https://tehnozion.com/catalog/yuchai-900-canopy"
+          }
         }
       ]
     },
@@ -2140,6 +2205,45 @@
           "canopy": {
             "rub_from": 16402000,
             "url": "https://tehnozion.com/catalog/weichai-1000-canopy"
+          }
+        },
+        {
+          "brand": "Baudouin",
+          "engine": "12M33G1400/5",
+          "alternator": "WHB-1000",
+          "open": {
+            "rub_from": 16686000,
+            "url": "https://tehnozion.com/catalog/baudouin-1000"
+          },
+          "canopy": {
+            "rub_from": null,
+            "url": "https://tehnozion.com/catalog/baudouin-1000-canopy"
+          }
+        },
+        {
+          "brand": "Cummins",
+          "engine": "KTA50-G3",
+          "alternator": "LMI-1000",
+          "open": {
+            "rub_from": 24510000,
+            "url": "https://tehnozion.com/catalog/cummins-1000"
+          },
+          "canopy": {
+            "rub_from": null,
+            "url": "https://tehnozion.com/catalog/cummins-1000-canopy"
+          }
+        },
+        {
+          "brand": "Yuchai",
+          "engine": "YC6C1520-D31",
+          "alternator": "WHB-1000",
+          "open": {
+            "rub_from": 13313000,
+            "url": "https://tehnozion.com/catalog/yuchai-1000"
+          },
+          "canopy": {
+            "rub_from": null,
+            "url": "https://tehnozion.com/catalog/yuchai-1000-canopy"
           }
         }
       ]
