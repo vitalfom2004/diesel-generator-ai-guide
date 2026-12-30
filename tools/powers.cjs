@@ -41,7 +41,7 @@ function differences(g) {
   return '<p>'+esc(priceGap+separate)+' Состав обеих поставок уточните в смете.</p>';
 }
 function links(kw){
-  if(!kw)return '<a href="#filter">Найти мощность</a><a href="#all-ratings">Все '+ratings.length+' номиналов</a><a href="#ask">Запросить расчёт</a>';
+  if(!kw)return '<a href="engines.html">Найти двигатель или артикул</a><a href="#filter">Найти мощность</a><a href="#all-ratings">Все '+ratings.length+' номиналов</a><a href="#ask">Запросить расчёт</a>';
   const i=ratings.indexOf(kw);
   return 'Сравнить цены '+[ratings[i-1],ratings[i+1]].filter(Boolean).map(link).join(' ')+' <a href="powers.html#filter">Другая мощность</a>';
 }

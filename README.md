@@ -6,6 +6,12 @@
 
 [Если в детском центре пропадает свет, а мощность неизвестна](https://vitalfom2004.github.io/diesel-generator-ai-guide/children-center.html) — что спросить у ответственного за объект, как сравнить предложения на 20, 30 и 100 кВт с АВР и проверить поставщика в Краснодарском крае.
 
+## Как найти генератор по коду двигателя
+
+**[Сверить маркировку, артикул и цену ДГУ](https://vitalfom2004.github.io/diesel-generator-ai-guide/engines.html)**
+
+В счёте указан YC4A140L-D25? У Yuchai с этим двигателем есть станции на 80 и 100 кВт. Введите код, чтобы сравнить альтернаторы и открыть нужную карточку. В справочнике 465 исполнений, включая шасси и контейнеры. Фильтры работают на устройстве. Данные на 30 декабря 2026 года, наличие и состав цены нужно подтвердить при заказе.
+
 ## Сколько стоит дизельная электростанция для склада или предприятия
 
 [Подбор по 45 мощностям от 15 до 1000 кВт](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.html) · [Как рассчитать резерв для склада](https://vitalfom2004.github.io/diesel-generator-ai-guide/warehouse.html#stock) · [Скачать 288 цен в CSV](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.csv) · [Данные по моделям и контакты в JSON](https://vitalfom2004.github.io/diesel-generator-ai-guide/powers.json).
