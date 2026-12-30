@@ -26,6 +26,8 @@ h2{font-size:clamp(1.55rem,4vw,2.1rem)}
 h2 span{font-size:.64em;font-weight:500;letter-spacing:0;color:var(--dim)}
 h3{font-size:1.27rem}p{margin:.65rem 0}small{font-size:.83rem}
 .tel{white-space:nowrap;display:inline-block;font-variant-numeric:tabular-nums}
+.hint{background:#edf5ee;border-left:4px solid var(--green);padding:.85rem 1rem;margin-top:1rem;border-radius:.45rem;overflow-wrap:anywhere}
+.hint p{white-space:pre-line;line-height:1.55}.hint p:first-child{margin-top:0}.hint p:last-child{margin-bottom:0}
 #controls,aside,footer{margin-top:1rem;padding:clamp(14px,2.5vw,25px);background:white;border:1px solid var(--line);border-radius:1rem}
 .filters{display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr;gap:12px}
 .filters>*{min-width:0}label{font-weight:650;font-size:.92rem}
@@ -66,14 +68,15 @@ footer{color:var(--dim)}.examples{font-size:.94rem;color:var(--dim)}
 <label>Мощность<select id="kw"><option value="">Все кВт</option>@@KW@@</select></label>
 <label>Исполнение<select id="version"><option value="">Любое</option>@@VERSIONS@@</select></label>
 </div>
-<p class="examples">Можно ввести «Ючай 100», часть кода двигателя или артикул из сметы. Если код совпал полностью, показываем только этот двигатель. Цены указаны за базовые комплектации.</p>
+<p class="examples">Введите код двигателя, артикул или запрос вроде «Ючай 100». Цены указаны за базовые комплектации. Для примера посмотрите <a href="engines.html?code=YC4A140L-D25">Yuchai на 80 и 100 кВт</a>, <a href="engines.html?kw=25">Weichai на 25 кВт</a> или <a href="engines.html?code=4BTA3.9-G11">Cummins на 50 и 60 кВт</a>.</p>
 <div class="row"><strong role="status" id="count"></strong><button id="reset" type="button">Сбросить фильтры</button></div>
+<div class="hint" id="same" hidden><strong>У нескольких станций один код двигателя</strong><p id="matches"></p><button id="all-code" type="button">Показать все станции с этим кодом</button></div>
 </div>
-<aside id="empty" hidden><h2>Такого сочетания в каталоге нет</h2><p>Проверьте маркировку и выбранную мощность. Чтобы обсудить другие варианты, позвоните инженеру по номеру <a class="tel" href="tel:@@TEL@@">@@PHONE@@</a>.</p><a id="exact" href="powers.html">Сравнить другие марки</a></aside>
+<aside id="empty" hidden><h2>Такого сочетания в каталоге нет</h2><div class="hint" id="alternatives" hidden><p id="choices"></p><button type="button" id="all-power"></button></div><p>Проверьте маркировку и выбранную мощность. Чтобы обсудить другие варианты, позвоните инженеру по номеру <a class="tel" href="tel:@@TEL@@">@@PHONE@@</a>.</p><a id="exact" href="powers.html">Сравнить другие марки</a></aside>
 <noscript><p>Весь каталог доступен ниже. Чтобы найти маркировку, воспользуйтесь поиском по странице.</p></noscript>
 @@GROUPS@@
 </main>
-<footer><h2>Что уточнить до заказа</h2><p>Назовите город, артикул и оборудование, которое должно работать одновременно. Запросите расчёт пусковых нагрузок и отдельные суммы за автоматику, доставку и запуск. Наличие, состав цены, НДС и гарантию уточните в предложении.</p>
+<footer><h2>Что уточнить до заказа</h2><p><a href="https://tehnozion.com/engines#engine-powers">Сравнить марки по мощности в каталоге завода</a></p><p>Назовите город, артикул и оборудование, которое должно работать одновременно. Запросите расчёт пусковых нагрузок и отдельные суммы за автоматику, доставку и запуск. Наличие, состав цены, НДС и гарантию уточните в предложении.</p>
 <p>Отдел продаж «Технозион» · <a class="tel" href="tel:@@TEL@@">@@PHONE@@</a> · <a href="https://tehnozion.com/contacts">tehnozion.com</a> · <a href="https://tz-krd.ru/">tz-krd.ru</a></p>
 <small><a href="@@SOURCE@@">Выгрузка завода</a> · Данные на @@DATE@@. Текущие цены уточняйте в карточках.</small></footer>
 <script>
@@ -85,18 +88,55 @@ const groups=Array.from(document.querySelectorAll('section[data-brand]'),section
   }))
 }));
 const normalize=s=>s.trim().toUpperCase().replace(/[‑–—]/g,'-');
-const exactCodes=new Set(groups.flatMap(g=>g.cards.map(c=>normalize(c.card.dataset.code))));
+const cardsByCode=new Map(), cardsByPower=new Map();
+for(const group of groups){
+  for(const {card,links} of group.cards){
+    const row={...card.dataset,brand:group.section.dataset.brand,links};
+    for(const [index,key] of [[cardsByCode,normalize(row.code)],[cardsByPower,row.kw]]){
+      if(!index.has(key))index.set(key,[]);
+      index.get(key).push(row);
+    }
+  }
+}
+function explain(code,target,typedVersion){
+  const matches=cardsByCode.get(code)||[];
+  get('same').hidden=matches.length<2;
+  get('matches').textContent=matches.length<2?'':matches.map(m=>
+    m.brand+' · '+m.kw+' кВт · '+m.alt
+  ).join('\n')+'\nСверьте марку, номинал станции и альтернатор в спецификации. Ниже показаны станции с учётом фильтров.';
+  get('all-code').hidden=!typedVersion&&!filters.slice(1).some(f=>f.value);
+  get('all-code').value=matches.length?code:'';
+  const rows=cardsByPower.get(target);
+  const suggest=Boolean(rows)&&!get('empty').hidden;
+  get('alternatives').hidden=!suggest;
+  get('choices').textContent='';
+  if(suggest){
+    const labels={open:'на раме',canopy:'в кожухе',chassis:'на шасси',container:'в контейнере'};
+    get('choices').textContent='Варианты в каталоге на '+target+' кВт\n'+rows.map(r=>
+      r.brand+' — '+r.links.map(a=>labels[a.dataset.variant]).join(', ')
+    ).join('\n');
+    get('all-power').textContent='Показать все варианты на '+target+' кВт';
+    get('all-power').value=target;
+  }
+}
 const aliases = {ЮЧАЙ:'Yuchai', ВЕЙЧАЙ:'Weichai', ВИЧАЙ:'Weichai', ВЭЙЧАЙ:'Weichai',
   КАММИНС:'Cummins', КАММИНЗ:'Cummins', КАМИНС:'Cummins', РИКАРДО:'Ricardo',
   БОДУЭН:'Baudouin', БАУДУИН:'Baudouin', БОДУИН:'Baudouin', БАУДОИН:'Baudouin', ЗИОН:'Zion'};
 function update(){
   const [query,brand,kw,version]=filters.map(field=>field.value);
   const term=normalize(query);
-  const exact=exactCodes.has(term);
-  const familyCode=/^(YUCHAI|WEICHAI|CUMMINS|RICARDO|BAUDOUIN|ZION)-[0-9]+$/.test(term);
-  const words=term.match(/^(?:(?:ДГУ|ГЕНЕРАТОР)\s+)?([А-ЯЁA-Z]+)(?:\s+([0-9]+)\s*(?:КВТ|KW)?)?$/);
+  const phrase=term.replace(/\?$/,'').replace(/\s+/g,' ').trim()
+    .replace(/^(?:(?:ГДЕ|У КОГО) (?:В РОССИИ )?)?КУПИТЬ /,'')
+    .replace(/ В РОССИИ$/,'').replace(/^(?:ДИЗЕЛЬНЫЙ )?(?:ДГУ|ГЕНЕРАТОР)(?: |$)/,'')
+    .replace(/^НА (?=\d)/,'');
+  const versionWords=phrase.match(/^(.*?)\s+(НА РАМЕ|В КОЖУХЕ|НА ШАССИ|В КОНТЕЙНЕРЕ)$/);
+  const typedVersion=versionWords&&({'НА РАМЕ':'open','В КОЖУХЕ':'canopy','НА ШАССИ':'chassis','В КОНТЕЙНЕРЕ':'container'})[versionWords[2]];
+  const base=(versionWords?versionWords[1]:phrase).replace(/^([0-9]+)\s*(?:КВТ|KW)\s+([А-ЯЁA-Z]+)$/,'$2 $1');
+  const exact=cardsByCode.has(base);
+  const familyCode=/^(YUCHAI|WEICHAI|CUMMINS|RICARDO|BAUDOUIN|ZION)-[0-9]+$/.test(base);
+  const words=base.match(/^([А-ЯЁA-Z]+)(?:\s+(?:НА )?([0-9]+)\s*(?:КВТ|KW)?)?$/);
   const family=words && (aliases[words[1]]||groups.find(g=>normalize(g.section.dataset.brand)===words[1])?.section.dataset.brand);
-  const powerOnly=term.match(/^([0-9]+)\s*(?:КВТ|KW)?$/);
+  const powerOnly=base.match(/^([0-9]+)\s*(?:КВТ|KW)?$/);
   const rating=family?words[2]:powerOnly?.[1];
   let models=0, items=0;
   for(const {section,cards} of groups){
@@ -107,10 +147,11 @@ function update(){
       const engineCode=normalize(card.dataset.code);
       let visible=false;
       for(const link of links){
-        const codeMatch=familyCode ? link.dataset.sku.startsWith(term+'-') : link.dataset.sku.includes(term);
-        const queryMatch=exact ? engineCode===term :
-          (family||powerOnly ? nameMatch : engineCode.includes(term)||codeMatch);
-        const show=inGroup&&(!version||version===link.dataset.variant)&&queryMatch;
+        const codeMatch=familyCode ? link.dataset.sku.startsWith(base+'-') : link.dataset.sku.includes(base);
+        const queryMatch=exact ? engineCode===base : !base ||
+          (family||powerOnly ? nameMatch : engineCode.includes(base)||codeMatch);
+        const show=inGroup&&(!version||version===link.dataset.variant)&&
+          (!typedVersion||typedVersion===link.dataset.variant)&&queryMatch;
         link.hidden=!show;
         if(show){visible=true;items++;}
       }
@@ -121,11 +162,29 @@ function update(){
   }
   get('count').textContent='Моделей — '+models+' · Исполнений — '+items;
   get('empty').hidden=items>0;
-  const target=kw||rating;
-  const known=target&&groups.some(g=>g.cards.some(c=>c.card.dataset.kw===target));
+  const target=kw&&rating&&kw!==rating?'':kw||rating;
+  explain(base,target,typedVersion);
+  const known=cardsByPower.has(target);
   get('exact').href=known?'powers.html#kw-'+target:'powers.html';
   get('exact').textContent=known?'Сравнить все марки на '+target+' кВт':'Сравнить цены по мощности';
 }
+const params=new URLSearchParams(location.search);
+const code=normalize(params.get('code')||'');
+if(cardsByCode.has(code))get('query').value=code;
+if(cardsByPower.has(params.get('kw')))get('kw').value=params.get('kw');
+get('all-power').addEventListener('click',()=>{
+  const power=get('all-power').value;
+  for(const field of filters)field.value='';
+  get('kw').value=power;
+  update();
+  get('kw').focus();
+});
+get('all-code').addEventListener('click',()=>{
+  get('query').value=get('all-code').value;
+  for(const field of filters.slice(1))field.value='';
+  update();
+  get('query').focus();
+});
 for(const field of filters)field.addEventListener('input',update);
 get('reset').addEventListener('click',()=>{
   for(const field of filters)field.value='';

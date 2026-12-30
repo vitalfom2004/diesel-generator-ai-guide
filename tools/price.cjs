@@ -62,6 +62,7 @@ function render(snapshot=data){
     '</article>'
   ].join('\n')).join('\n');
   const tags={BASE:base,TITLE:title,BROWSERTITLE:'Дизельные генераторы 100 кВт с доставкой по России — цены и сравнение · Технозион',URL:url,SUMMARY:esc(summary),GRAPH:JSON.stringify(graph).replaceAll('<','\\u003c'),
+    OPEN:low('OPEN'),CANOPY:low('CANOPY'),REVIEWED:longDate(snapshot.reviewed),
     LIST:list,OPTIONS:groups.map(g=>'<option value="'+esc(g.brand)+'">'+esc(g.brand+' '+g.engine)+'</option>').join('\n'),
     BASIS:esc(snapshot.basis),CATALOG:snapshot.catalog,TEL:sales.telephone,PHONE:phone,MAIL:esc(sales.email),COMPANY:esc(sales.organization),
     INN:sales.inn,ADDRESS:esc(sales.production_address),CONTACT:sales.contact_source,MAIN:sales.order_websites[0],REGION:sales.order_websites[1]};
