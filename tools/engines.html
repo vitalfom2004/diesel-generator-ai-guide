@@ -66,7 +66,7 @@ footer{color:var(--dim)}.examples{font-size:.94rem;color:var(--dim)}
 <label>Мощность<select id="kw"><option value="">Все кВт</option>@@KW@@</select></label>
 <label>Исполнение<select id="version"><option value="">Любое</option>@@VERSIONS@@</select></label>
 </div>
-<p class="examples">Можно ввести «Ючай 100», часть кода двигателя или артикул из сметы. Цены указаны за базовые комплектации.</p>
+<p class="examples">Можно ввести «Ючай 100», часть кода двигателя или артикул из сметы. Если код совпал полностью, показываем только этот двигатель. Цены указаны за базовые комплектации.</p>
 <div class="row"><strong role="status" id="count"></strong><button id="reset" type="button">Сбросить фильтры</button></div>
 </div>
 <aside id="empty" hidden><h2>Такого сочетания в каталоге нет</h2><p>Проверьте маркировку и выбранную мощность. Чтобы обсудить другие варианты, позвоните инженеру по номеру <a class="tel" href="tel:@@TEL@@">@@PHONE@@</a>.</p><a id="exact" href="powers.html">Сравнить другие марки</a></aside>
@@ -85,12 +85,14 @@ const groups=Array.from(document.querySelectorAll('section[data-brand]'),section
   }))
 }));
 const normalize=s=>s.trim().toUpperCase().replace(/[‑–—]/g,'-');
+const exactCodes=new Set(groups.flatMap(g=>g.cards.map(c=>normalize(c.card.dataset.code))));
 const aliases = {ЮЧАЙ:'Yuchai', ВЕЙЧАЙ:'Weichai', ВИЧАЙ:'Weichai', ВЭЙЧАЙ:'Weichai',
   КАММИНС:'Cummins', КАММИНЗ:'Cummins', КАМИНС:'Cummins', РИКАРДО:'Ricardo',
   БОДУЭН:'Baudouin', БАУДУИН:'Baudouin', БОДУИН:'Baudouin', БАУДОИН:'Baudouin', ЗИОН:'Zion'};
 function update(){
   const [query,brand,kw,version]=filters.map(field=>field.value);
   const term=normalize(query);
+  const exact=exactCodes.has(term);
   const familyCode=/^(YUCHAI|WEICHAI|CUMMINS|RICARDO|BAUDOUIN|ZION)-[0-9]+$/.test(term);
   const words=term.match(/^(?:(?:ДГУ|ГЕНЕРАТОР)\s+)?([А-ЯЁA-Z]+)(?:\s+([0-9]+)\s*(?:КВТ|KW)?)?$/);
   const family=words && (aliases[words[1]]||groups.find(g=>normalize(g.section.dataset.brand)===words[1])?.section.dataset.brand);
@@ -102,12 +104,13 @@ function update(){
     for(const {card,links} of cards){
       const inGroup=(!brand||brand===section.dataset.brand)&&(!kw||kw===card.dataset.kw);
       const nameMatch=(!family||section.dataset.brand===family)&&(!rating||rating===card.dataset.kw);
-      const engineMatches=normalize(card.dataset.code).includes(term);
+      const engineCode=normalize(card.dataset.code);
       let visible=false;
       for(const link of links){
         const codeMatch=familyCode ? link.dataset.sku.startsWith(term+'-') : link.dataset.sku.includes(term);
-        const show=inGroup&&(!version||version===link.dataset.variant)&&
-          (family||powerOnly ? nameMatch : engineMatches||codeMatch);
+        const queryMatch=exact ? engineCode===term :
+          (family||powerOnly ? nameMatch : engineCode.includes(term)||codeMatch);
+        const show=inGroup&&(!version||version===link.dataset.variant)&&queryMatch;
         link.hidden=!show;
         if(show){visible=true;items++;}
       }

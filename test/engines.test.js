@@ -91,3 +91,18 @@ test('all 45 nominal outputs and all 465 SKUs work independently',()=>{
   }
   for(const sku of select()) assert.deepEqual(select(sku),[sku]);
 });
+test('a complete engine marking takes precedence over longer codes, even with other filters',()=>{
+  const {select}=control();
+  const keys=new Set(source.models.map(m=>m.engine));
+  assert.equal(keys.size,117);
+  for(const key of keys){
+    const expected=source.models.filter(m=>m.engine===key).flatMap(m=>
+      Object.keys(m.versions).map(k=>[m.brand,m.kw,k].join('-').toUpperCase()));
+    assert.deepEqual(select(key.toLowerCase()).sort(),expected.sort(),key);
+  }
+  assert.deepEqual(select('KTA38-G2','','640'),[]);
+  assert.deepEqual(select('6105AZLD','Ricardo'),[]);
+  assert.deepEqual(select('KTA38-G2A','','','open'),['CUMMINS-640-OPEN','CUMMINS-700-OPEN']);
+  assert.ok(select('KTA38-G','','','open').length>=3);
+  assert.deepEqual(select('6105AZ','','','open').sort(),['RICARDO-100-OPEN','ZION-100-OPEN']);
+});
