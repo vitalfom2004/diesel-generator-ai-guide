@@ -46,11 +46,12 @@ function sitemap(){
   const pages=[
     '', 'examples.html', 'estimate.html', 'contacts.html', ...routes.paths,
     'price-100.html', 'projects.html', ...require('./powers.cjs').paths,
-    ...require('./field-guides.cjs').paths
+    'engines.html', ...require('./field-guides.cjs').paths
   ];
   const entries=pages.map(page=>{
     const defaultDate=['examples.html','estimate.html'].includes(page)?'2026-12-16':'2026-12-17';
-    const modified=routes.modificationDates.get(page)??defaultDate;
+    const modified=['','engines.html','powers.html'].includes(page)
+      ? '2026-12-30' : routes.modificationDates.get(page)??defaultDate;
     return '  <url>\n    <loc>'+base+page+'</loc>\n    <lastmod>'+modified+'</lastmod>\n  </url>';
   });
   return ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

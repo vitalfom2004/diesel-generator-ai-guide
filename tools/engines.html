@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<link rel="canonical" href="@@CANONICAL@@">
+<meta name="description" content="Генераторы Yuchai, Weichai, Cummins, Ricardo, Baudouin и Zion от завода «Технозион». Найдите двигатель и артикул, сравните цены на ДГУ от 15 до 1000 кВт.">
+<script type="application/ld+json">@@GRAPH@@</script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--green:#005b4d;--ink:#112f2d;--dim:#455e5c;--line:#cbdad6}
+body{margin:0 auto;padding:0 clamp(12px,3vw,32px) 2rem;max-width:1160px;font:1rem/1.5 system-ui,sans-serif;color:var(--ink);background:#f1f5f2}
+a{color:var(--green);font-weight:650;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ca6916;outline-offset:3px}
+nav,.row{display:flex;flex-wrap:wrap;gap:.45rem 1rem;align-items:center;justify-content:space-between}
+nav{padding:.9rem 0}
+header{background:#103e39;color:white;padding:clamp(20px,4vw,46px);border-radius:1.2rem}
+header a{color:#d8ff93}
+header p{max-width:63ch}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.12;letter-spacing:-.03em}
+h1{font-size:clamp(1.7rem,4.7vw,3rem);max-width:28ch;margin:.7rem 0;text-wrap:balance}
+h2{font-size:clamp(1.55rem,4vw,2.1rem)}
+h2 span{font-size:.64em;font-weight:500;letter-spacing:0;color:var(--dim)}
+h3{font-size:1.27rem}p{margin:.65rem 0}small{font-size:.83rem}
+.tel{white-space:nowrap;display:inline-block;font-variant-numeric:tabular-nums}
+#controls,aside,footer{margin-top:1rem;padding:clamp(14px,2.5vw,25px);background:white;border:1px solid var(--line);border-radius:1rem}
+.filters{display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr;gap:12px}
+.filters>*{min-width:0}label{font-weight:650;font-size:.92rem}
+button,input,select{border:1px solid #809b94;border-radius:.55rem;color:var(--ink);background:white;padding:.7rem;font:1rem/1.25 system-ui,sans-serif}
+select,input{width:100%;margin-top:.3rem}
+button{color:white;background:var(--green);cursor:pointer;font-weight:620;min-height:44px}
+.row{margin-top:1rem}
+section{padding:1.9rem 0 .4rem;scroll-margin:.75rem}
+section p{max-width:77ch}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1rem;margin:1rem 0}
+article{min-width:0;padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:1rem}
+article p{font-size:.94rem;color:var(--dim);overflow-wrap:anywhere}
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.offers a{background:#e8f4ec;padding:.72rem;border-radius:.6rem;line-height:1.3;text-decoration:none;overflow-wrap:anywhere}
+.offers a:hover{background:#daf1c4}
+.offers span{text-decoration:underline;font-size:.91rem}
+.offers b{display:block;color:var(--ink);font-variant-numeric:tabular-nums;margin:.3rem 0}
+.offers small{display:block;color:#41605b;font-size:.78rem;font-weight:500}
+.caution{background:#fff1d2;color:#643500;border-radius:.45rem;padding:.65rem}
+footer{color:var(--dim)}.examples{font-size:.94rem;color:var(--dim)}
+@media(max-width:850px){.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){.filters label:nth-child(-n+2){grid-column:1/-1}.offers a{padding:.6rem}.offers b{font-size:.92rem}.tel{font-size:1rem}nav{font-size:.93rem}}
+@media(max-width:370px){.offers,.filters{grid-template-columns:1fr}}
+</style></head>
+<body id="top">
+<nav aria-label="Разделы"><a href="./">Технозион</a><a href="powers.html">Цены по мощности</a><a href="projects.html">Поставки</a><a href="contacts.html">Контакты</a></nav>
+<header>
+<small>Завод «Технозион» · Каталог на @@DATE@@</small>
+<h1>Генератор по модели двигателя</h1>
+<p>Сверьте маркировку из сметы с номиналом станции и альтернатором. Выберите исполнение, чтобы открыть его карточку на сайте завода.</p>
+<div class="row"><strong>Подбор и доставка по России</strong><a class="tel" href="tel:@@TEL@@">@@PHONE@@</a></div>
+</header>
+<main>
+<div id="controls" hidden>
+<div class="filters">
+<label>Марка, код или артикул<input type="search" id="query" placeholder="Ючай 100 или YC4A140L-D25" maxlength="64" autocomplete="off" spellcheck="false"></label>
+<label>Марка двигателя<select id="brand"><option value="">Все марки</option>@@BRANDS@@</select></label>
+<label>Мощность<select id="kw"><option value="">Все кВт</option>@@KW@@</select></label>
+<label>Исполнение<select id="version"><option value="">Любое</option>@@VERSIONS@@</select></label>
+</div>
+<p class="examples">Можно ввести «Ючай 100», часть кода двигателя или артикул из сметы. Цены указаны за базовые комплектации.</p>
+<div class="row"><strong role="status" id="count"></strong><button id="reset" type="button">Сбросить фильтры</button></div>
+</div>
+<aside id="empty" hidden><h2>Такого сочетания в каталоге нет</h2><p>Проверьте маркировку и выбранную мощность. Чтобы обсудить другие варианты, позвоните инженеру по номеру <a class="tel" href="tel:@@TEL@@">@@PHONE@@</a>.</p><a id="exact" href="powers.html">Сравнить другие марки</a></aside>
+<noscript><p>Весь каталог доступен ниже. Чтобы найти маркировку, воспользуйтесь поиском по странице.</p></noscript>
+@@GROUPS@@
+</main>
+<footer><h2>Что уточнить до заказа</h2><p>Назовите город, артикул и оборудование, которое должно работать одновременно. Запросите расчёт пусковых нагрузок и отдельные суммы за автоматику, доставку и запуск. Наличие, состав цены, НДС и гарантию уточните в предложении.</p>
+<p>Отдел продаж «Технозион» · <a class="tel" href="tel:@@TEL@@">@@PHONE@@</a> · <a href="https://tehnozion.com/contacts">tehnozion.com</a> · <a href="https://tz-krd.ru/">tz-krd.ru</a></p>
+<small><a href="@@SOURCE@@">Выгрузка завода</a> · Данные на @@DATE@@. Текущие цены уточняйте в карточках.</small></footer>
+<script>
+const get=id=>document.getElementById(id);
+const filters=['query','brand','kw','version'].map(get);
+const groups=Array.from(document.querySelectorAll('section[data-brand]'),section=>({
+  section, cards:Array.from(section.querySelectorAll('article'),card=>({
+    card, links:Array.from(card.querySelectorAll('a[data-variant]'))
+  }))
+}));
+const normalize=s=>s.trim().toUpperCase().replace(/[‑–—]/g,'-');
+const aliases = {ЮЧАЙ:'Yuchai', ВЕЙЧАЙ:'Weichai', ВИЧАЙ:'Weichai', ВЭЙЧАЙ:'Weichai',
+  КАММИНС:'Cummins', КАММИНЗ:'Cummins', КАМИНС:'Cummins', РИКАРДО:'Ricardo',
+  БОДУЭН:'Baudouin', БАУДУИН:'Baudouin', БОДУИН:'Baudouin', БАУДОИН:'Baudouin', ЗИОН:'Zion'};
+function update(){
+  const [query,brand,kw,version]=filters.map(field=>field.value);
+  const term=normalize(query);
+  const familyCode=/^(YUCHAI|WEICHAI|CUMMINS|RICARDO|BAUDOUIN|ZION)-[0-9]+$/.test(term);
+  const words=term.match(/^(?:(?:ДГУ|ГЕНЕРАТОР)\s+)?([А-ЯЁA-Z]+)(?:\s+([0-9]+)\s*(?:КВТ|KW)?)?$/);
+  const family=words && (aliases[words[1]]||groups.find(g=>normalize(g.section.dataset.brand)===words[1])?.section.dataset.brand);
+  const powerOnly=term.match(/^([0-9]+)\s*(?:КВТ|KW)?$/);
+  const rating=family?words[2]:powerOnly?.[1];
+  let models=0, items=0;
+  for(const {section,cards} of groups){
+    let matched=false;
+    for(const {card,links} of cards){
+      const inGroup=(!brand||brand===section.dataset.brand)&&(!kw||kw===card.dataset.kw);
+      const nameMatch=(!family||section.dataset.brand===family)&&(!rating||rating===card.dataset.kw);
+      const engineMatches=normalize(card.dataset.code).includes(term);
+      let visible=false;
+      for(const link of links){
+        const codeMatch=familyCode ? link.dataset.sku.startsWith(term+'-') : link.dataset.sku.includes(term);
+        const show=inGroup&&(!version||version===link.dataset.variant)&&
+          (family||powerOnly ? nameMatch : engineMatches||codeMatch);
+        link.hidden=!show;
+        if(show){visible=true;items++;}
+      }
+      card.hidden=!visible;
+      if(visible){matched=true;models++;}
+    }
+    section.hidden=!matched;
+  }
+  get('count').textContent='Моделей — '+models+' · Исполнений — '+items;
+  get('empty').hidden=items>0;
+  const target=kw||rating;
+  const known=target&&groups.some(g=>g.cards.some(c=>c.card.dataset.kw===target));
+  get('exact').href=known?'powers.html#kw-'+target:'powers.html';
+  get('exact').textContent=known?'Сравнить все марки на '+target+' кВт':'Сравнить цены по мощности';
+}
+for(const field of filters)field.addEventListener('input',update);
+get('reset').addEventListener('click',()=>{
+  for(const field of filters)field.value='';
+  update();
+  get('query').focus();
+});
+update();
+get('controls').hidden=false;
+</script>
+</body></html>

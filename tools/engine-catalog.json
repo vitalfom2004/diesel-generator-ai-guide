@@ -1,0 +1,1688 @@
+{
+  "checked": "2026-12-30",
+  "source": "https://tehnozion.com/catalog-price.csv",
+  "sha256": "83dff911f37e018b989127eb7bd0229256b3cb8186c2abbbd6f1dedc80dda541",
+  "models": [
+    {
+      "kw": 15,
+      "brand": "Baudouin",
+      "engine": "4M06G20/5",
+      "alternator": "WHB-15",
+      "versions": {
+        "canopy": 704000,
+        "chassis": null,
+        "open": 616000
+      }
+    },
+    {
+      "kw": 15,
+      "brand": "Ricardo",
+      "engine": "4100D",
+      "alternator": "LMI-15",
+      "versions": {
+        "canopy": 503000,
+        "chassis": null,
+        "open": 387000
+      }
+    },
+    {
+      "kw": 16,
+      "brand": "Cummins",
+      "engine": "4B3.9-G2",
+      "alternator": "LMI-16",
+      "versions": {
+        "canopy": 988000,
+        "chassis": null,
+        "open": 829000
+      }
+    },
+    {
+      "kw": 16,
+      "brand": "Weichai",
+      "engine": "WP2.3D25E200",
+      "alternator": "LMI-16",
+      "versions": {
+        "canopy": 678000,
+        "chassis": null,
+        "open": 545000
+      }
+    },
+    {
+      "kw": 16,
+      "brand": "Yuchai",
+      "engine": "YC4V35Z-D20",
+      "alternator": "WHB-16",
+      "versions": {
+        "canopy": 559000,
+        "chassis": null,
+        "open": 488000
+      }
+    },
+    {
+      "kw": 16,
+      "brand": "Zion",
+      "engine": "4100D",
+      "alternator": "BC184ES",
+      "versions": {
+        "canopy": 410000,
+        "chassis": null,
+        "open": 339000
+      }
+    },
+    {
+      "kw": 20,
+      "brand": "Baudouin",
+      "engine": "4M06G25/5",
+      "alternator": "WHB-20",
+      "versions": {
+        "canopy": 717000,
+        "chassis": null,
+        "open": 632000
+      }
+    },
+    {
+      "kw": 20,
+      "brand": "Cummins",
+      "engine": "4B3.9-G2",
+      "alternator": "LMI-20",
+      "versions": {
+        "canopy": 1015000,
+        "chassis": null,
+        "open": 853000
+      }
+    },
+    {
+      "kw": 20,
+      "brand": "Ricardo",
+      "engine": "4100D",
+      "alternator": "LMI-20",
+      "versions": {
+        "canopy": 513000,
+        "chassis": null,
+        "open": 437000
+      }
+    },
+    {
+      "kw": 20,
+      "brand": "Weichai",
+      "engine": "WP2.3D25E201",
+      "alternator": "LMI-20",
+      "versions": {
+        "canopy": 688000,
+        "chassis": null,
+        "open": 550000
+      }
+    },
+    {
+      "kw": 20,
+      "brand": "Yuchai",
+      "engine": "YC4V35Z-D20",
+      "alternator": "WHB-20",
+      "versions": {
+        "canopy": 603000,
+        "chassis": null,
+        "open": 495000
+      }
+    },
+    {
+      "kw": 20,
+      "brand": "Zion",
+      "engine": "4100D",
+      "alternator": "BC184FS",
+      "versions": {
+        "canopy": 431000,
+        "chassis": null,
+        "open": 345000
+      }
+    },
+    {
+      "kw": 24,
+      "brand": "Baudouin",
+      "engine": "4M06G35/5",
+      "alternator": "WHB-24",
+      "versions": {
+        "canopy": 820000,
+        "chassis": null,
+        "open": 701000
+      }
+    },
+    {
+      "kw": 24,
+      "brand": "Cummins",
+      "engine": "4BTA3.9-G2",
+      "alternator": "LMI-24",
+      "versions": {
+        "canopy": 1101000,
+        "chassis": null,
+        "open": 930000
+      }
+    },
+    {
+      "kw": 24,
+      "brand": "Yuchai",
+      "engine": "YC4V45Z-D20",
+      "alternator": "WHB-24",
+      "versions": {
+        "canopy": 685000,
+        "chassis": null,
+        "open": 555000
+      }
+    },
+    {
+      "kw": 25,
+      "brand": "Weichai",
+      "engine": "WP2.3D33E200",
+      "alternator": "LMI-25",
+      "versions": {
+        "canopy": 750000,
+        "chassis": null,
+        "open": 628000
+      }
+    },
+    {
+      "kw": 30,
+      "brand": "Cummins",
+      "engine": "4BTA3.9-G3",
+      "alternator": "LMI-30",
+      "versions": {
+        "canopy": 1125000,
+        "chassis": null,
+        "open": 950000
+      }
+    },
+    {
+      "kw": 30,
+      "brand": "Ricardo",
+      "engine": "4100ZD",
+      "alternator": "LMI-30",
+      "versions": {
+        "canopy": 582000,
+        "chassis": null,
+        "open": 469000
+      }
+    },
+    {
+      "kw": 30,
+      "brand": "Yuchai",
+      "engine": "YC4V55Z-D20",
+      "alternator": "WHB-30",
+      "versions": {
+        "canopy": 760000,
+        "chassis": null,
+        "open": 581000
+      }
+    },
+    {
+      "kw": 30,
+      "brand": "Zion",
+      "engine": "4100ZD",
+      "alternator": "BC184H",
+      "versions": {
+        "canopy": 490000,
+        "chassis": null,
+        "open": 401000
+      }
+    },
+    {
+      "kw": 32,
+      "brand": "Baudouin",
+      "engine": "4M06G44/5",
+      "alternator": "WHB-32",
+      "versions": {
+        "canopy": 837000,
+        "chassis": null,
+        "open": 722000
+      }
+    },
+    {
+      "kw": 35,
+      "brand": "Weichai",
+      "engine": "WP2.3D40E200",
+      "alternator": "LMI-35",
+      "versions": {
+        "canopy": 775000,
+        "chassis": null,
+        "open": 634000
+      }
+    },
+    {
+      "kw": 40,
+      "brand": "Baudouin",
+      "engine": "4M06G50/5",
+      "alternator": "WHB-40",
+      "versions": {
+        "canopy": 1080000,
+        "chassis": null,
+        "open": 962000
+      }
+    },
+    {
+      "kw": 40,
+      "brand": "Cummins",
+      "engine": "4BTA3.9-G2",
+      "alternator": "LMI-40",
+      "versions": {
+        "canopy": 1223000,
+        "chassis": null,
+        "open": 1055000
+      }
+    },
+    {
+      "kw": 40,
+      "brand": "Ricardo",
+      "engine": "4105ZD",
+      "alternator": "LMI-40",
+      "versions": {
+        "canopy": 623000,
+        "chassis": null,
+        "open": 564000
+      }
+    },
+    {
+      "kw": 40,
+      "brand": "Weichai",
+      "engine": "WP2.3D48E200",
+      "alternator": "LMI-40",
+      "versions": {
+        "canopy": 912000,
+        "chassis": null,
+        "open": 731000
+      }
+    },
+    {
+      "kw": 40,
+      "brand": "Yuchai",
+      "engine": "YC4D90Z-D25",
+      "alternator": "WHB-40",
+      "versions": {
+        "canopy": 879000,
+        "chassis": null,
+        "open": 717000
+      }
+    },
+    {
+      "kw": 40,
+      "brand": "Zion",
+      "engine": "4105ZD",
+      "alternator": "UC224D",
+      "versions": {
+        "canopy": 560000,
+        "chassis": null,
+        "open": 425000
+      }
+    },
+    {
+      "kw": 50,
+      "brand": "Cummins",
+      "engine": "4BTA3.9-G11",
+      "alternator": "LMI-50",
+      "versions": {
+        "canopy": 1251000,
+        "chassis": null,
+        "open": 1077000
+      }
+    },
+    {
+      "kw": 50,
+      "brand": "Ricardo",
+      "engine": "4105ZD",
+      "alternator": "LMI-50",
+      "versions": {
+        "canopy": 641000,
+        "chassis": null,
+        "open": 524000
+      }
+    },
+    {
+      "kw": 50,
+      "brand": "Yuchai",
+      "engine": "YC4D90Z-D25",
+      "alternator": "WHB-50",
+      "versions": {
+        "canopy": 956000,
+        "chassis": null,
+        "open": 765000
+      }
+    },
+    {
+      "kw": 50,
+      "brand": "Zion",
+      "engine": "4105ZD",
+      "alternator": "UC224E",
+      "versions": {
+        "canopy": 664000,
+        "chassis": null,
+        "open": 471000
+      }
+    },
+    {
+      "kw": 52,
+      "brand": "Baudouin",
+      "engine": "4M10G70/5",
+      "alternator": "WHB-52",
+      "versions": {
+        "canopy": 1083000,
+        "chassis": null,
+        "open": 980000
+      }
+    },
+    {
+      "kw": 55,
+      "brand": "Weichai",
+      "engine": "WP4.1D66E200",
+      "alternator": "LMI-55",
+      "versions": {
+        "canopy": 1026000,
+        "chassis": null,
+        "open": 836000
+      }
+    },
+    {
+      "kw": 60,
+      "brand": "Cummins",
+      "engine": "4BTA3.9-G11",
+      "alternator": "LMI-60",
+      "versions": {
+        "canopy": 1272000,
+        "chassis": null,
+        "open": 1105000
+      }
+    },
+    {
+      "kw": 60,
+      "brand": "Ricardo",
+      "engine": "4105ZLD",
+      "alternator": "LMI-60",
+      "versions": {
+        "canopy": 695000,
+        "chassis": null,
+        "open": 556000
+      }
+    },
+    {
+      "kw": 60,
+      "brand": "Yuchai",
+      "engine": "YC4A100Z-D25",
+      "alternator": "WHB-60",
+      "versions": {
+        "canopy": 1094000,
+        "chassis": null,
+        "open": 896000
+      }
+    },
+    {
+      "kw": 60,
+      "brand": "Zion",
+      "engine": "4105ZLD",
+      "alternator": "UC224F",
+      "versions": {
+        "canopy": 752000,
+        "chassis": null,
+        "open": 552000
+      }
+    },
+    {
+      "kw": 64,
+      "brand": "Baudouin",
+      "engine": "4M10G88/5",
+      "alternator": "WHB-64",
+      "versions": {
+        "canopy": 1225000,
+        "chassis": null,
+        "open": 1123000
+      }
+    },
+    {
+      "kw": 75,
+      "brand": "Weichai",
+      "engine": "WP4.1D80E200",
+      "alternator": "LMI-75",
+      "versions": {
+        "canopy": 1138000,
+        "chassis": null,
+        "open": 1059000
+      }
+    },
+    {
+      "kw": 80,
+      "brand": "Baudouin",
+      "engine": "4M10G110/5",
+      "alternator": "WHB-80",
+      "versions": {
+        "canopy": 1543000,
+        "chassis": null,
+        "open": 1370000
+      }
+    },
+    {
+      "kw": 80,
+      "brand": "Cummins",
+      "engine": "4BTA3.9-G13",
+      "alternator": "LMI-80",
+      "versions": {
+        "canopy": 1708000,
+        "chassis": null,
+        "open": 1558000
+      }
+    },
+    {
+      "kw": 80,
+      "brand": "Ricardo",
+      "engine": "6105ZLDS",
+      "alternator": "LMI-80",
+      "versions": {
+        "canopy": 1028000,
+        "chassis": null,
+        "open": 833000
+      }
+    },
+    {
+      "kw": 80,
+      "brand": "Weichai",
+      "engine": "WP4.1D100E200",
+      "alternator": "LMI-80",
+      "versions": {
+        "canopy": 1188000,
+        "chassis": null,
+        "open": 1080000
+      }
+    },
+    {
+      "kw": 80,
+      "brand": "Yuchai",
+      "engine": "YC4A140L-D25",
+      "alternator": "WHB-80",
+      "versions": {
+        "canopy": 1235000,
+        "chassis": null,
+        "open": 1047000
+      }
+    },
+    {
+      "kw": 80,
+      "brand": "Zion",
+      "engine": "6105ZLD",
+      "alternator": "UC274C",
+      "versions": {
+        "canopy": 888000,
+        "chassis": null,
+        "open": 641000
+      }
+    },
+    {
+      "kw": 90,
+      "brand": "Weichai",
+      "engine": "WP4.1D113E200",
+      "alternator": "LMI-90",
+      "versions": {
+        "canopy": 1246000,
+        "chassis": null,
+        "open": 1115000
+      }
+    },
+    {
+      "kw": 100,
+      "brand": "Cummins",
+      "engine": "6BTAA5.9-G2",
+      "alternator": "LMI-100",
+      "versions": {
+        "canopy": 1734000,
+        "chassis": null,
+        "open": 1585000
+      }
+    },
+    {
+      "kw": 100,
+      "brand": "Ricardo",
+      "engine": "6105AZLDS",
+      "alternator": "LMI-100",
+      "versions": {
+        "canopy": 1047000,
+        "chassis": null,
+        "open": 798000
+      }
+    },
+    {
+      "kw": 100,
+      "brand": "Yuchai",
+      "engine": "YC4A140L-D25",
+      "alternator": "WHB-100",
+      "versions": {
+        "canopy": 1327000,
+        "chassis": null,
+        "open": 1185000
+      }
+    },
+    {
+      "kw": 100,
+      "brand": "Zion",
+      "engine": "6105AZLD",
+      "alternator": "UC274ES",
+      "versions": {
+        "canopy": 1019000,
+        "chassis": null,
+        "open": 791000
+      }
+    },
+    {
+      "kw": 108,
+      "brand": "Baudouin",
+      "engine": "6M11G150/5",
+      "alternator": "WHB-108",
+      "versions": {
+        "canopy": 1738000,
+        "chassis": null,
+        "open": 1612000
+      }
+    },
+    {
+      "kw": 108,
+      "brand": "Weichai",
+      "engine": "WP6D132E200",
+      "alternator": "LMI-108",
+      "versions": {
+        "canopy": 1603000,
+        "chassis": null,
+        "open": 1470000
+      }
+    },
+    {
+      "kw": 120,
+      "brand": "Baudouin",
+      "engine": "6M11G165/5",
+      "alternator": "WHB-120",
+      "versions": {
+        "canopy": 2047000,
+        "chassis": null,
+        "open": 1693000
+      }
+    },
+    {
+      "kw": 120,
+      "brand": "Cummins",
+      "engine": "6BTAA5.9-G12",
+      "alternator": "LMI-120",
+      "versions": {
+        "canopy": 2077000,
+        "chassis": null,
+        "open": 1903000
+      }
+    },
+    {
+      "kw": 120,
+      "brand": "Ricardo",
+      "engine": "6105BZLDS",
+      "alternator": "LMI-120",
+      "versions": {
+        "canopy": 1181000,
+        "chassis": null,
+        "open": 961000
+      }
+    },
+    {
+      "kw": 120,
+      "brand": "Weichai",
+      "engine": "WP6D152E200",
+      "alternator": "LMI-120",
+      "versions": {
+        "canopy": 1631000,
+        "chassis": null,
+        "open": 1572000
+      }
+    },
+    {
+      "kw": 120,
+      "brand": "Yuchai",
+      "engine": "YC4A180L-D20",
+      "alternator": "WHB-120",
+      "versions": {
+        "canopy": 1506000,
+        "chassis": null,
+        "open": 1339000
+      }
+    },
+    {
+      "kw": 120,
+      "brand": "Zion",
+      "engine": "6105BZLDS",
+      "alternator": "UC274FS",
+      "versions": {
+        "canopy": 1070000,
+        "chassis": null,
+        "open": 880000
+      }
+    },
+    {
+      "kw": 150,
+      "brand": "Cummins",
+      "engine": "6CTA8.3-G2",
+      "alternator": "LMI-150",
+      "versions": {
+        "canopy": 2208000,
+        "chassis": null,
+        "open": 2029000
+      }
+    },
+    {
+      "kw": 150,
+      "brand": "Ricardo",
+      "engine": "6108ZLDS",
+      "alternator": "LMI-150",
+      "versions": {
+        "canopy": 1383000,
+        "chassis": null,
+        "open": 1098000
+      }
+    },
+    {
+      "kw": 150,
+      "brand": "Weichai",
+      "engine": "WP6D167E200",
+      "alternator": "LMI-150",
+      "versions": {
+        "canopy": 1812000,
+        "chassis": null,
+        "open": 1652000
+      }
+    },
+    {
+      "kw": 150,
+      "brand": "Yuchai",
+      "engine": "YC6B205L-D20",
+      "alternator": "WHB-150",
+      "versions": {
+        "canopy": 1798000,
+        "chassis": null,
+        "open": 1629000
+      }
+    },
+    {
+      "kw": 150,
+      "brand": "Zion",
+      "engine": "6108ZLDS",
+      "alternator": "UC274G",
+      "versions": {
+        "canopy": 1168000,
+        "chassis": null,
+        "open": 1009000
+      }
+    },
+    {
+      "kw": 160,
+      "brand": "Baudouin",
+      "engine": "6M16G220/5",
+      "alternator": "WHB-160",
+      "versions": {
+        "canopy": 2700000,
+        "chassis": null,
+        "open": 2040000
+      }
+    },
+    {
+      "kw": 160,
+      "brand": "Cummins",
+      "engine": "6LTAA8.9-G2",
+      "alternator": "LMI-160",
+      "versions": {
+        "canopy": 3057000,
+        "chassis": null,
+        "open": 2877000
+      }
+    },
+    {
+      "kw": 160,
+      "brand": "Yuchai",
+      "engine": "YC6A245L-D21",
+      "alternator": "WHB-160",
+      "versions": {
+        "canopy": 2113000,
+        "chassis": null,
+        "open": 1938000
+      }
+    },
+    {
+      "kw": 200,
+      "brand": "Baudouin",
+      "engine": "6M16G250/5",
+      "alternator": "WHB-200",
+      "versions": {
+        "canopy": 2859000,
+        "chassis": null,
+        "open": 2142000
+      }
+    },
+    {
+      "kw": 200,
+      "brand": "Cummins",
+      "engine": "6LTAA8.9-G2",
+      "alternator": "LMI-200",
+      "versions": {
+        "canopy": 3092000,
+        "chassis": null,
+        "open": 2918000
+      }
+    },
+    {
+      "kw": 200,
+      "brand": "Ricardo",
+      "engine": "6126DE/ZLD",
+      "alternator": "LMI-200",
+      "versions": {
+        "canopy": 2018000,
+        "chassis": null,
+        "open": 1689000
+      }
+    },
+    {
+      "kw": 200,
+      "brand": "Yuchai",
+      "engine": "YC6MK350L-D20",
+      "alternator": "WHB-200",
+      "versions": {
+        "canopy": 2390000,
+        "chassis": null,
+        "open": 2274000
+      }
+    },
+    {
+      "kw": 200,
+      "brand": "Zion",
+      "engine": "6126DE",
+      "alternator": "UC274K",
+      "versions": {
+        "canopy": 1735000,
+        "chassis": null,
+        "open": 1525000
+      }
+    },
+    {
+      "kw": 220,
+      "brand": "Weichai",
+      "engine": "WP10D264E200",
+      "alternator": "LMI-220",
+      "versions": {
+        "canopy": 2428000,
+        "chassis": null,
+        "open": 2291000
+      }
+    },
+    {
+      "kw": 250,
+      "brand": "Baudouin",
+      "engine": "6M16G350/5",
+      "alternator": "WHB-250",
+      "versions": {
+        "canopy": 2939000,
+        "chassis": null,
+        "open": 2648000
+      }
+    },
+    {
+      "kw": 250,
+      "brand": "Cummins",
+      "engine": "6LTAA9.5-G1",
+      "alternator": "LMI-250",
+      "versions": {
+        "canopy": 3203000,
+        "chassis": null,
+        "open": 3027000
+      }
+    },
+    {
+      "kw": 250,
+      "brand": "Ricardo",
+      "engine": "618ZLD",
+      "alternator": "LMI-250",
+      "versions": {
+        "canopy": 2522000,
+        "chassis": null,
+        "open": 2302000
+      }
+    },
+    {
+      "kw": 250,
+      "brand": "Yuchai",
+      "engine": "YC6MK350L-D20",
+      "alternator": "WHB-250",
+      "versions": {
+        "canopy": 3057000,
+        "chassis": null,
+        "open": 2584000
+      }
+    },
+    {
+      "kw": 250,
+      "brand": "Zion",
+      "engine": "WLG375",
+      "alternator": "HC434DH",
+      "versions": {
+        "canopy": 2022000,
+        "chassis": null,
+        "open": 1928000
+      }
+    },
+    {
+      "kw": 256,
+      "brand": "Weichai",
+      "engine": "WP6D320E200",
+      "alternator": "LMI-256",
+      "versions": {
+        "canopy": 2741000,
+        "chassis": null,
+        "open": 2571000
+      }
+    },
+    {
+      "kw": 300,
+      "brand": "Baudouin",
+      "engine": "6M21G400/5",
+      "alternator": "WHB-300",
+      "versions": {
+        "canopy": 3833000,
+        "chassis": null,
+        "open": 3615000
+      }
+    },
+    {
+      "kw": 300,
+      "brand": "Cummins",
+      "engine": "6ZTAA13-G3",
+      "alternator": "LMI-300",
+      "versions": {
+        "canopy": 4715000,
+        "chassis": null,
+        "open": 4537000
+      }
+    },
+    {
+      "kw": 300,
+      "brand": "Ricardo",
+      "engine": "12ZLD",
+      "alternator": "LMI-300",
+      "versions": {
+        "canopy": 2760000,
+        "chassis": null,
+        "open": 2453000
+      }
+    },
+    {
+      "kw": 300,
+      "brand": "Weichai",
+      "engine": "WP12D353E200",
+      "alternator": "LMI-300",
+      "versions": {
+        "canopy": 2948000,
+        "chassis": null,
+        "open": 2711000
+      }
+    },
+    {
+      "kw": 300,
+      "brand": "Yuchai",
+      "engine": "YC6MK420L-D20",
+      "alternator": "WHB-300",
+      "versions": {
+        "canopy": 3112000,
+        "chassis": null,
+        "open": 2625000
+      }
+    },
+    {
+      "kw": 300,
+      "brand": "Zion",
+      "engine": "WLG450",
+      "alternator": "HC434FS",
+      "versions": {
+        "canopy": 2538000,
+        "chassis": null,
+        "open": 2096000
+      }
+    },
+    {
+      "kw": 320,
+      "brand": "Baudouin",
+      "engine": "6M21G440/5",
+      "alternator": "WHB-320",
+      "versions": {
+        "canopy": 4205000,
+        "chassis": null,
+        "open": 3580000
+      }
+    },
+    {
+      "kw": 320,
+      "brand": "Cummins",
+      "engine": "6ZTAA13-G3",
+      "alternator": "LMI-320",
+      "versions": {
+        "canopy": 5064000,
+        "chassis": null,
+        "open": 4872000
+      }
+    },
+    {
+      "kw": 320,
+      "brand": "Ricardo",
+      "engine": "WLG450",
+      "alternator": "LMI-320",
+      "versions": {
+        "canopy": 2933000,
+        "chassis": null,
+        "open": 2633000
+      }
+    },
+    {
+      "kw": 320,
+      "brand": "Yuchai",
+      "engine": "YC6MJ500L-D21",
+      "alternator": "WHB-320",
+      "versions": {
+        "canopy": 3786000,
+        "chassis": null,
+        "open": 3226000
+      }
+    },
+    {
+      "kw": 350,
+      "brand": "Cummins",
+      "engine": "6ZTAA13-G2",
+      "alternator": "LMI-350",
+      "versions": {
+        "canopy": 5490000,
+        "chassis": null,
+        "open": 5312000
+      }
+    },
+    {
+      "kw": 360,
+      "brand": "Baudouin",
+      "engine": "6M21G500/5",
+      "alternator": "WHB-360",
+      "versions": {
+        "canopy": 4828000,
+        "chassis": null,
+        "open": 4132000
+      }
+    },
+    {
+      "kw": 360,
+      "brand": "Ricardo",
+      "engine": "610DV",
+      "alternator": "LMI-360",
+      "versions": {
+        "canopy": 3449000,
+        "chassis": null,
+        "open": 2685000
+      }
+    },
+    {
+      "kw": 360,
+      "brand": "Yuchai",
+      "engine": "YC6MJ600-D30",
+      "alternator": "WHB-360",
+      "versions": {
+        "canopy": 4327000,
+        "chassis": null,
+        "open": 3726000
+      }
+    },
+    {
+      "kw": 360,
+      "brand": "Zion",
+      "engine": "WLG450",
+      "alternator": "534C",
+      "versions": {
+        "canopy": 2950000,
+        "chassis": null,
+        "open": 2557000
+      }
+    },
+    {
+      "kw": 400,
+      "brand": "Baudouin",
+      "engine": "6M21G550/5",
+      "alternator": "WHB-400",
+      "versions": {
+        "canopy": 4574000,
+        "chassis": null,
+        "open": 4114000
+      }
+    },
+    {
+      "kw": 400,
+      "brand": "Cummins",
+      "engine": "QSZ13-G10",
+      "alternator": "LMI-400",
+      "versions": {
+        "canopy": 5730000,
+        "chassis": null,
+        "open": 5374000
+      }
+    },
+    {
+      "kw": 400,
+      "brand": "Ricardo",
+      "engine": "WLV510/510DV",
+      "alternator": "LMI-400",
+      "versions": {
+        "canopy": 3610000,
+        "chassis": null,
+        "open": 2937000
+      }
+    },
+    {
+      "kw": 400,
+      "brand": "Weichai",
+      "engine": "WP13D490E200",
+      "alternator": "LMI-400",
+      "versions": {
+        "canopy": 4372000,
+        "chassis": null,
+        "open": 4177000
+      }
+    },
+    {
+      "kw": 400,
+      "brand": "Yuchai",
+      "engine": "YC6MJ660-D30",
+      "alternator": "WHB-400",
+      "versions": {
+        "canopy": 4238000,
+        "chassis": null,
+        "open": 3879000
+      }
+    },
+    {
+      "kw": 400,
+      "brand": "Zion",
+      "engine": "WLG510",
+      "alternator": "534D",
+      "versions": {
+        "canopy": 3632000,
+        "chassis": null,
+        "open": 3137000
+      }
+    },
+    {
+      "kw": 450,
+      "brand": "Cummins",
+      "engine": "KTA19-G4",
+      "alternator": "LMI-450",
+      "versions": {
+        "canopy": 6322000,
+        "chassis": null,
+        "open": 5948000
+      }
+    },
+    {
+      "kw": 450,
+      "brand": "Ricardo",
+      "engine": "WLV565",
+      "alternator": "LMI-450",
+      "versions": {
+        "canopy": 3826000,
+        "chassis": null,
+        "open": 3492000
+      }
+    },
+    {
+      "kw": 450,
+      "brand": "Yuchai",
+      "engine": "YC6MJ660-D30",
+      "alternator": "WHB-450",
+      "versions": {
+        "canopy": 5509000,
+        "chassis": null,
+        "open": 5009000
+      }
+    },
+    {
+      "kw": 450,
+      "brand": "Zion",
+      "engine": "WLV565",
+      "alternator": "534E",
+      "versions": {
+        "canopy": 3767000,
+        "chassis": null,
+        "open": 3331000
+      }
+    },
+    {
+      "kw": 480,
+      "brand": "Baudouin",
+      "engine": "6M33D660/5",
+      "alternator": "WHB-480",
+      "versions": {
+        "canopy": 7403000,
+        "chassis": null,
+        "open": 6178000
+      }
+    },
+    {
+      "kw": 500,
+      "brand": "Cummins",
+      "engine": "KTA19-G8A",
+      "alternator": "LMI-500",
+      "versions": {
+        "canopy": 8331000,
+        "chassis": null,
+        "container": null,
+        "open": 7995000
+      }
+    },
+    {
+      "kw": 500,
+      "brand": "Ricardo",
+      "engine": "610DV",
+      "alternator": "LMI-500",
+      "versions": {
+        "canopy": 3926000,
+        "chassis": null,
+        "container": null,
+        "open": 3875000
+      }
+    },
+    {
+      "kw": 500,
+      "brand": "Weichai",
+      "engine": "6M33D633E200",
+      "alternator": "LMI-500 PMG",
+      "versions": {
+        "canopy": 5836000,
+        "chassis": null,
+        "container": null,
+        "open": 5574000
+      }
+    },
+    {
+      "kw": 500,
+      "brand": "Yuchai",
+      "engine": "YC6TD780-D31",
+      "alternator": "WHB-500",
+      "versions": {
+        "canopy": 5754000,
+        "chassis": null,
+        "container": null,
+        "open": 5138000
+      }
+    },
+    {
+      "kw": 500,
+      "brand": "Zion",
+      "engine": "WLV610",
+      "alternator": "534FS",
+      "versions": {
+        "canopy": 4376000,
+        "chassis": null,
+        "container": null,
+        "open": 3714000
+      }
+    },
+    {
+      "kw": 520,
+      "brand": "Baudouin",
+      "engine": "6M33G715/5",
+      "alternator": "WHB-520",
+      "versions": {
+        "canopy": 7242000,
+        "container": null,
+        "open": 6267000
+      }
+    },
+    {
+      "kw": 550,
+      "brand": "Ricardo",
+      "engine": "610DV",
+      "alternator": "LMI-550",
+      "versions": {
+        "canopy": 3995000,
+        "container": null,
+        "open": 4218000
+      }
+    },
+    {
+      "kw": 550,
+      "brand": "Zion",
+      "engine": "WLV680",
+      "alternator": "634B",
+      "versions": {
+        "canopy": 4787000,
+        "container": null,
+        "open": 4326000
+      }
+    },
+    {
+      "kw": 600,
+      "brand": "Baudouin",
+      "engine": "6M33G825/5",
+      "alternator": "WHB-600",
+      "versions": {
+        "canopy": 8408000,
+        "chassis": null,
+        "container": null,
+        "open": 7805000
+      }
+    },
+    {
+      "kw": 600,
+      "brand": "Cummins",
+      "engine": "KTA38-G2",
+      "alternator": "LMI-600",
+      "versions": {
+        "canopy": 12239000,
+        "container": null,
+        "open": 11850000
+      }
+    },
+    {
+      "kw": 600,
+      "brand": "Ricardo",
+      "engine": "780DV",
+      "alternator": "LMI-600",
+      "versions": {
+        "canopy": 4629000,
+        "container": null,
+        "open": 4397000
+      }
+    },
+    {
+      "kw": 600,
+      "brand": "Weichai",
+      "engine": "6M33D725E300",
+      "alternator": "LMI-600 PMG",
+      "versions": {
+        "canopy": 6982000,
+        "chassis": null,
+        "container": null,
+        "open": 6624000
+      }
+    },
+    {
+      "kw": 600,
+      "brand": "Yuchai",
+      "engine": "YC6TD900-D31",
+      "alternator": "WHB-600",
+      "versions": {
+        "canopy": 6796000,
+        "chassis": null,
+        "container": null,
+        "open": 6048000
+      }
+    },
+    {
+      "kw": 600,
+      "brand": "Zion",
+      "engine": "WLV720",
+      "alternator": "634B",
+      "versions": {
+        "canopy": 5007000,
+        "chassis": null,
+        "container": null,
+        "open": 4715000
+      }
+    },
+    {
+      "kw": 640,
+      "brand": "Baudouin",
+      "engine": "12M26G900/5",
+      "alternator": "WHB-640",
+      "versions": {
+        "canopy": 11598000,
+        "container": null,
+        "open": 10308000
+      }
+    },
+    {
+      "kw": 640,
+      "brand": "Cummins",
+      "engine": "KTA38-G2A",
+      "alternator": "LMI-640",
+      "versions": {
+        "canopy": 13016000,
+        "container": null,
+        "open": 12220000
+      }
+    },
+    {
+      "kw": 640,
+      "brand": "Ricardo",
+      "engine": "WLV780",
+      "alternator": "LMI-640",
+      "versions": {
+        "canopy": 5483000,
+        "container": null,
+        "open": 4805000
+      }
+    },
+    {
+      "kw": 640,
+      "brand": "Yuchai",
+      "engine": "YC6TH1070-D31",
+      "alternator": "WHB-640",
+      "versions": {
+        "canopy": 8895000,
+        "container": null,
+        "open": 7766000
+      }
+    },
+    {
+      "kw": 640,
+      "brand": "Zion",
+      "engine": "WLV780",
+      "alternator": "634C",
+      "versions": {
+        "canopy": 5042000,
+        "container": null,
+        "open": 4918000
+      }
+    },
+    {
+      "kw": 700,
+      "brand": "Cummins",
+      "engine": "KTA38-G2A",
+      "alternator": "LMI-700",
+      "versions": {
+        "canopy": 13452000,
+        "container": null,
+        "open": 13085000
+      }
+    },
+    {
+      "kw": 700,
+      "brand": "Ricardo",
+      "engine": "WLGV840",
+      "alternator": "LMI-700",
+      "versions": {
+        "canopy": 6464000,
+        "container": null,
+        "open": 5787000
+      }
+    },
+    {
+      "kw": 700,
+      "brand": "Zion",
+      "engine": "WLGV840",
+      "alternator": "634D",
+      "versions": {
+        "canopy": 5551000,
+        "container": null,
+        "open": 4583000
+      }
+    },
+    {
+      "kw": 720,
+      "brand": "Baudouin",
+      "engine": "12M26G1000/5",
+      "alternator": "WHB-720",
+      "versions": {
+        "canopy": 13906000,
+        "container": null,
+        "open": 11271000
+      }
+    },
+    {
+      "kw": 720,
+      "brand": "Ricardo",
+      "engine": "WLGV936",
+      "alternator": "LMI-720",
+      "versions": {
+        "canopy": 6544000,
+        "container": null,
+        "open": 5865000
+      }
+    },
+    {
+      "kw": 720,
+      "brand": "Yuchai",
+      "engine": "YC6TH1220-D31",
+      "alternator": "WHB-720",
+      "versions": {
+        "canopy": null,
+        "container": null,
+        "open": 9256000
+      }
+    },
+    {
+      "kw": 720,
+      "brand": "Zion",
+      "engine": "WLGV936",
+      "alternator": "634D",
+      "versions": {
+        "canopy": 5837000,
+        "container": null,
+        "open": 4812000
+      }
+    },
+    {
+      "kw": 750,
+      "brand": "Ricardo",
+      "engine": "WLGV936",
+      "alternator": "LMI-750",
+      "versions": {
+        "canopy": 6643000,
+        "container": null,
+        "open": 5966000
+      }
+    },
+    {
+      "kw": 750,
+      "brand": "Zion",
+      "engine": "WLGV840",
+      "alternator": "634E",
+      "versions": {
+        "canopy": 5592000,
+        "container": null,
+        "open": 5020000
+      }
+    },
+    {
+      "kw": 800,
+      "brand": "Baudouin",
+      "engine": "12M26G1100/5",
+      "alternator": "WHB-800",
+      "versions": {
+        "canopy": null,
+        "container": null,
+        "open": 12571000
+      }
+    },
+    {
+      "kw": 800,
+      "brand": "Cummins",
+      "engine": "KTA38-G5",
+      "alternator": "LMI-800",
+      "versions": {
+        "canopy": 14638000,
+        "container": null,
+        "open": 14241000
+      }
+    },
+    {
+      "kw": 800,
+      "brand": "Ricardo",
+      "engine": "WLV966",
+      "alternator": "LMI-800",
+      "versions": {
+        "canopy": 7148000,
+        "container": null,
+        "open": 6471000
+      }
+    },
+    {
+      "kw": 800,
+      "brand": "Weichai",
+      "engine": "12M26D968E200",
+      "alternator": "LMI-800 PMG",
+      "versions": {
+        "canopy": 12682000,
+        "container": null,
+        "open": 11532000
+      }
+    },
+    {
+      "kw": 800,
+      "brand": "Yuchai",
+      "engine": "YC6TH1220-D31",
+      "alternator": "WHB-800",
+      "versions": {
+        "canopy": null,
+        "container": null,
+        "open": 9277000
+      }
+    },
+    {
+      "kw": 800,
+      "brand": "Zion",
+      "engine": "WLV966",
+      "alternator": "634E",
+      "versions": {
+        "canopy": 6218000,
+        "container": null,
+        "open": 5628000
+      }
+    },
+    {
+      "kw": 860,
+      "brand": "Ricardo",
+      "engine": "WLV1020",
+      "alternator": "LMI-860",
+      "versions": {
+        "canopy": 7834000,
+        "container": null,
+        "open": 7108000
+      }
+    },
+    {
+      "kw": 860,
+      "brand": "Zion",
+      "engine": "WLV1020",
+      "alternator": "634E",
+      "versions": {
+        "canopy": 6853000,
+        "container": null,
+        "open": 5952000
+      }
+    },
+    {
+      "kw": 900,
+      "brand": "Baudouin",
+      "engine": "12M33G1250/5",
+      "alternator": "WHB-900",
+      "versions": {
+        "canopy": null,
+        "container": null,
+        "open": 17046000
+      }
+    },
+    {
+      "kw": 900,
+      "brand": "Cummins",
+      "engine": "KTA38-G9",
+      "alternator": "LMI-900",
+      "versions": {
+        "canopy": 17379000,
+        "container": null,
+        "open": 16795000
+      }
+    },
+    {
+      "kw": 900,
+      "brand": "Ricardo",
+      "engine": "WLV1100",
+      "alternator": "LMI-900",
+      "versions": {
+        "canopy": 8794000,
+        "container": null,
+        "open": 8069000
+      }
+    },
+    {
+      "kw": 900,
+      "brand": "Yuchai",
+      "engine": "YC6TH1320-D31",
+      "alternator": "WHB-900",
+      "versions": {
+        "canopy": null,
+        "container": null,
+        "open": 11671000
+      }
+    },
+    {
+      "kw": 900,
+      "brand": "Zion",
+      "engine": "WLV1100",
+      "alternator": "634F",
+      "versions": {
+        "canopy": 7050000,
+        "container": null,
+        "open": 6295000
+      }
+    },
+    {
+      "kw": 1000,
+      "brand": "Baudouin",
+      "engine": "12M33G1400/5",
+      "alternator": "WHB-1000",
+      "versions": {
+        "canopy": null,
+        "container": null,
+        "open": 16686000
+      }
+    },
+    {
+      "kw": 1000,
+      "brand": "Cummins",
+      "engine": "KTA50-G3",
+      "alternator": "LMI-1000",
+      "versions": {
+        "canopy": null,
+        "container": null,
+        "open": 24510000
+      }
+    },
+    {
+      "kw": 1000,
+      "brand": "Ricardo",
+      "engine": "WLV1200",
+      "alternator": "LMI-1000",
+      "versions": {
+        "canopy": 8915000,
+        "container": null,
+        "open": 8187000
+      }
+    },
+    {
+      "kw": 1000,
+      "brand": "Weichai",
+      "engine": "12M33D1210E200",
+      "alternator": "LMI-1000 PMG",
+      "versions": {
+        "canopy": 16402000,
+        "container": null,
+        "open": 15040000
+      }
+    },
+    {
+      "kw": 1000,
+      "brand": "Yuchai",
+      "engine": "YC6C1520-D31",
+      "alternator": "WHB-1000",
+      "versions": {
+        "canopy": null,
+        "container": null,
+        "open": 13313000
+      }
+    },
+    {
+      "kw": 1000,
+      "brand": "Zion",
+      "engine": "WLV1480",
+      "alternator": "634Н",
+      "versions": {
+        "canopy": 8390000,
+        "container": null,
+        "open": 7416000
+      }
+    }
+  ]
+}
